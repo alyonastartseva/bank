@@ -273,5 +273,23 @@
   },
   "notifications": {
     "title": "Уведомления"
+  },
+  "CardManagementSwitches": {
+    "contactless": {
+      "primary": "Бесконтактные платежи",
+      "secondary": "Оплата в магазинах и приложениях"
+    },
+    "internetShopping": {
+      "primary": "Покупки в интернете",
+      "secondary": "Оплата в зарубежных интернет-магазинах"
+    },
+    "atm": {
+      "primary": "Снятие наличных",
+      "secondary": "Снятие денег в банкоматах"
+    },
+    "secure": {
+      "primary": "3D Secure",
+      "secondary": "Подтверждение онлайн-платежей"
+    }
   }
 }

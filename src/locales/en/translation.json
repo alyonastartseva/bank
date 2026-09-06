@@ -276,5 +276,23 @@
   "common": {
     "loading": "Loading...",
     "retry": "Retry"
+  },
+  "CardManagementSwitches": {
+    "contactless": {
+      "primary": "Contactless Payments",
+      "secondary": "Payments in stores and apps"
+    },
+    "internetShopping": {
+      "primary": "Online Shopping",
+      "secondary": "Payments in foreign online stores"
+    },
+    "atm": {
+      "primary": "Cash Withdrawal",
+      "secondary": "Withdrawing cash at ATMs"
+    },
+    "secure": {
+      "primary": "3D Secure",
+      "secondary": "Confirmation of online payments"
+    }
   }
 }

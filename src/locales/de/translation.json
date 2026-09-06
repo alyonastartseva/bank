@@ -227,5 +227,23 @@
   "common": {
     "loading": "Laden...",
     "retry": "Wiederholen"
+  },
+  "CardManagementSwitches": {
+    "contactless": {
+      "primary": "Kontaktlose Zahlungen",
+      "secondary": "Bezahlen in Geschäften und Apps"
+    },
+    "internetShopping": {
+      "primary": "Online-Einkäufe",
+      "secondary": "Zahlungen in ausländischen Online-Shops"
+    },
+    "atm": {
+      "primary": "Bargeldabhebung",
+      "secondary": "Geldabhebung am Geldautomaten"
+    },
+    "secure": {
+      "primary": "3D Secure",
+      "secondary": "Bestätigung von Online-Zahlungen"
+    }
   }
 }

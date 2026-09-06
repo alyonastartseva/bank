@@ -227,5 +227,23 @@
   "common": {
     "loading": "Chargement...",
     "retry": "Réessayer"
+  },
+  "CardManagementSwitches": {
+    "contactless": {
+      "primary": "Paiements sans contact",
+      "secondary": "Paiements en magasin et dans les applications"
+    },
+    "internetShopping": {
+      "primary": "Achats en ligne",
+      "secondary": "Paiements sur des sites étrangers"
+    },
+    "atm": {
+      "primary": "Retrait d'espèces",
+      "secondary": "Retrait d'argent aux distributeurs"
+    },
+    "secure": {
+      "primary": "3D Secure",
+      "secondary": "Confirmation des paiements en ligne"
+    }
   }
 }

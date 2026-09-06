@@ -1,5 +1,6 @@
 enum API_BASE_URLS {
   ACCOUNT = "/account-service/api",
+  CARDS = "/api/cards",
   TRANSACTIONS = "/transaction-service/api/v1",
   SETTINGS = "/user-settings-service/api",
   KYC = "/kyc-service/api",
@@ -12,6 +13,13 @@ export const API_ENDPOINTS = {
     CREATE: API_BASE_URLS.ACCOUNT + "/accounts",
     BLOCK: (id: string) => API_BASE_URLS.ACCOUNT + `/accounts/${id}/block`,
     GET_MY_ACCOUNTS: API_BASE_URLS.ACCOUNT + "/accounts/me",
+  },
+  CARD: {
+    POST: API_BASE_URLS.CARDS, // выпуск карты
+    GET: (id: string) => API_BASE_URLS.CARDS + `/${id}`, // получение инфы о карте по ид
+    BLOCK: (id: string) => API_BASE_URLS.CARDS + `/${id}/block`, // блокировка карты (POST)
+    UNBLOCK: (id: string) => API_BASE_URLS.CARDS + `/${id}/unblock`, // разблокировка карты (POST)
+    ME: API_BASE_URLS.CARDS + `/me`, // получение карт по текущему пользователю (GET)
   },
   TRANSACTIONS: {
     GET: API_BASE_URLS.TRANSACTIONS + "/transactions",

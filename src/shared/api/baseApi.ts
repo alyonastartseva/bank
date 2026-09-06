@@ -22,6 +22,14 @@ export const baseApi = createApi({
       return headers;
     },
   }),
-  tagTypes: ["User", "Settings", "Account", "Transaction", "Registration", "Balance"],
+  tagTypes: [
+    "User",
+    "Settings",
+    "Account",
+    "Transaction",
+    "Registration",
+    "Balance",
+    "Card",
+  ],
   endpoints: () => ({}),
 });
