@@ -1,7 +1,7 @@
 import type { ToastMessage } from "@/shared/types/error";
 import type { FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import { useNavigate } from "react-router-dom";
-import { ToastTypeEnum } from "@/shared/types/enums"
+import { ToastTypeEnum } from "@/shared/types/enums";
 
 export function mapServerError(
   err: FetchBaseQueryError,
