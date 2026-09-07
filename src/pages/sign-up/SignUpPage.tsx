@@ -10,6 +10,7 @@ import { mapServerError } from "@/features/errors/map-server-error";
 import { mapGenericError } from "@/features/errors/map-generic-error";
 import { showToast } from "@/entities/slices/toastSlice";
 
+
 const SignUpPage = () => {
   const [createUser, { isLoading }] = useCreateUserMutation();
   const navigate = useNavigate();

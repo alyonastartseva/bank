@@ -11,23 +11,24 @@ import clsx from "clsx";
 import goBackIcon from "@/shared/icons/go-back.svg";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { formatCardNumber } from "@/shared/lib/validation/formatters.ts";
+
 const InfoAboutCard = () => {
   const [isDetailsVisible, setIsDetailsVisible] = useState(false);
   const navigate = useNavigate();
   const { t } = useTranslation();
   const theme = useTheme();
-  const formatCardNumber = (value: string) =>
-    value
-      .replace(/\s+/g, "")
-      .replace(/(.{4})/g, "$1 ")
-      .trim();
+
   const isDesktop = useMediaQuery(theme.breakpoints.up("lg"));
+
   const {
     data: accountsResponse,
     isLoading: isAccountsLoading,
     isError: isAccountsError,
   } = useGetMyAccountsQuery();
+
   const accounts = accountsResponse?.content ?? [];
+
   return (
     <Box className={layoutStyles.page}>
       <Box className={clsx(layoutStyles.container, styles.pageInfo)}>
