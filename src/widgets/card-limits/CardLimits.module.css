@@ -1,0 +1,27 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.title {
+  color: var(--color-text-primary);
+}
+
+.card {
+  background-color: var(--color-item-bg);
+  border-radius: var(--radius-md);
+  padding: 24px;
+}
+
+.items {
+  display: flex;
+  flex-direction: row;
+}
+
+@media (max-width: 900px) {
+  .items {
+    flex-direction: column;
+  }
+}
