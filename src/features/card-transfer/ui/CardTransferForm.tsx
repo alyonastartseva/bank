@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Avatar, AvatarGroup, Box, IconButton } from "@mui/material";
 import CreditCardIcon from "@mui/icons-material/CreditCard";
@@ -13,6 +13,8 @@ import { cardMock } from "@/widgets/card/cardMock";
 import type { cardType } from "@/shared/types/cardType";
 import { formatCardNumber, lastDigits, parseCardNumber } from "@/shared/ui/Input/masks";
 import { validateCard } from "@/shared/ui/Input/validators";
+import { Html5Qrcode } from "html5-qrcode";
+
 
 const cards: (cardType & { balance: string })[] = [
   { ...cardMock, balance: "2 458,65" },
@@ -45,6 +47,9 @@ export const CardTransferForm = () => {
   const [showCardSelector, setShowCardSelector] = useState(false);
   const [cardNumber, setCardNumber] = useState("");
   const [recipientName, setRecipientName] = useState("");
+  const [isScannerOpen, setIsScannerOpen] = useState(false);
+  const [isScannerReady, setIsScannerReady] = useState(false);
+  const scannerRef = useRef<Html5Qrcode | null>(null);
 
   const handleCardNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const raw = e.target.value;
@@ -57,6 +62,49 @@ export const CardTransferForm = () => {
       setRecipientName("");
     }
   };
+
+const closeScanner = () => {
+  setIsScannerOpen(false);
+  setIsScannerReady(false);
+};
+
+/* запуск сканера */
+const startScanner = () => {
+  setIsScannerReady(false);
+  const reader = new Html5Qrcode("qr-reader");
+  scannerRef.current = reader;
+
+  reader
+    .start(
+      { facingMode: "environment" },
+      { fps: 10, qrbox: { width: 250, height: 250 } },
+      (decodedText) => {
+        const rawNumber = decodedText.replace(/\s/g, "");
+        setCardNumber(rawNumber);
+        closeScanner();
+      },
+      () => {}
+    )
+    .then(() => setIsScannerReady(true))
+    .catch(() => {});
+};
+
+
+useEffect(() => {
+  if (!isScannerOpen) return;
+
+  startScanner();
+
+  return () => {
+    if (scannerRef.current) {
+      try {
+        scannerRef.current.stop().catch(() => {});
+        scannerRef.current.clear().catch(() => {});
+      } catch {}
+    }
+  };
+}, [isScannerOpen]);
+
 
   return (
     <>
@@ -145,11 +193,36 @@ export const CardTransferForm = () => {
                 inputMode="numeric"
               />
             </div>
-            <IconButton sx={{ flexShrink: 0, padding: 0 }}>
-              <CropFreeIcon sx={{ fill: "#1a73e8", width: 28 }} />
-            </IconButton>
+            
+            <IconButton 
+  sx={{ flexShrink: 0, padding: 0 }}
+  onClick={() => setIsScannerOpen(true)}
+>
+  <CropFreeIcon sx={{ fill: "var(--color-primary, #1a73e8)", width: 28 }} />
+</IconButton>
           </div>
         </Box>
+
+{/* ===== Модальное окно сканера ===== */}
+{isScannerOpen && (
+  <div className={styles.scannerOverlay}>
+    <div className={styles.scannerContainer}>
+      <div id="qr-reader" style={{ width: "100%" }} />
+      {!isScannerReady && (
+        <div style={{ textAlign: "center", padding: "16px", color: "var(--color-text-secondary)" }}>
+          Загрузка камеры...
+        </div>
+      )}
+      <button
+        onClick={closeScanner}
+        className={styles.scannerCloseButton}
+        disabled={!isScannerReady}
+      >
+        Закрыть
+      </button>
+    </div>
+  </div>
+)}
 
         {/* Получатель */}
         <Box className={styles.cardBlock}>
@@ -187,7 +260,7 @@ export const CardTransferForm = () => {
             </div>
             <InfoOutlinedIcon
               sx={{
-                fill: "#1a73e8",
+                fill: "var(--color-primary, #1a73e8)",
                 width: 22,
                 cursor: "pointer",
               }}
@@ -200,3 +273,4 @@ export const CardTransferForm = () => {
     </>
   );
 };
+
