@@ -28,6 +28,7 @@ import RequestMoneyPage from "@/pages/request-money/RequestMoneyPage";
 import LanguagePage from "@/pages/language/LanguagePage";
 import ChangePasswordPage from "@/pages/change-password/ChangePasswordPage";
 import TermsPage from "@/pages/terms/ui/TermsPage.tsx";
+import { TopUpPage } from "@/pages/top-up/TopUpPage";
 
 import AccountsManagementPage from "@/pages/accounts-management/AccountsManagementPage";
 import CardTransferPage from "@/pages/card-transfer";
@@ -74,7 +75,9 @@ const router = createBrowserRouter([
         <MainLayout hideNavOnMobile />
       </ProtectedRoute>
     ),
-    children: [{ path: AppRoutes.REQUEST_MONEY, element: <RequestMoneyPage /> }],
+    children: [{ path: AppRoutes.REQUEST_MONEY, element: <RequestMoneyPage /> },
+      {path: AppRoutes.TOP_UP, element: <TopUpPage />},
+    ],
   },
 
   //  только Header
