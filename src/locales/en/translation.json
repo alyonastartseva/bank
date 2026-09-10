@@ -295,5 +295,13 @@
       "primary": "Notifications",
       "secondary": "SMS and push notifications for your card"
     }
+  },
+  "cardLimits": {
+    "title": "Card limits",
+    "dailySpending": "Daily spending",
+    "dailyCashWithdrawal": "Daily cash withdrawal",
+    "monthlySpending": "Monthly spending",
+    "remaining": "Remaining",
+    "limit": "Limit"
   }
 }

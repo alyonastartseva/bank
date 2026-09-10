@@ -246,5 +246,13 @@
       "primary": "Notifications",
       "secondary": "Notifications SMS et push pour votre carte"
     }
+  },
+  "cardLimits": {
+    "title": "Limites de la carte",
+    "dailySpending": "Dépenses quotidiennes",
+    "dailyCashWithdrawal": "Retrait d'espèces quotidien",
+    "monthlySpending": "Dépenses mensuelles",
+    "remaining": "Restant",
+    "limit": "Limite"
   }
 }

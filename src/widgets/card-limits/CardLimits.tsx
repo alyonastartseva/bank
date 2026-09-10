@@ -1,39 +1,36 @@
-import { Box, Typography } from "@mui/material";
+import { Box} from "@mui/material";
 import { LimitItem } from "./LimitItem";
 import styles from "./CardLimits.module.css";
+import { useTranslation } from "react-i18next";
 
 export const CardLimits = () => {
+  const { t } = useTranslation();
+
   const dataLimitItems = [
     {
       id: 1,
-      title: "Траты в день",
+      title: t("cardLimits.dailySpending"),
       remaining: 3541.35,
       limit: 6000.0,
     },
     {
       id: 2,
-      title: "Снятие наличных в день",
+      title: t("cardLimits.dailyCashWithdrawal"),
       remaining: 1000.0,
       limit: 1000.0,
     },
     {
       id: 3,
-      title: "Траты в месяц",
+      title: t("cardLimits.monthlySpending"),
       remaining: 8541.35,
       limit: 11000.0,
     },
   ];
+
+
   return (
     <Box className={styles.wrapper}>
-      <Typography
-        className={styles.title}
-        sx={{
-          fontSize: "var(--font-md)",
-          fontWeight: 600,
-        }}
-      >
-        Лимиты по карте
-      </Typography>
+      <h2 className={styles.title}>{t("cardLimits.title")}</h2>
       <Box className={styles.card}>
         <Box className={styles.items}>
           {dataLimitItems.map((item) => (

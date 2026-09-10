@@ -247,5 +247,13 @@
       "primary": "通知",
       "secondary": "カードに関するSMSおよびプッシュ通知"
     }
+  },
+  "cardLimits": {
+    "title": "カード利用限度額",
+    "dailySpending": "1日の利用額",
+    "dailyCashWithdrawal": "1日の現金引き出し額",
+    "monthlySpending": "1か月の利用額",
+    "remaining": "残り",
+    "limit": "限度額"
   }
 }

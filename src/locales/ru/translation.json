@@ -292,5 +292,13 @@
       "primary": "Уведомления",
       "secondary": "СМС и push-уведомления по карте"
     }
+  },
+  "cardLimits": {
+    "title": "Лимиты по карте",
+    "dailySpending": "Траты в день",
+    "dailyCashWithdrawal": "Снятие наличных в день",
+    "monthlySpending": "Траты в месяц",
+    "remaining": "Осталось",
+    "limit": "Лимит"
   }
 }
