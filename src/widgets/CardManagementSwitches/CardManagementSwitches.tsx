@@ -9,6 +9,7 @@ import {
 import ListItemSwitch from "@/shared/ui/ListItemSwitch/ListItemSwitch.tsx";
 import ListDivider from "@/shared/ui/ListDivider/ListDivider.tsx";
 import { useTranslation } from "react-i18next";
+import NotificationsNoneOutlinedIcon from "@mui/icons-material/NotificationsNoneOutlined";
 
 const CardManagementSwitches = () => {
   const { t } = useTranslation();
@@ -40,6 +41,13 @@ const CardManagementSwitches = () => {
       icon: <VerifiedUserOutlined />,
       primary: t("CardManagementSwitches.secure.primary"),
       secondary: t("CardManagementSwitches.secure.secondary"),
+      active: false,
+    },
+    {
+      switchUUID: crypto.randomUUID(),
+      icon: <NotificationsNoneOutlinedIcon />,
+      primary: t("CardManagementSwitches.notification.primary"),
+      secondary: t("CardManagementSwitches.notification.secondary"),
       active: false,
     },
   ]);

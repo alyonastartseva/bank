@@ -245,6 +245,10 @@
     "secure": {
       "primary": "3Dセキュア",
       "secondary": "オンライン決済の確認"
+    },
+    "notification": {
+      "primary": "カード通知",
+      "secondary": "取引に関するSMSおよびプッシュ通知"
     }
   }
 }

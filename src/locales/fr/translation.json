@@ -244,6 +244,10 @@
     "secure": {
       "primary": "3D Secure",
       "secondary": "Confirmation des paiements en ligne"
+    },
+    "notification": {
+      "primary": "Notifications de carte",
+      "secondary": "Notifications SMS et push relatives aux transactions"
     }
   }
 }

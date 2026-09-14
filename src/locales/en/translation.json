@@ -293,6 +293,10 @@
     "secure": {
       "primary": "3D Secure",
       "secondary": "Confirmation of online payments"
+    },
+    "notification": {
+      "primary": "Card notifications",
+      "secondary": "SMS and push notifications about transactions"
     }
   }
 }
