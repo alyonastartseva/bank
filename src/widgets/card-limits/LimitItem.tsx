@@ -2,18 +2,19 @@ import { Stack, Typography, LinearProgress } from "@mui/material";
 import styles from "./LimitItem.module.css";
 import { useTranslation } from "react-i18next";
 
-type LimitItemProps = {
+interface LimitItemProps {
   title: string;
   remaining: number;
   limit: number;
-};
+  currency?: string;
+}
 
 const formatter = new Intl.NumberFormat("ru-RU", {
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
 });
 
-export const LimitItem = ({ title, remaining, limit }: LimitItemProps) => {
+export const LimitItem = ({ title, remaining, limit, currency }: LimitItemProps) => {
   const { t } = useTranslation();
   const safeRemaining = typeof remaining === "number" && remaining >= 0 ? remaining : 0;
   const safeLimit = typeof limit === "number" && limit >= 0 ? limit : 0;
@@ -26,7 +27,7 @@ export const LimitItem = ({ title, remaining, limit }: LimitItemProps) => {
     <Stack className={styles.item}>
       <h2 className={styles.itemTitle}>{title}</h2>
       <Typography className={styles.remaining}>
-        {t("cardLimits.remaining")} {formattedRemaining} USD
+        {t("cardLimits.remaining")} {formattedRemaining} {currency}
       </Typography>
 
       <LinearProgress
@@ -35,7 +36,7 @@ export const LimitItem = ({ title, remaining, limit }: LimitItemProps) => {
         value={progress}
       />
       <Typography className={styles.limit}>
-        {t("cardLimits.limit")} {formattedLimit} USD
+        {t("cardLimits.limit")} {formattedLimit} {currency}
       </Typography>
     </Stack>
   );

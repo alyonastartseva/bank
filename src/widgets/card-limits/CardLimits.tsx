@@ -1,9 +1,13 @@
-import { Box} from "@mui/material";
+import { Box } from "@mui/material";
 import { LimitItem } from "./LimitItem";
 import styles from "./CardLimits.module.css";
 import { useTranslation } from "react-i18next";
 
-export const CardLimits = () => {
+interface CardLimitsProps {
+  currency?: string;
+}
+
+export const CardLimits = ({ currency }: CardLimitsProps) => {
   const { t } = useTranslation();
 
   const dataLimitItems = [
@@ -27,7 +31,6 @@ export const CardLimits = () => {
     },
   ];
 
-
   return (
     <Box className={styles.wrapper}>
       <h2 className={styles.title}>{t("cardLimits.title")}</h2>
@@ -39,6 +42,7 @@ export const CardLimits = () => {
               title={item.title}
               remaining={item.remaining}
               limit={item.limit}
+              currency={currency}
             />
           ))}
         </Box>

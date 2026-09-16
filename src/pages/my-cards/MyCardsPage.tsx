@@ -72,7 +72,7 @@ const MyCardsPage = () => {
 
           <RecentTransactions limit={3} />
           <MonthlyLimit />
-          <CardLimits />
+          <CardLimits currency = {accounts[0]?.currency}/>
           <CardSettings/>
           <BottomNavigation />
         </div>
