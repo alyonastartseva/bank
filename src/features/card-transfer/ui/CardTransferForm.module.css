@@ -275,3 +275,32 @@
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+.scannerVideo {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.scannerRecognizeButton {
+  margin-top: 16px;
+}
+
+.scannerCloseSecondary {
+  margin-top: 8px;
+  background-color: var(--color-text-secondary, #666);
+  color: var(--color-text-inverse, #ffffff);
+}
+
+.scannerCloseSecondary:hover {
+  background-color: var(--color-text-primary, #333);
+}
+
+.scannerError {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background-color: rgba(235, 10, 36, 0.1);
+  color: var(--color-error, #eb0a24);
+  font-size: 14px;
+  text-align: center;
+}

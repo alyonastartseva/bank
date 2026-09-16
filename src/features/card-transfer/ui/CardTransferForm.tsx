@@ -13,7 +13,7 @@ import { cardMock } from "@/widgets/card/cardMock";
 import type { cardType } from "@/shared/types/cardType";
 import { formatCardNumber, lastDigits, parseCardNumber } from "@/shared/ui/Input/masks";
 import { validateCard } from "@/shared/ui/Input/validators";
-import { Html5Qrcode } from "html5-qrcode";
+import Tesseract from "tesseract.js";
 
 
 const cards: (cardType & { balance: string })[] = [
@@ -39,6 +39,7 @@ const cards: (cardType & { balance: string })[] = [
 ];
 
 const iconSx = { fill: "var(--color-text-secondary)", width: 24 };
+const CARD_NUMBER_LENGTH = 16;
 
 export const CardTransferForm = () => {
   const { t } = useTranslation();
@@ -48,8 +49,10 @@ export const CardTransferForm = () => {
   const [cardNumber, setCardNumber] = useState("");
   const [recipientName, setRecipientName] = useState("");
   const [isScannerOpen, setIsScannerOpen] = useState(false);
-  const [isScannerReady, setIsScannerReady] = useState(false);
-  const scannerRef = useRef<Html5Qrcode | null>(null);
+  const [isRecognizing, setIsRecognizing] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+  const [scanError, setScanError] = useState<string | null>(null);
 
   const handleCardNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const raw = e.target.value;
@@ -65,45 +68,93 @@ export const CardTransferForm = () => {
 
 const closeScanner = () => {
   setIsScannerOpen(false);
-  setIsScannerReady(false);
+  setScanError(null);
+  if (streamRef.current) {
+    streamRef.current.getTracks().forEach((track) => track.stop());
+    streamRef.current = null;
+  }
 };
-
-/* запуск сканера */
-const startScanner = () => {
-  setIsScannerReady(false);
-  const reader = new Html5Qrcode("qr-reader");
-  scannerRef.current = reader;
-
-  reader
-    .start(
-      { facingMode: "environment" },
-      { fps: 10, qrbox: { width: 250, height: 250 } },
-      (decodedText) => {
-        const rawNumber = decodedText.replace(/\s/g, "");
-        setCardNumber(rawNumber);
-        closeScanner();
-      },
-      () => {}
-    )
-    .then(() => setIsScannerReady(true))
-    .catch(() => {});
-};
-
 
 useEffect(() => {
   if (!isScannerOpen) return;
 
-  startScanner();
+  setScanError(null);
+
+  const startCamera = async () => {
+    if (!navigator.mediaDevices?.getUserMedia) {
+      setScanError("Ваш браузер не поддерживает камеру.");
+      return;
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: "environment" },
+      });
+      streamRef.current = stream;
+      if (videoRef.current) {
+        videoRef.current.srcObject = stream;
+      }
+    } catch {
+      setScanError("Не удалось получить доступ к камере.");
+    }
+  };
+
+  startCamera();
 
   return () => {
-    if (scannerRef.current) {
-      try {
-        scannerRef.current.stop().catch(() => {});
-        scannerRef.current.clear().catch(() => {});
-      } catch {}
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach((track) => track.stop());
     }
   };
 }, [isScannerOpen]);
+
+const handleRecognize = async () => {
+    if (!videoRef.current) return;
+    setIsRecognizing(true);
+
+    try {
+      const video = videoRef.current;
+      const canvas = document.createElement("canvas");
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      const ctx = canvas.getContext("2d");
+
+      if (ctx) {
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+       const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+const data = imageData.data;
+for (let i = 0; i < data.length; i += 4) {
+  const gray = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+  data[i] = gray;
+  data[i + 1] = gray;
+  data[i + 2] = gray;
+}
+
+ctx.putImageData(imageData, 0, 0);
+
+        const { data: ocrData } = await Tesseract.recognize(canvas, "eng", {
+          tessedit_char_whitelist: "0123456789",
+        });
+
+        const digits = ocrData.text.replace(/\D/g, "");
+if (digits.length >= CARD_NUMBER_LENGTH) {
+  const number = digits.slice(0, CARD_NUMBER_LENGTH);
+  setCardNumber(number);
+  if (validateCard(number).isValid) {
+    setRecipientName("AR Jonson");
+  }
+  closeScanner();
+} else {
+  setScanError("Не удалось распознать номер карты. Попробуйте ещё раз.");
+}
+      }
+    } catch (err) {
+      console.error("Ошибка:", err);
+    } finally {
+      setIsRecognizing(false);
+    }
+  };
 
 
   return (
@@ -194,9 +245,12 @@ useEffect(() => {
               />
             </div>
             
-            <IconButton 
+            <IconButton
   sx={{ flexShrink: 0, padding: 0 }}
-  onClick={() => setIsScannerOpen(true)}
+  onClick={() => {
+    setScanError(null); 
+    setIsScannerOpen(true);
+  }}
 >
   <CropFreeIcon sx={{ fill: "var(--color-primary, #1a73e8)", width: 28 }} />
 </IconButton>
@@ -207,19 +261,34 @@ useEffect(() => {
 {isScannerOpen && (
   <div className={styles.scannerOverlay}>
     <div className={styles.scannerContainer}>
-      <div id="qr-reader" style={{ width: "100%" }} />
-      {!isScannerReady && (
-        <div style={{ textAlign: "center", padding: "16px", color: "var(--color-text-secondary)" }}>
-          Загрузка камеры...
-        </div>
-      )}
+      <video
+        ref={videoRef}
+        autoPlay
+        playsInline
+        muted
+        className={styles.scannerVideo}
+      />
+
+      <button
+        onClick={handleRecognize}
+        className={`${styles.scannerCloseButton} ${styles.scannerRecognizeButton}`}
+        disabled={isRecognizing}
+      >
+        {isRecognizing ? "Распознавание..." : "Сканировать"}
+      </button>
+
       <button
         onClick={closeScanner}
-        className={styles.scannerCloseButton}
-        disabled={!isScannerReady}
+        className={`${styles.scannerCloseButton} ${styles.scannerCloseSecondary}`}
       >
         Закрыть
       </button>
+
+     {scanError && (
+        <div className={styles.scannerError}>
+          {scanError}
+        </div>
+      )}
     </div>
   </div>
 )}
