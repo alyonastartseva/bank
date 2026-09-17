@@ -60,6 +60,17 @@
   opacity: 0.6;
 }
 
+.iconButton {
+  flex-shrink: 0 !important;
+  padding: 0 !important;
+}
+
+.contactsIcon {
+  color: #1a73e8;
+  width: 28px !important;
+  height: 28px !important;
+}
+
 /* ======== Получатель ======== */
 .recipientBlock {
   display: flex;
@@ -105,6 +116,15 @@
 
 .checkIcon {
   flex-shrink: 0;
+  color: #4caf50;
+  width: 24px;
+  height: 24px;
+}
+
+.optionIcon {
+  color: var(--color-text-secondary);
+  width: 24px;
+  height: 24px;
 }
 
 /* ======== Кнопка ======== */

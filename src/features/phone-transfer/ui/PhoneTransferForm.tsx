@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Avatar, Box, IconButton } from "@mui/material";
 import PersonIcon from "@mui/icons-material/Person";
@@ -6,15 +6,10 @@ import ContactsOutlinedIcon from "@mui/icons-material/ContactsOutlined";
 import PercentOutlinedIcon from "@mui/icons-material/PercentOutlined";
 import ScheduleOutlinedIcon from "@mui/icons-material/ScheduleOutlined";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-
+import { IMaskInput } from "react-imask";
 import styles from "./PhoneTransferForm.module.css";
 import { transferCards, type TransferCard } from "@/shared/constants/transferCards";
-import {
-  formatAmount,
-  formatPhone,
-  parseAmount,
-  parsePhone,
-} from "@/shared/ui/Input/masks";
+import { parseAmount } from "@/shared/ui/Input/masks";
 import { validatePhone } from "@/shared/ui/Input/validators";
 import { CurrencySelectModal } from "@/features/select-currency";
 import type { CurrencyCode } from "@/entities/currency";
@@ -29,10 +24,8 @@ const MOCK_RECIPIENT = {
   initials: "ИИ",
 };
 
-const iconSx = { fill: "var(--color-text-secondary)", width: 24 };
-
 export const PhoneTransferForm = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const [selectedCard, setSelectedCard] = useState<TransferCard>(transferCards[0]);
   const [phone, setPhone] = useState("");
@@ -42,19 +35,19 @@ export const PhoneTransferForm = () => {
   const [isCurrencyOpen, setIsCurrencyOpen] = useState(false);
 
   const isPhoneValid = useMemo(() => {
-    const digits = parsePhone(phone);
-    return digits.length === 11 && validatePhone(digits).isValid;
+    return phone.length === 11 && validatePhone(phone).isValid;
   }, [phone]);
 
-  const recipientAmount = useMemo(() => formatAmount(amount).replace(".", ","), [amount]);
+  const recipientAmount = useMemo(() => {
+    return new Intl.NumberFormat(i18n.language, {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    }).format(parseFloat(amount) || 0);
+  }, [amount, i18n.language]);
 
-  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setPhone(parsePhone(e.target.value));
-  };
-
-  const handleAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleAmountChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     setAmount(parseAmount(e.target.value));
-  };
+  }, []);
 
   return (
     <>
@@ -75,20 +68,21 @@ export const PhoneTransferForm = () => {
               <label className={styles.blockLabel} htmlFor="phoneNumber">
                 {t("phoneTransfer.phoneNumber")}
               </label>
-              <input
+              <IMaskInput
+                mask="+{7} (000) 000-00-00"
+                unmask={true}
                 id="phoneNumber"
                 type="tel"
                 className={styles.phoneInput}
                 placeholder="+7 (___) ___-__-__"
                 aria-label={t("phoneTransfer.phoneNumber")}
-                value={formatPhone(phone)}
-                onChange={handlePhoneChange}
-                maxLength={19}
+                value={phone}
+                onAccept={(value: string) => setPhone(value)}
                 inputMode="tel"
               />
             </div>
-            <IconButton sx={{ flexShrink: 0, padding: 0 }}>
-              <ContactsOutlinedIcon sx={{ fill: "#1a73e8", width: 28 }} />
+            <IconButton className={styles.iconButton}>
+              <ContactsOutlinedIcon className={styles.contactsIcon} />
             </IconButton>
           </div>
         </Box>
@@ -110,15 +104,12 @@ export const PhoneTransferForm = () => {
                   </div>
                 </div>
               </div>
-              <CheckCircleIcon
-                className={styles.checkIcon}
-                sx={{ fill: "#4caf50", width: 24, height: 24 }}
-              />
+              <CheckCircleIcon className={styles.checkIcon} />
             </div>
           </Box>
         ) : (
           <TransferOptionRow
-            icon={<PersonIcon sx={iconSx} />}
+            icon={<PersonIcon className={styles.optionIcon} />}
             title={t("phoneTransfer.recipient")}
             description={t("phoneTransfer.recipientPlaceholder")}
           />
@@ -136,7 +127,7 @@ export const PhoneTransferForm = () => {
 
         {/* Комиссия */}
         <TransferOptionRow
-          icon={<PercentOutlinedIcon sx={iconSx} />}
+          icon={<PercentOutlinedIcon className={styles.optionIcon} />}
           title={t("phoneTransfer.commission")}
           value={t("phoneTransfer.free")}
         />
@@ -151,7 +142,7 @@ export const PhoneTransferForm = () => {
 
         {/* Срок зачисления */}
         <TransferOptionRow
-          icon={<ScheduleOutlinedIcon sx={iconSx} />}
+          icon={<ScheduleOutlinedIcon className={styles.optionIcon} />}
           title={t("phoneTransfer.term")}
           description={t("phoneTransfer.instantly")}
           showInfo

@@ -10,8 +10,6 @@ type TransferRecipientReceivesProps = {
   note: string;
 };
 
-const iconSx = { fill: "var(--color-text-secondary)", width: 24 };
-
 export const TransferRecipientReceives = ({
   title,
   currency,
@@ -21,7 +19,7 @@ export const TransferRecipientReceives = ({
   return (
     <Box className={styles.cardBlock}>
       <div className={styles.optionRow}>
-        <AccountBalanceWalletIcon sx={iconSx} />
+        <AccountBalanceWalletIcon className={styles.optionIcon} />
         <div className={styles.optionContent}>
           <p>{title}</p>
           <div className={styles.amountRow}>
@@ -30,14 +28,8 @@ export const TransferRecipientReceives = ({
           </div>
           <span className={styles.commissionNote}>{note}</span>
         </div>
-        <IconButton sx={{ flexShrink: 0, padding: 0 }}>
-          <InfoOutlinedIcon
-            sx={{
-              fill: "#1a73e8",
-              width: 22,
-              cursor: "pointer",
-            }}
-          />
+        <IconButton className={styles.infoButton}>
+          <InfoOutlinedIcon className={styles.infoIcon} />
         </IconButton>
       </div>
     </Box>

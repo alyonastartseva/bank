@@ -33,8 +33,8 @@ export const TransferOptionRow = ({
         {value && <span className={valueClass}>{value}</span>}
         {trailing}
         {showInfo && (
-          <IconButton sx={{ flexShrink: 0, padding: 0 }}>
-            <InfoOutlinedIcon sx={{ fill: "#1a73e8", width: 22, cursor: "pointer" }} />
+          <IconButton className={styles.infoButton}>
+            <InfoOutlinedIcon className={styles.infoIcon} />
           </IconButton>
         )}
       </div>

@@ -1,6 +1,7 @@
 import { Box } from "@mui/material";
 import styles from "./TransferAmountField.module.css";
 import { formatAmount } from "@/shared/ui/Input/masks";
+import { memo } from "react";
 
 type TransferAmountFieldProps = {
   label: string;
@@ -11,14 +12,14 @@ type TransferAmountFieldProps = {
   onAmountChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
 };
 
-export const TransferAmountField = ({
+export const TransferAmountField = memo(function TransferAmountField({
   label,
   changeCurrencyLabel,
   currency,
   amount,
   onChangeCurrency,
   onAmountChange,
-}: TransferAmountFieldProps) => {
+}: TransferAmountFieldProps) {
   return (
     <Box className={styles.cardBlock}>
       <div className={styles.amountHeader}>
@@ -39,4 +40,4 @@ export const TransferAmountField = ({
       </div>
     </Box>
   );
-};
+});

@@ -7,6 +7,7 @@
   transition:
     background 0.2s ease,
     transform 0.2s ease;
+  cursor: pointer;
 }
 
 .cardBlock:hover {
@@ -76,6 +77,18 @@
   border: none !important;
 }
 
+.avatarGroup {
+  gap: 1px;
+}
+
+.avatarRed {
+  background-color: #eb0a24 !important;
+}
+
+.avatarOrange {
+  background-color: #f79f1a !important;
+}
+
 .cardSelectorInfo {
   flex: 1;
   display: flex;
@@ -132,6 +145,21 @@
   font-size: 20px;
   font-weight: 500;
   color: var(--color-text-primary);
+}
+
+.infoButton {
+  padding: 0 !important;
+  flex-shrink: 0 !important;
+}
+
+.arrowIcon {
+  color: var(--color-text-secondary);
+  font-size: 24px !important;
+  transition: transform 0.2s !important;
+}
+
+.arrowIconOpen {
+  transform: rotate(180deg);
 }
 
 .cardList {

@@ -49,3 +49,14 @@
   font-size: 13px;
   color: var(--color-text-secondary);
 }
+
+.infoButton {
+  flex-shrink: 0 !important;
+  padding: 0 !important;
+}
+
+.infoIcon {
+  color: #1a73e8;
+  width: 22px !important;
+  cursor: pointer;
+}

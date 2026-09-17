@@ -26,18 +26,14 @@ export const TransferCardSelector = ({
   const isCompact = variant === "compact";
 
   return (
-    <Box
-      className={styles.cardBlock}
-      sx={{ cursor: "pointer" }}
-      onClick={() => setOpen(!open)}
-    >
+    <Box className={styles.cardBlock} onClick={() => setOpen(!open)}>
       <span className={styles.blockLabel}>{label}</span>
 
       <div className={styles.cardSelectorRow}>
         <Box className={isCompact ? styles.brandLogoCompact : styles.brandLogo}>
-          <AvatarGroup sx={{ gap: "1px" }}>
-            <Avatar sx={{ bgcolor: "#eb0a24" }} />
-            <Avatar sx={{ bgcolor: "#F79F1A" }} />
+          <AvatarGroup className={styles.avatarGroup}>
+            <Avatar className={styles.avatarRed} />
+            <Avatar className={styles.avatarOrange} />
           </AvatarGroup>
         </Box>
 
@@ -67,14 +63,9 @@ export const TransferCardSelector = ({
           <span className={styles.compactBalance}>{selectedCard.balance} USD</span>
         )}
 
-        <IconButton sx={{ padding: 0, flexShrink: 0 }}>
+        <IconButton className={styles.infoButton}>
           <KeyboardArrowDownIcon
-            sx={{
-              fill: "var(--color-text-secondary)",
-              fontSize: 24,
-              transform: open ? "rotate(180deg)" : "rotate(0deg)",
-              transition: "transform 0.2s",
-            }}
+            className={`${styles.arrowIcon} ${open ? styles.arrowIconOpen : ""}`}
           />
         </IconButton>
       </div>

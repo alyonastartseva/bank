@@ -20,6 +20,12 @@
   gap: 14px;
 }
 
+.optionIcon {
+  color: var(--color-text-secondary);
+  width: 24px;
+  height: 24px;
+}
+
 .optionContent {
   flex: 1;
 }
@@ -56,4 +62,15 @@
   color: var(--color-text-secondary);
   display: block;
   margin-top: 4px;
+}
+
+.infoButton {
+  flex-shrink: 0 !important;
+  padding: 0 !important;
+}
+
+.infoIcon {
+  color: #1a73e8;
+  width: 22px !important;
+  cursor: pointer;
 }
