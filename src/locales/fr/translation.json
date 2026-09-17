@@ -273,5 +273,37 @@
       "primary": "Notifications",
       "secondary": "Notifications SMS et push pour votre carte"
     }
+  },
+  "topUp": {
+    "title": "Recharger",
+    "subtitle": "Choisissez un mode de rechargement de la carte et saisissez le montant",
+    "selectCard": "Sélectionnez une carte à recharger",
+    "continue": "Continuer",
+
+    "methods": {
+      "title": "Mode de rechargement",
+      "fromCard": {
+        "primary": "Depuis une autre carte",
+        "secondary": "Crédit instantané"
+      },
+      "fromBankAccount": {
+        "primary": "Depuis un compte bancaire",
+        "secondary": "1 à 2 jours ouvrés"
+      },
+      "cashAtAtm": {
+        "primary": "En espèces au distributeur",
+        "secondary": "Crédit instantané"
+      },
+      "fromAnotherBank": {
+        "primary": "Virement depuis une autre banque",
+        "secondary": "1 à 3 jours ouvrés"
+      }
+    },
+    "amount": {
+      "title": "Montant du rechargement",
+      "enterAmount": "Saisissez le montant",
+      "changeCurrency": "Changer de devise ?",
+      "minimumAmount": "Montant minimum de rechargement"
+    }
   }
 }

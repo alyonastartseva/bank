@@ -273,5 +273,37 @@
       "primary": "通知",
       "secondary": "カードに関するSMSおよびプッシュ通知"
     }
+  },
+  "topUp": {
+    "title": "チャージ",
+    "subtitle": "カードのチャージ方法を選択し、金額を入力してください",
+    "selectCard": "チャージするカードを選択してください",
+    "continue": "続ける",
+
+    "methods": {
+      "title": "チャージ方法",
+      "fromCard": {
+        "primary": "他のカードから",
+        "secondary": "即時入金"
+      },
+      "fromBankAccount": {
+        "primary": "銀行口座から",
+        "secondary": "1～2営業日"
+      },
+      "cashAtAtm": {
+        "primary": "ATMで現金入金",
+        "secondary": "即時入金"
+      },
+      "fromAnotherBank": {
+        "primary": "他の銀行から振込",
+        "secondary": "1～3営業日"
+      }
+    },
+    "amount": {
+      "title": "チャージ金額",
+      "enterAmount": "金額を入力",
+      "changeCurrency": "通貨を変更しますか？",
+      "minimumAmount": "最低チャージ金額"
+    }
   }
 }

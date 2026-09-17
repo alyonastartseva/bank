@@ -1,0 +1,80 @@
+import { Box } from "@mui/material";
+import styles from "./TopUpAmount.module.css";
+import { useState } from "react";
+import InfoIcon from "@mui/icons-material/Info";
+import { useTranslation } from "react-i18next";
+
+interface TopUpAmountProps {
+  currency?: string;
+}
+
+export const TopUpAmount = ({ currency }: TopUpAmountProps) => {
+  const { t } = useTranslation();
+  const [amount, setAmount] = useState("");
+
+  const handleValidationInput = (
+    event: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const value = event.target.value;
+
+    if (/^[0-9.,]*$/.test(value)) {
+      setAmount(value);
+    }
+  };
+
+  const quickAmounts = [100, 500, 1000];
+
+  return (
+    <Box className={styles.topUpAmountContainer}>
+      <p className={styles.primaryText}>
+        {t("topUp.amount.title")}
+      </p>
+
+      <Box className={styles.amountBox}>
+        <Box className={styles.amountCard}>
+          <div className={styles.amountHeader}>
+            <span className={styles.amountLabel}>
+              {t("topUp.amount.enterAmount")}
+            </span>
+
+            <button type="button" className={styles.changeCurrency}>
+              {t("topUp.amount.changeCurrency")}
+            </button>
+          </div>
+
+          <div className={styles.amountRow}>
+            <span className={styles.currencySymbol}>{currency}</span>
+
+            <input
+              type="text"
+              className={styles.amountValue}
+              value={amount}
+              onChange={handleValidationInput}
+              placeholder="0,00"
+            />
+          </div>
+        </Box>
+
+        <Box className={styles.quickAmounts}>
+          {quickAmounts.map((item) => (
+            <button
+              className={styles.quickAmountsBtn}
+              key={item}
+              onClick={() => setAmount(String(item))}
+            >
+              {item} {currency}
+            </button>
+          ))}
+        </Box>
+      </Box>
+
+      <Box className={styles.infoBox}>
+        <InfoIcon className={styles.infoIcon} />
+
+        <p className={styles.infoText}>
+          {t("topUp.amount.minimumAmount")} 10,00 {currency}
+        </p>
+      </Box>
+    </Box>
+  );
+};
