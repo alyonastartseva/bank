@@ -79,10 +79,11 @@ useEffect(() => {
   if (!isScannerOpen) return;
 
   setScanError(null);
+  let isActive = true;
 
   const startCamera = async () => {
     if (!navigator.mediaDevices?.getUserMedia) {
-      setScanError("Ваш браузер не поддерживает камеру.");
+      setScanError(t("scanner.browserNotSupported"));
       return;
     }
 
@@ -90,23 +91,32 @@ useEffect(() => {
       const stream = await navigator.mediaDevices.getUserMedia({
         video: { facingMode: "environment" },
       });
+
+      if (!isActive) {
+        stream.getTracks().forEach((track) => track.stop());
+        return;
+      }
+
       streamRef.current = stream;
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
       }
-    } catch {
-      setScanError("Не удалось получить доступ к камере.");
+    } catch (err) {
+      console.warn("Ошибка доступа к камере:", err);
+      setScanError(t("scanner.cameraAccessError"));
     }
   };
 
   startCamera();
 
   return () => {
+    isActive = false;
     if (streamRef.current) {
       streamRef.current.getTracks().forEach((track) => track.stop());
+      streamRef.current = null;
     }
   };
-}, [isScannerOpen]);
+}, [isScannerOpen, t]);
 
 const handleRecognize = async () => {
     if (!videoRef.current) return;
@@ -146,12 +156,13 @@ if (digits.length >= CARD_NUMBER_LENGTH) {
   }
   closeScanner();
 } else {
-  setScanError("Не удалось распознать номер карты. Попробуйте ещё раз.");
+  setScanError(t("scanner.recognizeError"));
 }
       }
-    } catch (err) {
-      console.error("Ошибка:", err);
-    } finally {
+   } catch (err) {
+  console.warn("Ошибка распознавания:", err);
+  setScanError(t("scanner.recognizeError"));
+} finally {
       setIsRecognizing(false);
     }
   };
@@ -274,14 +285,14 @@ if (digits.length >= CARD_NUMBER_LENGTH) {
         className={`${styles.scannerCloseButton} ${styles.scannerRecognizeButton}`}
         disabled={isRecognizing}
       >
-        {isRecognizing ? "Распознавание..." : "Сканировать"}
+        {isRecognizing ? t("scanner.recognizing") : t("scanner.scan")}
       </button>
 
       <button
         onClick={closeScanner}
         className={`${styles.scannerCloseButton} ${styles.scannerCloseSecondary}`}
       >
-        Закрыть
+        {t("scanner.close")}
       </button>
 
      {scanError && (

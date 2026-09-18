@@ -242,6 +242,16 @@
     "instantly": "Instantly",
     "transferMoney": "Transfer money"
   },
+  "scanner": {
+  "browserNotSupported": "Your browser does not support camera.",
+  "cameraAccessError": "Failed to access camera.",
+  "loading": "Camera loading...",
+  "recognizeError": "Failed to recognize card number. Please try again.", 
+  "scan": "Scan",
+  "recognizing": "Recognizing...",
+  "close": "Close"
+},
+
   "bankTransfer": {
     "title": "To Account",
     "subtitle": "By details",
