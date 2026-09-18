@@ -249,5 +249,11 @@
       "primary": "Notifications de carte",
       "secondary": "Notifications SMS et push relatives aux transactions"
     }
-  }
+  },
+  "copy": "Copier",
+  "copied": "Copié !",
+  "show": "Afficher",
+  "hide": "Masquer",
+  "billingAddress": "Adresse de facturation",
+  "noBillingAddress": "Non spécifiée"
 }

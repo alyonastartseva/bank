@@ -249,5 +249,11 @@
       "primary": "Kartenbenachrichtigungen",
       "secondary": "SMS- und Push-Benachrichtigungen zu Transaktionen"
     }
-  }
+  },
+  "copy": "Kopieren",
+  "copied": "Kopiert!",
+  "show": "Anzeigen",
+  "hide": "Ausblenden",
+  "billingAddress": "Rechnungsadresse",
+  "noBillingAddress": "Nicht angegeben"
 }

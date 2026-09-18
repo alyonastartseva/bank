@@ -2,6 +2,7 @@ import React from "react";
 import Typography from "@mui/material/Typography";
 import { Button, Stack, Tooltip } from "@mui/material";
 import { ContentCopy } from "@mui/icons-material";
+import { useTranslation } from "react-i18next";
 
 interface ICopyItemProps {
   title: string;
@@ -11,6 +12,7 @@ interface ICopyItemProps {
 
 const CopyItem = ({ title, value, copyValue }: ICopyItemProps) => {
   const [copied, setCopied] = React.useState<boolean>(false);
+  const { t } = useTranslation();
 
   const copyHandler = async () => {
     try {
@@ -31,7 +33,7 @@ const CopyItem = ({ title, value, copyValue }: ICopyItemProps) => {
       <Typography sx={{ color: "var(--color-text-muted)", fontSize: "var(--font-xs)" }}>
         {title}
       </Typography>
-      <Tooltip title={!copied ? "Скопировать" : "Скопировано!"}>
+      <Tooltip title={!copied ? t("copy") : t("copied")}>
         <Button
           sx={{
             color: "var(--color-text-muted)",

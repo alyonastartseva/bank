@@ -298,5 +298,11 @@
       "primary": "Card notifications",
       "secondary": "SMS and push notifications about transactions"
     }
-  }
+  },
+  "copy": "Copy",
+  "copied": "Copied!",
+  "show": "Show",
+  "hide": "Hide",
+  "billingAddress": "Billing address",
+  "noBillingAddress": "Not specified"
 }

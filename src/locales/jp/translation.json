@@ -249,6 +249,12 @@
     "notification": {
       "primary": "カード通知",
       "secondary": "取引に関するSMSおよびプッシュ通知"
-    }
+    },
+    "copy": "コピー",
+    "copied": "コピーしました！",
+    "show": "表示",
+    "hide": "非表示",
+    "billingAddress": "請求先住所",
+    "noBillingAddress": "未指定"
   }
 }

@@ -6,6 +6,7 @@ import type { Card } from "@/entities/card/model/types.ts";
 import CopyItem from "@/shared/ui/CopyItem/CopyItem.tsx";
 import HiddenItem from "@/shared/ui/HiddenItem/HiddenItem.tsx";
 import ActionItem from "@/shared/ui/ActionItem/ActionItem.tsx";
+import { useTranslation } from "react-i18next";
 
 interface ICardInfoProps {
   card: Card;
@@ -14,6 +15,7 @@ interface ICardInfoProps {
 const CardInfo = ({ card }: ICardInfoProps) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
+  const { t } = useTranslation();
 
   return (
     <Stack
@@ -35,13 +37,13 @@ const CardInfo = ({ card }: ICardInfoProps) => {
         }
         spacing={2}
       >
-        <CopyItem title={"Номер карты"} value={card.maskedPan} />
+        <CopyItem title={t("addNewCard.cardNumber")} value={card.maskedPan} />
         <HiddenItem title={"CVC/CVV"} value={card.cvv || "322"} />
         <CopyItem
-          title={"Срок действия"}
+          title={t("addNewCard.expiryDate")}
           value={`${card.expiryMonth}/${card.expiryYear}`}
         />
-        <ActionItem title={"Адрес для выставления счета"} value={"Не указано"} />
+        <ActionItem title={t("billingAddress")} value={t("noBillingAddress")} />
       </Stack>
     </Stack>
   );
