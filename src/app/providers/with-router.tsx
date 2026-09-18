@@ -29,6 +29,7 @@ import LanguagePage from "@/pages/language/LanguagePage";
 import ChangePasswordPage from "@/pages/change-password/ChangePasswordPage";
 import ChangePinPage from "@/pages/change-pin/ChangePinPage";
 import TermsPage from "@/pages/terms/ui/TermsPage.tsx";
+import OpenAccountPage from "@/pages/open-account/OpenAccountPage";
 
 import AccountsManagementPage from "@/pages/accounts-management/AccountsManagementPage";
 import CardTransferPage from "@/pages/card-transfer";
@@ -65,6 +66,7 @@ const router = createBrowserRouter([
       { path: AppRoutes.MY_CARDS, element: <MyCardsPage /> },
       { path: AppRoutes.SETTINGS, element: <SettingsPage /> },
       { path: AppRoutes.INFO_CARD, element: <InfoAboutCard /> },
+      { path: AppRoutes.OPEN_ACCOUNT, element: <OpenAccountPage /> }
     ],
   },
 

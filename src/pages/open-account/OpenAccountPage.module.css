@@ -1,0 +1,157 @@
+.pageContainer {
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+}
+
+.pageHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  background-color: var(--color-bg);
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px 0;
+  justify-content: center;
+}
+
+.pageTitle {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+  color: var(--color-text-primary);
+}
+
+.pageSubtitle {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.layoutGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.accountsList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.accountCard {
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  background-color: var(--color-item-bg);
+  border-radius: 16px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    opacity: 0.9;
+  }
+
+  &.active {
+    border: 1px solid #2b5bf4;
+  }
+}
+
+.iconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  margin-right: 16px;
+  flex-shrink: 0;
+}
+
+.cardText {
+  flex-grow: 1;
+}
+
+.cardTitle {
+  font-size: var(--font-md, 16px);
+  font-weight: 500;
+  color: var(--color-text-primary);
+  margin: 0 0 4px 0;
+}
+
+.cardDesc {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.infoSidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.advantagesCard {
+  background-color: var(--color-item-bg);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.advantageItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.advantageTitle {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  margin: 0 0 4px 0;
+}
+
+.supportCard {
+  background-color: rgba(43, 91, 244, 0.1);
+  border: 1px solid rgba(43, 91, 244, 0.2);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.supportLink {
+  color: #2b5bf4;
+  font-size: var(--font-sm, 14px);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 12px;
+  cursor: pointer;
+}
+
+@media (min-width: 900px) {
+  .pageContainer {
+    padding: 32px 40px;
+    max-width: 1440px;
+  }
+
+  .layoutGrid {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 24px;
+    align-items: start;
+  }
+}
