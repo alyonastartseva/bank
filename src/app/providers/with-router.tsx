@@ -66,7 +66,7 @@ const router = createBrowserRouter([
       { path: AppRoutes.MY_CARDS, element: <MyCardsPage /> },
       { path: AppRoutes.SETTINGS, element: <SettingsPage /> },
       { path: AppRoutes.INFO_CARD, element: <InfoAboutCard /> },
-      { path: AppRoutes.OPEN_ACCOUNT, element: <OpenAccountPage /> }
+      { path: AppRoutes.OPEN_ACCOUNT, element: <OpenAccountPage /> },
     ],
   },
 
