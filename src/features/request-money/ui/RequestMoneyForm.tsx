@@ -15,6 +15,8 @@ import { DateInput } from "@/shared/ui/Input/presets/DateInput.tsx";
 import { emailRegex } from "@/shared/lib/validation/rules.ts";
 import { Box } from "@mui/material";
 import { useDebitMutation } from "@/entities/account/api/account-api";
+import { CurrencySelectModal } from "@/features/select-currency";
+import type { CurrencyCode } from "@/entities/currency";
 
 export interface RequestMoneyData {
   amount: string;
@@ -45,6 +47,8 @@ export const RequestMoneyForm = ({ initialData, onSucces }: RequestMoneyFormProp
   const [year, setYear] = useState<string>("");
   const [amount, setAmount] = useState<string>("");
   const [formError, setFormError] = useState<string>("");
+  const [currency, setCurrency] = useState<CurrencyCode>("USD");
+  const [isCurrencyModal, setIsCurrencyModal] = useState(false);
 
   const iconSx = { fill: "#A2A2A7", width: 22 };
 
@@ -99,6 +103,12 @@ export const RequestMoneyForm = ({ initialData, onSucces }: RequestMoneyFormProp
       setFormError(t(`requestMoney.requestError`));
     }
   };
+
+  const handleConfirm = (value: CurrencyCode) => {
+    setCurrency(value);
+    setIsCurrencyModal(false);
+
+  }
 
   return (
     <form className={styles.form} onSubmit={handleSubmit}>
@@ -210,12 +220,14 @@ export const RequestMoneyForm = ({ initialData, onSucces }: RequestMoneyFormProp
       <Box className={styles.amountCard}>
         <div className={styles.amountHeader}>
           <span className={styles.amountLabel}>{t("requestMoney.enterAmount")}</span>
-          <button type="button" className={styles.changeCurrency}>
+          <button
+            onClick={() => { setIsCurrencyModal(true) }}
+            type="button" className={styles.changeCurrency}>
             {t("requestMoney.changeCurrency")}
           </button>
         </div>
         <div className={styles.amountRow}>
-          <span className={styles.currencySymbol}>USD</span>
+          <span className={styles.currencySymbol}>{currency}</span>
           <input
             type="text"
             className={styles.amountValue}
@@ -225,6 +237,12 @@ export const RequestMoneyForm = ({ initialData, onSucces }: RequestMoneyFormProp
           />
         </div>
       </Box>
+      <CurrencySelectModal
+        open={isCurrencyModal}
+        onConfirm={handleConfirm }
+        selectedCode={currency}
+        onClose={()=>{setIsCurrencyModal(false)}}
+      />
 
       {formError && <p className={styles.errorMessage}>{formError}</p>}
 

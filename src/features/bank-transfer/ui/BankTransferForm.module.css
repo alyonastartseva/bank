@@ -147,6 +147,13 @@
   color: #d32f2f;
   cursor: pointer;
   flex-shrink: 0;
+  border: none;
+}
+
+button.changeCurrencyLink {
+  font-size: 14px;
+  font-weight: 500;
+  color: #d32f2f;
 }
 
 .changeCurrencyLink:hover {
@@ -257,7 +264,7 @@
   transition: background 0.2s;
 }
 
-.detailRow:focus-within + .divider {
+.detailRow:focus-within+.divider {
   background: #1a73e8;
 }
 
