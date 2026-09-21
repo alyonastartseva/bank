@@ -28,7 +28,7 @@ import RequestMoneyPage from "@/pages/request-money/RequestMoneyPage";
 import LanguagePage from "@/pages/language/LanguagePage";
 import ChangePasswordPage from "@/pages/change-password/ChangePasswordPage";
 import TermsPage from "@/pages/terms/ui/TermsPage.tsx";
-import { TopUpPage } from "@/pages/top-up/TopUpPage";
+import TopUpPage from "@/pages/top-up/TopUpPage";
 
 import AccountsManagementPage from "@/pages/accounts-management/AccountsManagementPage";
 import CardTransferPage from "@/pages/card-transfer";

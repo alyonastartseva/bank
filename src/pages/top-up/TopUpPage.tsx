@@ -1,4 +1,3 @@
-
 import { ProfileHeader } from "@/widgets/profile-header/ui/ProfileHeader";
 import { Container, Box } from "@mui/material";
 import styles from "./TopUpPage.module.css";
@@ -9,11 +8,10 @@ import { useGetMyAccountsQuery } from "@/entities/account/api/account-api";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
-export const TopUpPage = () => {
+const TopUpPage = () => {
   const navigate = useNavigate();
   const { data: accountsResponse } = useGetMyAccountsQuery();
-  const {t} = useTranslation();
-  
+  const { t } = useTranslation();
 
   const accounts = accountsResponse?.content ?? [];
   return (
@@ -35,10 +33,11 @@ export const TopUpPage = () => {
           {accounts.length > 0 && <TopUpAmount currency={accounts[0].currency} />}
         </Box>
 
-        <button className={styles.continueBtn}
-        onClick = {() => navigate("/")}
-        >{t("topUp.continue")}</button>
+        <button className={styles.continueBtn} onClick={() => navigate("/")}>
+          {t("topUp.continue")}
+        </button>
       </Box>
     </Container>
   );
 };
+export default TopUpPage;

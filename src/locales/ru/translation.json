@@ -350,6 +350,12 @@
       "enterAmount": "Введите сумму",
       "changeCurrency": "Сменить валюту?",
       "minimumAmount": "Минимальная сумма пополнения"
+    },
+    "cardSwiper": {
+      "ariaLabel": {
+        "left": "Предыдущая карта",
+        "right": "Следующая карта"
+      }
     }
   }
 }

@@ -304,6 +304,12 @@
       "enterAmount": "金額を入力",
       "changeCurrency": "通貨を変更しますか？",
       "minimumAmount": "最低チャージ金額"
+    },
+    "cardSwiper": {
+      "ariaLabel": {
+        "left": "前のカード",
+        "right": "次のカード"
+      }
     }
   }
 }

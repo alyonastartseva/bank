@@ -354,6 +354,12 @@
       "enterAmount": "Enter amount",
       "changeCurrency": "Change currency?",
       "minimumAmount": "Minimum top-up amount"
+    },
+    "cardSwiper": {
+      "ariaLabel": {
+        "left": "Previous card",
+        "right": "Next card"
+      }
     }
   }
 }

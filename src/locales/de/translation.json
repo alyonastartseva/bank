@@ -304,6 +304,12 @@
       "enterAmount": "Betrag eingeben",
       "changeCurrency": "Währung ändern?",
       "minimumAmount": "Mindestaufladebetrag"
+    },
+    "cardSwiper": {
+      "ariaLabel": {
+        "left": "Vorherige Karte",
+        "right": "Nächste Karte"
+      }
     }
   }
 }

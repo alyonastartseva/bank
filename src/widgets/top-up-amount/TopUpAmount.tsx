@@ -9,12 +9,15 @@ interface TopUpAmountProps {
 }
 
 export const TopUpAmount = ({ currency }: TopUpAmountProps) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [amount, setAmount] = useState("");
 
-  const handleValidationInput = (
-    event: React.ChangeEvent<HTMLInputElement>
-  ) => {
+  const amountPlaceholder = new Intl.NumberFormat(i18n.language, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(0);
+
+  const handleValidationInput = (event: React.ChangeEvent<HTMLInputElement>) => {
     const value = event.target.value;
 
     if (/^[0-9.,]*$/.test(value)) {
@@ -26,16 +29,12 @@ export const TopUpAmount = ({ currency }: TopUpAmountProps) => {
 
   return (
     <Box className={styles.topUpAmountContainer}>
-      <p className={styles.primaryText}>
-        {t("topUp.amount.title")}
-      </p>
+      <p className={styles.primaryText}>{t("topUp.amount.title")}</p>
 
       <Box className={styles.amountBox}>
         <Box className={styles.amountCard}>
           <div className={styles.amountHeader}>
-            <span className={styles.amountLabel}>
-              {t("topUp.amount.enterAmount")}
-            </span>
+            <span className={styles.amountLabel}>{t("topUp.amount.enterAmount")}</span>
 
             <button type="button" className={styles.changeCurrency}>
               {t("topUp.amount.changeCurrency")}
@@ -50,7 +49,7 @@ export const TopUpAmount = ({ currency }: TopUpAmountProps) => {
               className={styles.amountValue}
               value={amount}
               onChange={handleValidationInput}
-              placeholder="0,00"
+              placeholder={amountPlaceholder}
             />
           </div>
         </Box>

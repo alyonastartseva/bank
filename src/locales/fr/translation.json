@@ -304,6 +304,12 @@
       "enterAmount": "Saisissez le montant",
       "changeCurrency": "Changer de devise ?",
       "minimumAmount": "Montant minimum de rechargement"
+    },
+    "cardSwiper": {
+      "ariaLabel": {
+        "left": "Carte précédente",
+        "right": "Carte suivante"
+      }
     }
   }
 }
