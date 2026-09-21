@@ -4,12 +4,9 @@ import { Box, Typography } from "@mui/material";
 import { transactionDetailsMocks } from "@/entities/transaction/model/transactionDetailsMock";
 import { useParams } from "react-router-dom";
 
-
-const TransactionDetails = () => {
-
+const TransactionDetails = () => {  
   const params = useParams();
   const id = params.id;
-
 
   const currentTransaction = transactionDetailsMocks?.find(el => el.id === id)
   if (currentTransaction === undefined) {
