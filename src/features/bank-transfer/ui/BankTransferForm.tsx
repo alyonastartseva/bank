@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { Avatar, AvatarGroup, Box, IconButton } from "@mui/material";
+import { Avatar, AvatarGroup, Box, Button, IconButton } from "@mui/material";
 import PercentOutlinedIcon from "@mui/icons-material/PercentOutlined";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import ScheduleOutlinedIcon from "@mui/icons-material/ScheduleOutlined";
@@ -10,6 +10,8 @@ import styles from "./BankTransferForm.module.css";
 import { cardMock } from "@/widgets/card/cardMock";
 import type { cardType } from "@/shared/types/cardType";
 import { formatAmount, parseAmount } from "@/shared/ui/Input/masks";
+import { CurrencySelectModal } from "@/features/select-currency";
+import type { CurrencyCode } from "@/entities/currency";
 
 const cards: (cardType & { balance: string })[] = [
   { ...cardMock, balance: "2 458,65" },
@@ -52,6 +54,8 @@ export const BankTransferForm = () => {
   const [accountNumber, setAccountNumber] = useState("US12 3456 7890 1234 5678 9012");
   const [bank, setBank] = useState("JPMorgan Chase Bank, N.A.");
   const [swift, setSwift] = useState("CHASUS33XXX");
+  const [isModal, setIsModal] = useState(false);
+  const [currency, setCurrency] = useState<CurrencyCode>("USD");
 
   const recipientAmount = useMemo(
     () =>
@@ -64,6 +68,11 @@ export const BankTransferForm = () => {
   const handleAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const parsed = parseAmount(e.target.value);
     setAmount(parsed);
+  };
+
+  const handleAddCurrency = (currency: CurrencyCode) => {
+    setCurrency(currency);
+    setIsModal(false);
   };
 
   return (
@@ -113,9 +122,8 @@ export const BankTransferForm = () => {
               {cards.map((card) => (
                 <div
                   key={card.id}
-                  className={`${styles.cardListItem} ${
-                    selectedCard.id === card.id ? styles.cardListItemSelected : ""
-                  }`}
+                  className={`${styles.cardListItem} ${selectedCard.id === card.id ? styles.cardListItemSelected : ""
+                    }`}
                   onClick={(e) => {
                     e.stopPropagation();
                     setSelectedCard(card);
@@ -136,12 +144,16 @@ export const BankTransferForm = () => {
         <Box className={styles.cardBlock}>
           <div className={styles.amountHeader}>
             <span className={styles.blockLabel}>{t("bankTransfer.enterAmount")}</span>
-            <span className={styles.changeCurrencyLink}>
+            <Button
+              sx={{ fontSize: "inherit", textTransform: "none" }}
+              onClick={() => setIsModal(true)}
+              className={styles.changeCurrencyLink}
+            >
               {t("bankTransfer.changeCurrency")}?
-            </span>
+            </Button>
           </div>
           <div className={styles.amountRow}>
-            <span className={styles.currencyLabel}>USD</span>
+            <span className={styles.currencyLabel}>{currency}</span>
             <input
               type="text"
               className={styles.amountInput}
@@ -151,7 +163,14 @@ export const BankTransferForm = () => {
             />
           </div>
         </Box>
-
+        {isModal && (
+          <CurrencySelectModal
+            open={isModal}
+            onClose={() => setIsModal(false)}
+            onConfirm={handleAddCurrency}
+            selectedCode={currency}
+          />
+        )}
         {/* Реквизиты получателя */}
         <Box className={styles.cardBlock}>
           <div className={styles.detailsHeader}>
