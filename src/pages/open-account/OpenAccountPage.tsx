@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { Box, IconButton, useMediaQuery } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
+import { useState } from "react";
 
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
@@ -22,37 +23,36 @@ const accountOptions = [
     id: "current",
     title: "Текущий счет",
     description: "Для повседневных операций: платежи, переводы, покупки",
-    icon: <AccountBalanceWalletIcon sx={{ color: "#2B5BF4" }} />,
-    bgColor: "rgba(43, 91, 244, 0.15)",
-    isActive: true,
+    icon: <AccountBalanceWalletIcon className={styles.iconBlue} />,
+    bgClass: styles.bgBlue,
   },
   {
     id: "cumulative",
     title: "Накопительный счет",
     description: "Копите с выгодной ставкой и получайте доход",
-    icon: <SavingsIcon sx={{ color: "#9747FF" }} />,
-    bgColor: "rgba(151, 71, 255, 0.15)",
+    icon: <SavingsIcon className={styles.iconPurple} />,
+    bgClass: styles.bgPurple,
   },
   {
     id: "deposit",
     title: "Вклад",
     description: "Разместите средства на выгодных условиях",
-    icon: <AccountBalanceIcon sx={{ color: "#27AE60" }} />,
-    bgColor: "rgba(39, 174, 96, 0.15)",
+    icon: <AccountBalanceIcon className={styles.iconGreen} />,
+    bgClass: styles.bgGreen,
   },
   {
     id: "currency",
     title: "Валютный счет",
     description: "Для операций в иностранной валюте и хранения средств",
-    icon: <CurrencyExchangeIcon sx={{ color: "#F2994A" }} />,
-    bgColor: "rgba(242, 153, 74, 0.15)",
+    icon: <CurrencyExchangeIcon className={styles.iconOrange} />,
+    bgClass: styles.bgOrange,
   },
   {
     id: "business",
     title: "Счет для бизнеса",
     description: "Удобное управление финансами вашего бизнеса",
-    icon: <BusinessCenterIcon sx={{ color: "#9747FF" }} />,
-    bgColor: "rgba(151, 71, 255, 0.15)",
+    icon: <BusinessCenterIcon className={styles.iconPurple} />,
+    bgClass: styles.bgPurple,
   },
 ];
 
@@ -60,17 +60,17 @@ const advantages = [
   {
     title: "Надежно",
     description: "Современные технологии защиты ваших средств",
-    icon: <ShieldOutlinedIcon sx={{ color: "#2B5BF4" }} />,
+    icon: <ShieldOutlinedIcon className={styles.iconBlue} />,
   },
   {
     title: "Быстро",
     description: "Открытие счета — всего несколько минут",
-    icon: <FlashOnOutlinedIcon sx={{ color: "#2B5BF4" }} />,
+    icon: <FlashOnOutlinedIcon className={styles.iconBlue} />,
   },
   {
     title: "Удобно",
     description: "Управляйте счетами в приложении и веб-версии",
-    icon: <LockOutlinedIcon sx={{ color: "#2B5BF4" }} />,
+    icon: <LockOutlinedIcon className={styles.iconBlue} />,
   },
 ];
 
@@ -79,17 +79,14 @@ export default function OpenAccountPage() {
   const theme = useTheme();
   const isDesktop = useMediaQuery(theme.breakpoints.up("md"));
 
+  const [selectedAccountId, setSelectedAccountId] = useState("current");
+
   return (
     <div className={styles.pageContainer}>
       <Box className={layoutStyles.stack || ""}>
         <Box className={styles.pageHeader}>
-          <IconButton
-            onClick={() => navigate(-1)}
-            sx={{ width: 42, height: 42, backgroundColor: "var(--color-item-bg)" }}
-          >
-            <ArrowBackIcon
-              sx={{ fill: "var(--color-text-primary)", width: 20, height: 20 }}
-            />
+          <IconButton onClick={() => navigate(-1)} className={styles.backButton}>
+            <ArrowBackIcon className={styles.arrowBackIcon} />
           </IconButton>
 
           <Box className={styles.titleBlock}>
@@ -107,17 +104,18 @@ export default function OpenAccountPage() {
             {accountOptions.map((acc) => (
               <Box
                 key={acc.id}
-                className={`${styles.accountCard} ${acc.isActive ? styles.active : ""}`}
-                onClick={() => console.log("Выбран счет:", acc.id)}
+                className={`${styles.accountCard} ${acc.id === selectedAccountId ? styles.active : ""}`}
+                onClick={() => {
+                  setSelectedAccountId(acc.id);
+                  console.log("Выбран счет:", acc.id);
+                }}
               >
-                <Box className={styles.iconWrapper} sx={{ backgroundColor: acc.bgColor }}>
-                  {acc.icon}
-                </Box>
+                <Box className={`${styles.iconWrapper} ${acc.bgClass}`}>{acc.icon}</Box>
                 <Box className={styles.cardText}>
                   <h3 className={styles.cardTitle}>{acc.title}</h3>
                   <p className={styles.cardDesc}>{acc.description}</p>
                 </Box>
-                <ChevronRightIcon sx={{ color: "var(--color-text-secondary)" }} />
+                <ChevronRightIcon className={styles.chevronIcon} />
               </Box>
             ))}
           </Box>
@@ -149,10 +147,10 @@ function SupportCard() {
   return (
     <Box className={styles.supportCard}>
       <Box className={styles.advantageItem}>
-        <InfoOutlinedIcon sx={{ color: "#2B5BF4" }} />
+        <InfoOutlinedIcon className={styles.iconBlue} />
         <Box>
           <h4 className={styles.advantageTitle}>Остались вопросы?</h4>
-          <p className={styles.cardDesc} style={{ fontSize: "12px" }}>
+          <p className={`${styles.cardDesc} ${styles.smallText}`}>
             Наши специалисты помогут вам выбрать подходящий счет
           </p>
           <div className={styles.supportLink}>

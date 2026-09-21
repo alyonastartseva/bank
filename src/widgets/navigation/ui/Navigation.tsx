@@ -6,6 +6,7 @@ import myCardsIcon from "@/shared/icons/myCards.svg";
 import statisticsIcon from "@/shared/icons/statistics.svg";
 import settingsIcon from "@/shared/icons/settings.svg";
 import logoutIcon from "@/shared/icons/out.svg";
+import AddIcon from "@mui/icons-material/Add";
 
 import homeActiveIcon from "@/shared/icons/homeIsActive.svg";
 import myCardsActiveIcon from "@/shared/icons/myCardsIsActive.svg";
@@ -16,6 +17,7 @@ import { NavigationLink } from "@/widgets/navigation/ui/NavigationLink.tsx";
 import { useMediaQuery } from "@mui/material";
 import useAuth from "@/shared/hooks/useAuth";
 import { useTranslation } from "react-i18next";
+import { useLocation, useNavigate } from "react-router-dom";
 
 const useNavItems = () => {
   const { t } = useTranslation();
@@ -63,6 +65,10 @@ const useLogoutItem = () => {
 
 export function Navigation() {
   const isDesktop = useMediaQuery("(min-width: 720px)");
+   const navigate = useNavigate();
+   const { t } = useTranslation();
+   const { pathname } = useLocation();
+  const isOpenAccountActive = pathname === AppRoutes.OPEN_ACCOUNT;
 
   const login = JSON.parse(String(localStorage.getItem("bank_user")));
   const { signOut } = useAuth(login);
@@ -85,7 +91,22 @@ export function Navigation() {
             <NavigationLink item={item} />
           </li>
         ))}
+       {isDesktop && (
+          <li>
+            <button
+              className={`${styles.openAccountBtn} ${isOpenAccountActive ? styles.openAccountActive : ''}`}
+              onClick={() => navigate(AppRoutes.OPEN_ACCOUNT)}
+            >
+              <AddIcon sx={{ width: 28, height: 28 }} />
+              <span className={styles.label}>{t("openAccount.title")}</span>
+            </button>
+          </li>
+        )}
       </ul>
+
+
+
+
       {isDesktop && <NavigationLink item={logoutItem} onLogout={signOut} />}
     </nav>
   );

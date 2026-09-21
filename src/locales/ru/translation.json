@@ -164,6 +164,11 @@
   "myCards": {
     "title": "Мои карты"
   },
+
+  "openAccount": {
+    "title": "Открыть счет"
+  },
+
   "recentTransactions": {
     "title": "Последние транзакции",
     "viewAll": "Смотреть все"

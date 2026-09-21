@@ -155,3 +155,50 @@
     align-items: start;
   }
 }
+
+.backButton {
+  width: 42px;
+  height: 42px;
+  background-color: var(--color-item-bg);
+}
+
+.arrowBackIcon {
+  color: var(--color-text-primary);
+  fill: var(--color-text-primary);
+  width: 20px;
+  height: 20px;
+}
+
+.chevronIcon {
+  color: var(--color-text-secondary);
+}
+
+.smallText {
+  font-size: 12px;
+}
+
+.iconBlue {
+  color: #2b5bf4;
+}
+.iconPurple {
+  color: #9747ff;
+}
+.iconGreen {
+  color: #27ae60;
+}
+.iconOrange {
+  color: #f2994a;
+}
+
+.bgBlue {
+  background-color: rgba(43, 91, 244, 0.15);
+}
+.bgPurple {
+  background-color: rgba(151, 71, 255, 0.15);
+}
+.bgGreen {
+  background-color: rgba(39, 174, 96, 0.15);
+}
+.bgOrange {
+  background-color: rgba(242, 153, 74, 0.15);
+}
