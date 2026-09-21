@@ -17,14 +17,6 @@
     transform 0.2s ease;
 }
 
-.errorMessage {
-  color: #d32f2f;
-  font-size: 14px;
-  text-align: center;
-  margin: 0;
-  padding: 8px 0;
-}
-
 .cardBlock:hover {
   background: var(--color-bg-hover);
   transform: translateY(-2px);
@@ -147,13 +139,6 @@
   color: #d32f2f;
   cursor: pointer;
   flex-shrink: 0;
-  border: none;
-}
-
-button.changeCurrencyLink {
-  font-size: 14px;
-  font-weight: 500;
-  color: #d32f2f;
 }
 
 .changeCurrencyLink:hover {
@@ -264,7 +249,7 @@ button.changeCurrencyLink {
   transition: background 0.2s;
 }
 
-.detailRow:focus-within+.divider {
+.detailRow:focus-within + .divider {
   background: #1a73e8;
 }
 
@@ -285,7 +270,6 @@ button.changeCurrencyLink {
   margin: 0 0 6px;
   color: var(--color-text-primary);
 }
-
 .commissionValue {
   font-size: 16px;
   font-weight: 500;

@@ -236,9 +236,7 @@
     "monthlyDueBy": "Monthly due by",
     "enterAmount": "Enter Your Amount",
     "changeCurrency": "Change Currency?",
-    "sendMoney": "Send Money",
-    "fillAllFields": "Please fill in all required fields",
-    "requestError": "Failed to send data"
+    "sendMoney": "Send Money"
   },
   "sendMoney": {
     "sendTo": "Send to",
@@ -262,8 +260,7 @@
     "recipientGets": "Recipient will receive",
     "processingTime": "Processing time",
     "instantly": "Instantly",
-    "transferButton": "Transfer money",
-    "requestError": "Failed to send data"
+    "transferButton": "Transfer money"
   },
   "cardTransfer": {
     "title": "To Card",
@@ -276,8 +273,7 @@
     "free": "Free",
     "term": "Transfer time",
     "instantly": "Instantly",
-    "transferMoney": "Transfer money",
-    "requestError": "Failed to send data"
+    "transferMoney": "Transfer money"
   },
   "bankTransfer": {
     "title": "To Account",
@@ -297,8 +293,7 @@
     "withCommission": "Including commission",
     "term": "Transfer time",
     "termValue": "1-3 business days",
-    "transferMoney": "Transfer money",
-    "transferError": "Transfer failed"
+    "transferMoney": "Transfer money"
   },
   "home": {
     "title": "Home"

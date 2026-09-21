@@ -17,6 +17,7 @@ import styles from "./TransactionDescription.module.css";
 import type { TransactionDirection } from "@/entities/transaction/model/transactionDirection";
 import { NavLink } from "react-router-dom";
 
+
 type DescriptionProps = {
     id: string;
     amount: number;
@@ -29,6 +30,7 @@ type DescriptionProps = {
     createdAt: string;
     country: string;
     merchantLocation: string;
+
 }
 
 const TransactionDescription = ({
@@ -45,13 +47,16 @@ const TransactionDescription = ({
     merchantLocation
 }: DescriptionProps) => {
 
+
     const { t, i18n } = useTranslation();
     const formattedDate = formatDate(createdAt, i18n.language);
     const formattedTime = formatTime(createdAt, i18n.language);
     const formattedAmount = formatCurrency(amount, currency, i18n.language);
     const StatusIcon = statusIconsMap[status];
     return (
+
         <Stack className={styles.descriptionContainer}>
+
             <Box className={styles.transactionWrapper}>
                 <Box className={styles.wrapper}>
                     <Typography className={styles.leftSection}>{t(`transactionDetails.labels.amount`)}</Typography>
@@ -61,7 +66,8 @@ const TransactionDescription = ({
                     <Typography className={styles.leftSection}>{t(`transactionDetails.labels.commission`)}</Typography>
                     <Typography>{commission}</Typography>
                 </Box>
-                
+
+
             </Box>
             <Divider variant="middle"
                 className={styles.divider}></Divider>
@@ -121,6 +127,7 @@ const TransactionDescription = ({
                 </Typography>
             </NavLink>
         </Stack>
+
     )
 }
 

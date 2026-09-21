@@ -10,13 +10,9 @@ import {
   validateName,
   validateRequired,
 } from "@/shared/ui/Input/validators.ts";
-import { paymentDetails } from "../modal/mocks";
 import { DateInput } from "@/shared/ui/Input/presets/DateInput.tsx";
 import { emailRegex } from "@/shared/lib/validation/rules.ts";
 import { Box } from "@mui/material";
-import { useDebitMutation } from "@/entities/account/api/account-api";
-import { CurrencySelectModal } from "@/features/select-currency";
-import type { CurrencyCode } from "@/entities/currency";
 
 export interface RequestMoneyData {
   amount: string;
@@ -27,7 +23,8 @@ export interface RequestMoneyData {
 }
 
 interface RequestMoneyFormProps {
-  onSucces?: () => void;
+  onSubmit: (data: RequestMoneyData) => void;
+  isLoading?: boolean;
   initialData?: {
     fullName: string;
     email: string;
@@ -36,9 +33,13 @@ interface RequestMoneyFormProps {
   };
 }
 
-export const RequestMoneyForm = ({ initialData, onSucces }: RequestMoneyFormProps) => {
+export const RequestMoneyForm = ({
+  onSubmit,
+  isLoading = false,
+  initialData,
+}: RequestMoneyFormProps) => {
   const { t } = useTranslation();
-  const [requestMoneyAction, { isLoading }] = useDebitMutation();
+
   const [payerName, setPayerName] = useState<string>(initialData?.fullName || "");
   const [email, setEmail] = useState<string>(initialData?.email || "");
   const [description, setDescription] = useState<string>(initialData?.description || "");
@@ -47,8 +48,6 @@ export const RequestMoneyForm = ({ initialData, onSucces }: RequestMoneyFormProp
   const [year, setYear] = useState<string>("");
   const [amount, setAmount] = useState<string>("");
   const [formError, setFormError] = useState<string>("");
-  const [currency, setCurrency] = useState<CurrencyCode>("USD");
-  const [isCurrencyModal, setIsCurrencyModal] = useState(false);
 
   const iconSx = { fill: "#A2A2A7", width: 22 };
 
@@ -71,42 +70,22 @@ export const RequestMoneyForm = ({ initialData, onSucces }: RequestMoneyFormProp
     isMonthlyDueByValid &&
     isAmountValid;
 
-  const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     setFormError("");
 
     if (!isFormValid) {
-      setFormError(t(`requestMoney.fillAllFields`));
+      setFormError(t("requestMoney.fillAllFields"));
       return;
     }
-    try {
-      const idempotencyKey = crypto.randomUUID();
 
-      await requestMoneyAction({
-        sourceAccountId: paymentDetails.sourceAccountId,
-        targetAccountId: paymentDetails.targetAccountId,
-        amount: Number(amount),
-        currency: paymentDetails.currency,
-        idempotencyKey: idempotencyKey,
-      }).unwrap();
-
-      setFormError("");
-      setAmount("");
-      setDay("");
-      setDescription("");
-      setEmail("");
-      setMonth("");
-      setPayerName("");
-      setYear("");
-      onSucces?.(); // уведомляем родителя об успешном завершении запроса
-    } catch {
-      setFormError(t(`requestMoney.requestError`));
-    }
-  };
-
-  const handleConfirm = (value: CurrencyCode) => {
-    setCurrency(value);
-    setIsCurrencyModal(false);
+    onSubmit({
+      amount,
+      payerName,
+      email,
+      description,
+      monthlyDueBy,
+    });
   };
 
   return (
@@ -168,6 +147,7 @@ export const RequestMoneyForm = ({ initialData, onSucces }: RequestMoneyFormProp
           disabled={isLoading}
         />
       </div>
+
       <div className={styles.field}>
         <div className={styles.dateLabelWrapper}>
           <span className={styles.dateLabel}>{t("requestMoney.monthlyDueBy")}</span>
@@ -218,18 +198,12 @@ export const RequestMoneyForm = ({ initialData, onSucces }: RequestMoneyFormProp
       <Box className={styles.amountCard}>
         <div className={styles.amountHeader}>
           <span className={styles.amountLabel}>{t("requestMoney.enterAmount")}</span>
-          <button
-            onClick={() => {
-              setIsCurrencyModal(true);
-            }}
-            type="button"
-            className={styles.changeCurrency}
-          >
+          <button type="button" className={styles.changeCurrency}>
             {t("requestMoney.changeCurrency")}
           </button>
         </div>
         <div className={styles.amountRow}>
-          <span className={styles.currencySymbol}>{currency}</span>
+          <span className={styles.currencySymbol}>USD</span>
           <input
             type="text"
             className={styles.amountValue}
@@ -239,15 +213,9 @@ export const RequestMoneyForm = ({ initialData, onSucces }: RequestMoneyFormProp
           />
         </div>
       </Box>
-      <CurrencySelectModal
-        open={isCurrencyModal}
-        onConfirm={handleConfirm}
-        selectedCode={currency}
-        onClose={() => {
-          setIsCurrencyModal(false);
-        }}
-      />
+
       {formError && <p className={styles.errorMessage}>{formError}</p>}
+
       <button
         type="submit"
         className={styles.sendButton}

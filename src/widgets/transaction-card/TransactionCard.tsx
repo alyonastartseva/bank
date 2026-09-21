@@ -3,6 +3,9 @@ import { Box } from "@mui/material";
 import { ShortDescription } from "../../entities/transaction/ui/shortDescription/ui/ShortDescription";
 import { TransactionDescription } from "@/entities/transaction/ui/description/ui/TransactionDescription";
 
+
+
+
 const TransactionCard = ({ transaction }: { transaction: TransactionDetailsResponse }) => {
   return (
     <Box>
@@ -15,6 +18,7 @@ const TransactionCard = ({ transaction }: { transaction: TransactionDetailsRespo
         createdAt={transaction.createdAt}
         category={transaction.category}
         type={transaction.type}
+
       />
       <TransactionDescription
         id={transaction.id}

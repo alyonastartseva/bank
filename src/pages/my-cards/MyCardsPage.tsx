@@ -19,12 +19,12 @@ import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { AppRoutes } from "@/shared/config/routes";
 import { TransactionLatest } from "@/widgets/transaction-latest";
-import CardSettings from "@/widgets/CardSettings/CardSettings.tsx";
 
 const MyCardsPage = () => {
   const { t } = useTranslation();
   const theme = useTheme();
   const isDesktop = useMediaQuery(theme.breakpoints.up("lg"));
+
   const navigate = useNavigate();
 
   const {
@@ -34,7 +34,7 @@ const MyCardsPage = () => {
   } = useGetMyAccountsQuery();
 
   const accounts = accountsResponse?.content ?? [];
-  
+
   const handleAddCard = () => {
     navigate(AppRoutes.ADD_NEW_CARD);
   };
@@ -42,6 +42,7 @@ const MyCardsPage = () => {
   return (
     <Box className={layoutStyles.page}>
       {!isDesktop ? <DecorativeEllipse /> : ""}
+
       <Box className={layoutStyles.container}>
         <div className={layoutStyles.stack}>
           <Box className={isDesktop ? styles.cardWrapperDesktop : styles.cardWrapper}>
@@ -56,7 +57,7 @@ const MyCardsPage = () => {
                 variant={isDesktop ? "desktop" : "default"}
               />
             )}
-            
+
             <button
               type="button"
               className={styles.addCardButton}
@@ -70,7 +71,6 @@ const MyCardsPage = () => {
           <TransactionLatest />
           <RecentTransactions limit={3} />
           <MonthlyLimit />
-          <CardSettings />
           <BottomNavigation />
         </div>
       </Box>
