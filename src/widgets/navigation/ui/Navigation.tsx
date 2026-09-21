@@ -65,9 +65,9 @@ const useLogoutItem = () => {
 
 export function Navigation() {
   const isDesktop = useMediaQuery("(min-width: 720px)");
-   const navigate = useNavigate();
-   const { t } = useTranslation();
-   const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const { t } = useTranslation();
+  const { pathname } = useLocation();
   const isOpenAccountActive = pathname === AppRoutes.OPEN_ACCOUNT;
 
   const login = JSON.parse(String(localStorage.getItem("bank_user")));
@@ -91,10 +91,10 @@ export function Navigation() {
             <NavigationLink item={item} />
           </li>
         ))}
-       {isDesktop && (
+        {isDesktop && (
           <li>
             <button
-              className={`${styles.openAccountBtn} ${isOpenAccountActive ? styles.openAccountActive : ''}`}
+              className={`${styles.openAccountBtn} ${isOpenAccountActive ? styles.openAccountActive : ""}`}
               onClick={() => navigate(AppRoutes.OPEN_ACCOUNT)}
             >
               <AddIcon sx={{ width: 28, height: 28 }} />
@@ -103,9 +103,6 @@ export function Navigation() {
           </li>
         )}
       </ul>
-
-
-
 
       {isDesktop && <NavigationLink item={logoutItem} onLogout={signOut} />}
     </nav>
