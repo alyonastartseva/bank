@@ -83,7 +83,7 @@ export default function OpenAccountPage() {
 
   return (
     <div className={styles.pageContainer}>
-      <Box className={layoutStyles.stack || ""}>
+      <Box className={layoutStyles.stack}>
         <Box className={styles.pageHeader}>
           <IconButton onClick={() => navigate(-1)} className={styles.backButton}>
             <ArrowBackIcon className={styles.arrowBackIcon} />
