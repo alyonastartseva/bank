@@ -3,7 +3,7 @@ import {
   formatDate,
   formatTime,
   formatCurrency,
-} from "../../../../../shared/lib/validation/formatters"
+} from "../../../../../shared/lib/validation/formatters";
 import { useTranslation } from "react-i18next";
 import {
   statusStylesMap,
@@ -57,15 +57,16 @@ const ShortDescription = ({
           {t(`transactionItem.name.${name}`, { defaultValue: name })}
         </Typography>
         <Typography>{t(`transactionDetails.category.${category}`)}</Typography>
-        <Box className = {styles.date}>
+        <Box className={styles.date}>
           <Typography>{date}</Typography>
           <Typography>{time}</Typography>
         </Box>
       </Stack>
 
-      <Box  className={styles.statusContainer}>
+      <Box className={styles.statusContainer}>
         <StatusIcon
-          className={`${styles.statusIcon} ${styles[StatusiconStyle]}`}></StatusIcon>
+          className={`${styles.statusIcon} ${styles[StatusiconStyle]}`}
+        ></StatusIcon>
         <Typography className={styles[statusStylesMap[status]]}>
           {t(`transactionDetails.status.${status}`)}
         </Typography>

@@ -218,7 +218,9 @@
     "monthlyDueBy": "Срок возврата до",
     "enterAmount": "Введите сумму",
     "changeCurrency": "Сменить валюту?",
-    "sendMoney": "Отправить запрос"
+    "sendMoney": "Отправить запрос",
+    "fillAllFields": "Пожалуйста, заполните все обязательные поля",
+    "requestError": "Ошибка отправки данных"
   },
   "sendMoney": {
     "title": "Отправить деньги",
@@ -227,6 +229,24 @@
     "enterAmount": "Введите сумму",
     "changeCurrency": "Изменить валюту?",
     "sendMoney": "Отправить деньги"
+  },
+  "transferBetweenAccounts": {
+    "title": "Между своими счетами",
+    "history": "История переводов",
+    "source": "Откуда",
+    "available": "Доступно",
+    "swapAccounts": "Поменять счета местами",
+    "destination": "Куда",
+    "afterTransfer": "После перевода",
+    "exchangeRate": "Курс обмена",
+    "updated": "Обновлено 15 секунд назад",
+    "commission": "Комиссия",
+    "free": "Бесплатно",
+    "recipientGets": "Получатель получит",
+    "processingTime": "Срок зачисления",
+    "instantly": "Моментально",
+    "transferButton": "Перевести деньги",
+    "requestError": "Ошибка отправки данных"
   },
   "cardTransfer": {
     "title": "На карту",
@@ -239,7 +259,8 @@
     "free": "Бесплатно",
     "term": "Срок зачисления",
     "instantly": "Моментально",
-    "transferMoney": "Перевести деньги"
+    "transferMoney": "Перевести деньги",
+    "requestError": "Ошибка отправки данных"
   },
   "bankTransfer": {
     "title": "На счёт",
@@ -259,7 +280,8 @@
     "withCommission": "С учётом комиссии",
     "term": "Срок зачисления",
     "termValue": "1–3 рабочих дня",
-    "transferMoney": "Перевести деньги"
+    "transferMoney": "Перевести деньги",
+    "transferError": "Не удалось совершить перевод"
   },
   "selectCurrency": {
     "title": "Выберите валюту",

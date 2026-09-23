@@ -1,1 +1,1 @@
-export {TransactionDescription} from "./ui/TransactionDescription";
+export { TransactionDescription } from "./ui/TransactionDescription";

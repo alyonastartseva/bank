@@ -15,9 +15,7 @@ export default function TransferBetweenAccountsPage() {
     <Container maxWidth="md">
       <Box>
         <Box className={layoutStyles.stack}>
-
           <TransferBetweenAccounts amount={navigationState?.amount ?? "36.00"} />
-
         </Box>
       </Box>
     </Container>

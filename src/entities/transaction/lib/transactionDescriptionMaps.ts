@@ -7,7 +7,6 @@ import ErrorIcon from "@mui/icons-material/Error";
 import ChangeCircleIcon from "@mui/icons-material/ChangeCircle";
 import HistoryToggleOffIcon from "@mui/icons-material/HistoryToggleOff";
 
-
 export const statusStylesMap: Record<TransactionStatus, string> = {
   [TransactionStatus.COMPLETED]: "statusCompleted",
   [TransactionStatus.PENDING]: "statusPending",

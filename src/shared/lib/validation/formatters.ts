@@ -24,7 +24,7 @@ export const formatDate = (value: string, language: string): string => {
   return new Intl.DateTimeFormat(language, {
     day: "numeric",
     month: "long",
-    year: "numeric"
+    year: "numeric",
   }).format(dateObj);
 };
 
@@ -37,14 +37,18 @@ export const formatTime = (value: string, language: string): string => {
   const dateObj = new Date(value);
   return new Intl.DateTimeFormat(language, {
     hour: "2-digit",
-    minute: "2-digit"
+    minute: "2-digit",
   }).format(dateObj);
 };
 
 /**
  *  Форматирует число в  строку с символом валюты (например: $5.99 или 5 000 ₽)
  */
-export const formatCurrency = (amount: number, currency: string, lang: string): string => {
+export const formatCurrency = (
+  amount: number,
+  currency: string,
+  lang: string
+): string => {
   if (amount === undefined || amount === null) return "";
 
   return new Intl.NumberFormat(lang, {
