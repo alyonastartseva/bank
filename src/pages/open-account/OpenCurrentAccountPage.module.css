@@ -46,7 +46,6 @@
   line-height: 1.4;
 }
 
-
 .stepperContainer {
   display: flex;
   align-items: center;
@@ -98,14 +97,12 @@
   min-width: 20px;
 }
 
-
 .layoutGrid {
   display: flex;
   flex-direction: column;
   gap: 24px;
   width: 100%;
 }
-
 
 .formSection {
   background-color: var(--color-item-bg, #16181e);
@@ -303,7 +300,6 @@
   font-weight: 500;
   color: var(--color-text-primary);
   margin: 0 0 4px 0;
-
 }
 
 .securityDesc {
@@ -339,7 +335,6 @@
 .iconGray {
   /* color:rgba(0, 0, 0, 0.5);
   font-size: 18px !important; */
-
 }
 
 .securityItemText {

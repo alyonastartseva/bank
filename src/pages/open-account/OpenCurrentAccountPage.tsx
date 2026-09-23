@@ -66,7 +66,9 @@ export default function OpenCurrentAccountPage() {
         <Box className={styles.stepperContainer}>
           <div className={styles.step}>
             <div className={`${styles.stepCircle} ${styles.activeStep}`}>1</div>
-            <span className={`${styles.stepLabel} ${styles.activeLabel}`}>Личные данные</span>
+            <span className={`${styles.stepLabel} ${styles.activeLabel}`}>
+              Личные данные
+            </span>
           </div>
           <div className={styles.stepLine}></div>
           <div className={styles.step}>
@@ -90,14 +92,30 @@ export default function OpenCurrentAccountPage() {
 
             {/* Блок: ФИО */}
             <Box className={styles.inputGrid3}>
-              <InputField label="Фамилия" placeholder="Введите фамилию" icon={<PersonOutlineIcon />} />
-              <InputField label="Имя" placeholder="Введите имя" icon={<PersonOutlineIcon />} />
-              <InputField label="Отчество" placeholder="Введите отчество" icon={<PersonOutlineIcon />} />
+              <InputField
+                label="Фамилия"
+                placeholder="Введите фамилию"
+                icon={<PersonOutlineIcon />}
+              />
+              <InputField
+                label="Имя"
+                placeholder="Введите имя"
+                icon={<PersonOutlineIcon />}
+              />
+              <InputField
+                label="Отчество"
+                placeholder="Введите отчество"
+                icon={<PersonOutlineIcon />}
+              />
             </Box>
 
             {/* Блок: Дата и Пол */}
             <Box className={styles.inputGrid2}>
-              <InputField label="Дата рождения" placeholder="ДД.ММ.ГГГГ" icon={<CalendarTodayIcon />} />
+              <InputField
+                label="Дата рождения"
+                placeholder="ДД.ММ.ГГГГ"
+                icon={<CalendarTodayIcon />}
+              />
               <Box className={styles.inputGroup}>
                 <label className={styles.label}>Пол</label>
                 <Box className={styles.genderToggle}>
@@ -119,8 +137,16 @@ export default function OpenCurrentAccountPage() {
 
             {/* Блок: Контакты */}
             <Box className={styles.inputGrid2}>
-              <InputField label="Мобильный телефон" placeholder="+7 (___) ___-__-__" icon={<PhoneOutlinedIcon />} />
-              <InputField label="Email" placeholder="example@mail.ru" icon={<MailOutlineIcon />} />
+              <InputField
+                label="Мобильный телефон"
+                placeholder="+7 (___) ___-__-__"
+                icon={<PhoneOutlinedIcon />}
+              />
+              <InputField
+                label="Email"
+                placeholder="example@mail.ru"
+                icon={<MailOutlineIcon />}
+              />
             </Box>
 
             {/* Блок: Адрес */}
@@ -129,14 +155,34 @@ export default function OpenCurrentAccountPage() {
             </Box>
 
             <Box className={styles.inputGrid2}>
-              <InputField label="Город" placeholder="Введите город" icon={<LocationOnOutlinedIcon />} />
-              <InputField label="Улица" placeholder="Введите улицу" icon={<SignpostOutlinedIcon />} />
+              <InputField
+                label="Город"
+                placeholder="Введите город"
+                icon={<LocationOnOutlinedIcon />}
+              />
+              <InputField
+                label="Улица"
+                placeholder="Введите улицу"
+                icon={<SignpostOutlinedIcon />}
+              />
             </Box>
 
             <Box className={styles.inputGrid3}>
-              <InputField label="Дом" placeholder="Введите дом" icon={<HomeOutlinedIcon />} />
-              <InputField label="Корпус" placeholder="Введите корпус" icon={<DomainOutlinedIcon />} />
-              <InputField label="Квартира" placeholder="Введите квартиру" icon={<MeetingRoomOutlinedIcon />} />
+              <InputField
+                label="Дом"
+                placeholder="Введите дом"
+                icon={<HomeOutlinedIcon />}
+              />
+              <InputField
+                label="Корпус"
+                placeholder="Введите корпус"
+                icon={<DomainOutlinedIcon />}
+              />
+              <InputField
+                label="Квартира"
+                placeholder="Введите квартиру"
+                icon={<MeetingRoomOutlinedIcon />}
+              />
             </Box>
 
             {/* Кнопка отправки */}
@@ -154,7 +200,8 @@ export default function OpenCurrentAccountPage() {
                   <h4 className={styles.securityTitle}>Ваши данные под защитой</h4>
                 </Box>
                 <p className={styles.securityDesc}>
-                  Мы гарантируем полную конфиденциальность и безопасность вашей информации.
+                  Мы гарантируем полную конфиденциальность и безопасность вашей
+                  информации.
                 </p>
                 <Box className={styles.securityList}>
                   {securityAdvantages.map((adv, idx) => (
@@ -174,7 +221,15 @@ export default function OpenCurrentAccountPage() {
 }
 
 // Вспомогательный компонент для инпута с иконкой
-function InputField({ label, placeholder, icon }: { label: string; placeholder: string; icon: React.ReactNode }) {
+function InputField({
+  label,
+  placeholder,
+  icon,
+}: {
+  label: string;
+  placeholder: string;
+  icon: React.ReactNode;
+}) {
   return (
     <Box className={styles.inputGroup}>
       <label className={styles.label}>{label}</label>

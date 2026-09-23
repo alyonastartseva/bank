@@ -9,12 +9,10 @@ import styles from "./TransactionLatest.module.css";
 const TRANSACTION_LIMIT = 5;
 
 export const TransactionLatest = () => {
-
   const { t } = useTranslation();
   const navigate = useNavigate();
 
-
-  const data = transactions.slice(0, TRANSACTION_LIMIT)
+  const data = transactions.slice(0, TRANSACTION_LIMIT);
   return (
     <Box component="section" className={styles.container}>
       <Box component="div" className={styles.titleContainer}>
