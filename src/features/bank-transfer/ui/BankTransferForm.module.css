@@ -149,7 +149,6 @@
   flex-shrink: 0;
   border: none;
 }
-
 button.changeCurrencyLink {
   font-size: 14px;
   font-weight: 500;
@@ -264,7 +263,7 @@ button.changeCurrencyLink {
   transition: background 0.2s;
 }
 
-.detailRow:focus-within+.divider {
+.detailRow:focus-within + .divider {
   background: #1a73e8;
 }
 
@@ -285,7 +284,6 @@ button.changeCurrencyLink {
   margin: 0 0 6px;
   color: var(--color-text-primary);
 }
-
 .commissionValue {
   font-size: 16px;
   font-weight: 500;

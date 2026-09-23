@@ -51,14 +51,14 @@ export const BankTransferForm = () => {
   const [selectedCard, setSelectedCard] = useState(cards[0]);
   const [showCardSelector, setShowCardSelector] = useState(false);
   const [amount, setAmount] = useState("36.00");
+  const [isModal, setIsModal] = useState(false);
+  const [currency, setCurrency] = useState<CurrencyCode>("USD");
 
   const [bankCountry, setBankCountry] = useState("США");
   const [recipient, setRecipient] = useState("John Smith");
   const [accountNumber, setAccountNumber] = useState("US12 3456 7890 1234 5678 9012");
   const [bank, setBank] = useState("JPMorgan Chase Bank, N.A.");
   const [swift, setSwift] = useState("CHASUS33XXX");
-  const [isModal, setIsModal] = useState(false);
-  const [currency, setCurrency] = useState<CurrencyCode>("USD");
 
   const recipientAmount = useMemo(
     () =>
@@ -149,8 +149,9 @@ export const BankTransferForm = () => {
               {cards.map((card) => (
                 <div
                   key={card.id}
-                  className={`${styles.cardListItem} ${selectedCard.id === card.id ? styles.cardListItemSelected : ""
-                    }`}
+                  className={`${styles.cardListItem} ${
+                    selectedCard.id === card.id ? styles.cardListItemSelected : ""
+                  }`}
                   onClick={(e) => {
                     e.stopPropagation();
                     setSelectedCard(card);
@@ -190,6 +191,7 @@ export const BankTransferForm = () => {
             />
           </div>
         </Box>
+
         {isModal && (
           <CurrencySelectModal
             open={isModal}
@@ -198,6 +200,7 @@ export const BankTransferForm = () => {
             selectedCode={currency}
           />
         )}
+
         {/* Реквизиты получателя */}
         <Box className={styles.cardBlock}>
           <div className={styles.detailsHeader}>

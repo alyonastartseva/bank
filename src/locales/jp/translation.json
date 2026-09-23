@@ -94,6 +94,12 @@
     "jp": "日本語",
     "fr": "フランス語"
   },
+  "country": {
+    "UnitedStates": "アメリカ合衆国",
+    "Russia": "ロシア",
+    "Sweden": "スウェーデン",
+    "Kazakhstan": "カザフスタン"
+  },
   "transaction": {
     "title": "取引",
     "sellAll": "すべて売却",
@@ -123,6 +129,33 @@
     "loading": "読み込み中...",
     "empty": "取引フィールドは空っています",
     "errorMessage": "読み込みエラー"
+  },
+  "transactionDetails": {
+    "title": "取引の詳細",
+    "status": {
+      "COMPLETED": "成功",
+      "FAILED": "拒否",
+      "PENDING": "保留中"
+    },
+    "category": {
+      "Entertainment": "エンターテインメント",
+      "Shopping": "ショッピング",
+      "Transaction": "振込",
+      "Music": "音楽"
+    },
+    "labels": {
+      "amount": "金額",
+      "category": "カテゴリー",
+      "status": "ステータス",
+      "dateTime": "日時",
+      "sourceAccount": "振替元口座",
+      "commission": "手数料",
+      "authCode": "承認コード",
+      "merchantLocation": "加盟店所在地",
+      "countryLabel": "国",
+      "transactionId": "取引ID",
+      "downloadReceipt": "レシートをダウンロード"
+    }
   },
   "accountsManagement": {
     "title": "口座管理",
@@ -279,24 +312,5 @@
   "common": {
     "loading": "読み込み中...",
     "retry": "再試行"
-  },
-  "cardSettings": {
-    "title": "カード設定",
-    "cardManagement": {
-      "primary": "カード管理",
-      "secondary": "カードの利用停止、再発行など"
-    },
-    "changePIN": {
-      "primary": "PINコードの変更",
-      "secondary": "カードの新しいPINコードを設定"
-    },
-    "security": {
-      "primary": "セキュリティ",
-      "secondary": "3Dセキュア、確認、利用制限"
-    },
-    "notifications": {
-      "primary": "通知",
-      "secondary": "カードに関するSMSおよびプッシュ通知"
-    }
   }
 }

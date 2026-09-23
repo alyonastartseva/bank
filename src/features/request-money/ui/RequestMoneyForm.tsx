@@ -49,7 +49,6 @@ export const RequestMoneyForm = ({ initialData, onSucces }: RequestMoneyFormProp
   const [formError, setFormError] = useState<string>("");
   const [currency, setCurrency] = useState<CurrencyCode>("USD");
   const [isCurrencyModal, setIsCurrencyModal] = useState(false);
-
   const iconSx = { fill: "#A2A2A7", width: 22 };
 
   // Собираем дату для валидации
@@ -103,12 +102,10 @@ export const RequestMoneyForm = ({ initialData, onSucces }: RequestMoneyFormProp
       setFormError(t(`requestMoney.requestError`));
     }
   };
-
   const handleConfirm = (value: CurrencyCode) => {
     setCurrency(value);
     setIsCurrencyModal(false);
-
-  }
+  };
 
   return (
     <form className={styles.form} onSubmit={handleSubmit}>
@@ -221,8 +218,12 @@ export const RequestMoneyForm = ({ initialData, onSucces }: RequestMoneyFormProp
         <div className={styles.amountHeader}>
           <span className={styles.amountLabel}>{t("requestMoney.enterAmount")}</span>
           <button
-            onClick={() => { setIsCurrencyModal(true) }}
-            type="button" className={styles.changeCurrency}>
+            onClick={() => {
+              setIsCurrencyModal(true);
+            }}
+            type="button"
+            className={styles.changeCurrency}
+          >
             {t("requestMoney.changeCurrency")}
           </button>
         </div>
@@ -237,11 +238,14 @@ export const RequestMoneyForm = ({ initialData, onSucces }: RequestMoneyFormProp
           />
         </div>
       </Box>
+
       <CurrencySelectModal
         open={isCurrencyModal}
-        onConfirm={handleConfirm }
+        onConfirm={handleConfirm}
         selectedCode={currency}
-        onClose={()=>{setIsCurrencyModal(false)}}
+        onClose={() => {
+          setIsCurrencyModal(false);
+        }}
       />
 
       {formError && <p className={styles.errorMessage}>{formError}</p>}
