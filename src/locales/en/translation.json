@@ -249,7 +249,8 @@
   "recognizeError": "Failed to recognize card number. Please try again.", 
   "scan": "Scan",
   "recognizing": "Recognizing...",
-  "close": "Close"
+  "close": "Close",
+  "invalidCard": "Card number validation failed. Please try again."
 },
 
   "bankTransfer": {

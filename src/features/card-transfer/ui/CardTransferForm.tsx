@@ -150,11 +150,14 @@ ctx.putImageData(imageData, 0, 0);
         const digits = ocrData.text.replace(/\D/g, "");
 if (digits.length >= CARD_NUMBER_LENGTH) {
   const number = digits.slice(0, CARD_NUMBER_LENGTH);
-  setCardNumber(number);
+
   if (validateCard(number).isValid) {
+    setCardNumber(number);
     setRecipientName("AR Jonson");
+    closeScanner();
+  } else {
+    setScanError(t("scanner.invalidCard"));
   }
-  closeScanner();
 } else {
   setScanError(t("scanner.recognizeError"));
 }
