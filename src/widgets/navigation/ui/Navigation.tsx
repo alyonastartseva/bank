@@ -61,7 +61,11 @@ const useLogoutItem = () => {
   return logoutItem;
 };
 
-export function Navigation() {
+interface NavigationProps {
+  variant?: "default" | "drawer";
+}
+
+export function Navigation({ variant = "default" }: NavigationProps) {
   const isDesktop = useMediaQuery("(min-width: 720px)");
 
   const login = JSON.parse(String(localStorage.getItem("bank_user")));
@@ -69,13 +73,12 @@ export function Navigation() {
   const navItems = useNavItems();
   const logoutItem = useLogoutItem();
   return (
-    <nav className={styles.bottomNav}>
+    <nav
+      className={`${styles.bottomNav} ${variant === "drawer" ? styles.drawerNav : ""}`}
+    >
       <NfcIcon
         sx={{
-          fontSize: 50,
-          "@media (max-width: 720px)": {
-            display: "none",
-          },
+          fontSize: 50
         }}
         className={styles.logo}
       />
@@ -86,7 +89,9 @@ export function Navigation() {
           </li>
         ))}
       </ul>
-      {isDesktop && <NavigationLink item={logoutItem} onLogout={signOut} />}
+      {(isDesktop || variant === "drawer") && (
+        <NavigationLink item={logoutItem} onLogout={signOut} />
+      )}
     </nav>
   );
 }

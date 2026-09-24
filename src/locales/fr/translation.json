@@ -273,5 +273,39 @@
       "primary": "Notifications",
       "secondary": "Notifications SMS et push pour votre carte"
     }
+  },
+  "loanApplication": {
+    "title": "Demande de prêt",
+    "description": "Renseignez les informations nécessaires pour calculer et demander un prêt",
+    "continue": "Continuer",
+    "calculateAnother": "Calculer une autre option",
+    "amount": {
+      "title": "Montant du prêt",
+      "changeCurrency": "Changer de devise",
+      "availableUpTo": "Disponible jusqu'à"
+    },
+    "paymentType": {
+      "title": "Type de remboursement",
+      "annuity": "Mensualités constantes",
+      "annuityDescription": "Mensualités égales",
+      "differentiated": "Amortissement constant",
+      "differentiatedDescription": "Mensualités dégressives"
+    },
+    "calculation": {
+      "title": "Simulation préliminaire",
+      "monthlyPayment": "Mensualité",
+      "interestRate": "Taux d'intérêt",
+      "perYear": "par an",
+      "overpayment": "Total des intérêts",
+      "totalAmount": "Montant total à rembourser"
+    },
+    "term": {
+      "title": "Durée du prêt",
+      "months_one": "{{count}} mois",
+      "months_other": "{{count}} mois"
+    },
+    "info": {
+      "notice": "Les conditions définitives vous seront communiquées après l'examen de votre demande par la banque"
+    }
   }
 }

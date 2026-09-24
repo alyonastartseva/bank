@@ -34,6 +34,7 @@ import AccountsManagementPage from "@/pages/accounts-management/AccountsManageme
 import CardTransferPage from "@/pages/card-transfer";
 import BankTransferPage from "@/pages/bank-transfer";
 import NotificationsPage from "@/pages/notifications/NotificationsPage";
+import LoanApplicationPage from "@/pages/loan-application/loanApplicationPage";
 
 const router = createBrowserRouter([
   // ========== ПУБЛИЧНЫЕ РОУТЫ (без layout) ==========
@@ -75,7 +76,10 @@ const router = createBrowserRouter([
         <MainLayout hideNavOnMobile />
       </ProtectedRoute>
     ),
-    children: [{ path: AppRoutes.REQUEST_MONEY, element: <RequestMoneyPage /> }],
+    children: [
+      { path: AppRoutes.REQUEST_MONEY, element: <RequestMoneyPage /> },
+      { path: AppRoutes.LOAN_APPLICATION, element: <LoanApplicationPage /> },
+    ],
   },
 
   //  только Header
