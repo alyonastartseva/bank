@@ -1,3 +1,5 @@
+import type { PaginatedResponse } from "@/entities/account/model/types.ts";
+
 export interface Card {
   accountId: string;
   maskedPan: string;
@@ -15,31 +17,4 @@ export interface Card {
   sensitiveDataShownOnce: boolean;
 }
 
-export interface MineCards {
-  content: Card[];
-  pageable: {
-    pageNumber: number;
-    pageSize: number;
-    sort: {
-      unsorted: boolean;
-      sorted: boolean;
-      empty: boolean;
-    };
-    offset: number;
-    unpaged: boolean;
-    paged: boolean;
-  };
-  totalPages: number;
-  totalElements: number;
-  last: boolean;
-  numberOfElements: number;
-  first: boolean;
-  size: number;
-  number: number;
-  sort: {
-    unsorted: boolean;
-    sorted: boolean;
-    empty: boolean;
-  };
-  empty: boolean;
-}
+export type MineCards = PaginatedResponse<Card>;
