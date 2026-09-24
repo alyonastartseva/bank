@@ -40,7 +40,7 @@
 }
 
 .pageSubtitle {
-  font-size: 14px;
+  font-size: 16px;
   color: var(--color-text-secondary, rgba(0, 0, 0, 0.6));
   margin: 0;
   line-height: 1.4;
@@ -105,7 +105,9 @@
 }
 
 .formSection {
-  background-color: var(--color-item-bg, #16181e);
+   background-color: #ffffff;
+  border-radius: 20px;
+  border: 1px solid #c7c6c6;
   border-radius: 20px;
   padding: 32px;
   display: flex;
@@ -160,15 +162,15 @@
 
 .label {
   font-size: 13px;
-  color: var(--color-text-secondary, rgba(255, 255, 255, 0.7));
+  color: var(--color-text-secondary, rgba(104, 98, 98, 0.7));
   margin-left: 4px;
 }
 
 .inputWrapper {
   display: flex;
   align-items: center;
-  background-color: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background-color:#f9f9fa(255, 255, 255, 0.03);
+  border: 1px solid #dcdcdc;
   border-radius: 12px;
   padding: 0 16px;
   height: 48px;
@@ -180,7 +182,7 @@
 }
 
 .inputIcon {
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(0, 0, 0, 0.4) !important;
   margin-right: 12px;
   display: flex;
   align-items: center;
@@ -202,14 +204,14 @@
 }
 
 .inputElement::placeholder {
-  color: rgba(255, 255, 255, 0.3);
+  color: rgba(0, 0, 0, 0.3) ;
 }
 
 /* Переключатель пола */
 .genderToggle {
   display: flex;
-  background-color: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: #f9f9fa;
+  border: 1px solid #dcdcdc;
   border-radius: 12px;
   height: 48px;
   overflow: hidden;
@@ -220,7 +222,7 @@
   flex: 1;
   background: transparent;
   border: none;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(0, 0, 0, 0.6);
   font-size: 14px;
   border-radius: 8px;
   cursor: pointer;
@@ -267,23 +269,24 @@
   background-color: #1e45c4;
 }
 
-/* Сайдбар (Правая часть) */
+
 .infoSidebar {
   display: flex;
   flex-direction: column;
   width: 100%;
 }
 
-.securityCard {
-  background-color: var(--color-item-bg, #16181e);
-  border-radius: 20px;
-  padding: 32px;
+
+.advantagesCard {
+  background-color: var(--color-item-bg);
+  border-radius: 16px;
+  padding: 24px;
   display: flex;
   flex-direction: column;
   gap: 24px;
 }
 
-.securityHeader {
+.advantagesHeader {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -295,50 +298,48 @@
   font-size: 32px !important;
 }
 
-.securityTitle {
+.advantagesTitle {
   font-size: 15px;
   font-weight: 500;
   color: var(--color-text-primary);
   margin: 0 0 4px 0;
 }
 
-.securityDesc {
-  font-size: 13px;
+.advantagesDesc {
+  font-size: 14px;
   color: var(--color-text-secondary, rgba(68, 68, 68, 0.6));
-  margin: 0;
   line-height: 1.5;
 }
 
-.securityList {
+.advantagesList {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
 }
 
-.securityItem {
+.advantageItem {
   display: flex;
-  align-items: flex-start;
-  gap: 16px;
+   align-items: center;
+  gap: 12px;
 }
 
-.securityIconWrapper {
-  width: 32px;
-  height: 32px;
+.advantagesIconWrapper {
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color: #dfe3eb;
   display: flex;
   justify-content: center;
   align-items: center;
   flex-shrink: 0;
 }
 
-.iconGray {
-  /* color:rgba(0, 0, 0, 0.5);
-  font-size: 18px !important; */
+.iconBlue {
+color: #2b5bf4;
 }
 
-.securityItemText {
-  font-size: 13px;
+.advantagesItemText {
+  font-size: 14px;
   color: rgba(0, 0, 0, 0.7);
   margin: 0;
   line-height: 1.4;

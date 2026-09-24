@@ -3,7 +3,7 @@ import { Box, IconButton, useMediaQuery } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
 import { useState } from "react";
 
-// Иконки MUI
+
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
 import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
@@ -22,18 +22,19 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import styles from "./OpenCurrentAccountPage.module.css";
 import layoutStyles from "@/shared/styles/pageLayout.module.css";
 
-const securityAdvantages = [
+
+const advantages = [
   {
-    title: "Данные передаются по защищенному каналу",
-    icon: <LockOutlinedIcon className={styles.iconGray} />,
+    description: "Данные передаются по защищенному каналу",
+    icon: <LockOutlinedIcon className={styles.iconBlue} />,
   },
   {
-    title: "Соответствуем требованиям банковского законодательства",
-    icon: <ShieldOutlinedIcon className={styles.iconGray} />,
+    description: "Соответствуем требованиям банковского законодательства",
+    icon: <ShieldOutlinedIcon className={styles.iconBlue} />,
   },
   {
-    title: "Используем современные методы шифрования",
-    icon: <CheckCircleOutlineIcon className={styles.iconGray} />,
+    description: "Используем современные методы шифрования",
+    icon: <CheckCircleOutlineIcon className={styles.iconBlue} />,
   },
 ];
 
@@ -66,9 +67,7 @@ export default function OpenCurrentAccountPage() {
         <Box className={styles.stepperContainer}>
           <div className={styles.step}>
             <div className={`${styles.stepCircle} ${styles.activeStep}`}>1</div>
-            <span className={`${styles.stepLabel} ${styles.activeLabel}`}>
-              Личные данные
-            </span>
+            <span className={`${styles.stepLabel} ${styles.activeLabel}`}>Личные данные</span>
           </div>
           <div className={styles.stepLine}></div>
           <div className={styles.step}>
@@ -90,32 +89,14 @@ export default function OpenCurrentAccountPage() {
               <span className={styles.stepBadge}>Шаг 1 из 3</span>
             </Box>
 
-            {/* Блок: ФИО */}
             <Box className={styles.inputGrid3}>
-              <InputField
-                label="Фамилия"
-                placeholder="Введите фамилию"
-                icon={<PersonOutlineIcon />}
-              />
-              <InputField
-                label="Имя"
-                placeholder="Введите имя"
-                icon={<PersonOutlineIcon />}
-              />
-              <InputField
-                label="Отчество"
-                placeholder="Введите отчество"
-                icon={<PersonOutlineIcon />}
-              />
+              <InputField label="Фамилия" placeholder="Введите фамилию" icon={<PersonOutlineIcon />} />
+              <InputField label="Имя" placeholder="Введите имя" icon={<PersonOutlineIcon />} />
+              <InputField label="Отчество" placeholder="Введите отчество" icon={<PersonOutlineIcon />} />
             </Box>
 
-            {/* Блок: Дата и Пол */}
             <Box className={styles.inputGrid2}>
-              <InputField
-                label="Дата рождения"
-                placeholder="ДД.ММ.ГГГГ"
-                icon={<CalendarTodayIcon />}
-              />
+              <InputField label="Дата рождения" placeholder="ДД.ММ.ГГГГ" icon={<CalendarTodayIcon />} />
               <Box className={styles.inputGroup}>
                 <label className={styles.label}>Пол</label>
                 <Box className={styles.genderToggle}>
@@ -135,82 +116,59 @@ export default function OpenCurrentAccountPage() {
               </Box>
             </Box>
 
-            {/* Блок: Контакты */}
             <Box className={styles.inputGrid2}>
-              <InputField
-                label="Мобильный телефон"
-                placeholder="+7 (___) ___-__-__"
-                icon={<PhoneOutlinedIcon />}
-              />
-              <InputField
-                label="Email"
-                placeholder="example@mail.ru"
-                icon={<MailOutlineIcon />}
-              />
+              <InputField label="Мобильный телефон" placeholder="+7 (___) ___-__-__" icon={<PhoneOutlinedIcon />} />
+              <InputField label="Email" placeholder="example@mail.ru" icon={<MailOutlineIcon />} />
             </Box>
 
-            {/* Блок: Адрес */}
             <Box className={styles.addressHeader}>
               <h3 className={styles.addressTitle}>Адрес регистрации</h3>
             </Box>
 
             <Box className={styles.inputGrid2}>
-              <InputField
-                label="Город"
-                placeholder="Введите город"
-                icon={<LocationOnOutlinedIcon />}
-              />
-              <InputField
-                label="Улица"
-                placeholder="Введите улицу"
-                icon={<SignpostOutlinedIcon />}
-              />
+              <InputField label="Город" placeholder="Введите город" icon={<LocationOnOutlinedIcon />} />
+              <InputField label="Улица" placeholder="Введите улицу" icon={<SignpostOutlinedIcon />} />
             </Box>
 
             <Box className={styles.inputGrid3}>
-              <InputField
-                label="Дом"
-                placeholder="Введите дом"
-                icon={<HomeOutlinedIcon />}
-              />
-              <InputField
-                label="Корпус"
-                placeholder="Введите корпус"
-                icon={<DomainOutlinedIcon />}
-              />
-              <InputField
-                label="Квартира"
-                placeholder="Введите квартиру"
-                icon={<MeetingRoomOutlinedIcon />}
-              />
+              <InputField label="Дом" placeholder="Введите дом" icon={<HomeOutlinedIcon />} />
+              <InputField label="Корпус" placeholder="Введите корпус" icon={<DomainOutlinedIcon />} />
+              <InputField label="Квартира" placeholder="Введите квартиру" icon={<MeetingRoomOutlinedIcon />} />
             </Box>
 
-            {/* Кнопка отправки */}
             <button className={styles.submitButton}>
               Далее <ArrowForwardIcon fontSize="small" />
             </button>
           </Box>
 
-          {/* Правая часть: Сайдбар безопасности (только Desktop) */}
+          {/* Правая часть: Сайдбар (Точно по твоим CSS классам) */}
           {isDesktop && (
             <Box className={styles.infoSidebar}>
-              <Box className={styles.securityCard}>
-                <Box className={styles.securityHeader}>
+              <Box className={styles.advantagesCard}>
+
+                {/* Шапка карточки */}
+                <Box className={styles.advantagesHeader}>
                   <ShieldOutlinedIcon className={styles.iconBlueBig} />
-                  <h4 className={styles.securityTitle}>Ваши данные под защитой</h4>
+                  <h4 className={styles.advantagesTitle}>Ваши данные под защитой</h4>
+                  <p className={styles.advantagesDesc}>
+                    Мы гарантируем полную конфиденциальность и безопасность вашей информации.
+                  </p>
                 </Box>
-                <p className={styles.securityDesc}>
-                  Мы гарантируем полную конфиденциальность и безопасность вашей
-                  информации.
-                </p>
-                <Box className={styles.securityList}>
-                  {securityAdvantages.map((adv, idx) => (
-                    <Box key={idx} className={styles.securityItem}>
-                      <Box className={styles.securityIconWrapper}>{adv.icon}</Box>
-                      <p className={styles.securityItemText}>{adv.title}</p>
+
+                {/* Список: Иконка слева, аккуратный текст справа */}
+                <Box className={styles.advantagesList}>
+                  {advantages.map((adv, idx) => (
+                    <Box key={idx} className={styles.advantageItem}>
+                      <Box className={styles.advantagesIconWrapper}>
+                        {adv.icon}
+                      </Box>
+                      <p className={styles.advantagesItemText}>
+                        {adv.description}
+                      </p>
                     </Box>
                   ))}
                 </Box>
+
               </Box>
             </Box>
           )}
@@ -220,16 +178,7 @@ export default function OpenCurrentAccountPage() {
   );
 }
 
-// Вспомогательный компонент для инпута с иконкой
-function InputField({
-  label,
-  placeholder,
-  icon,
-}: {
-  label: string;
-  placeholder: string;
-  icon: React.ReactNode;
-}) {
+function InputField({ label, placeholder, icon }: { label: string; placeholder: string; icon: React.ReactNode }) {
   return (
     <Box className={styles.inputGroup}>
       <label className={styles.label}>{label}</label>
