@@ -105,7 +105,7 @@
 }
 
 .formSection {
-   background-color: #ffffff;
+  background-color: #ffffff;
   border-radius: 20px;
   border: 1px solid #c7c6c6;
   border-radius: 20px;
@@ -169,7 +169,7 @@
 .inputWrapper {
   display: flex;
   align-items: center;
-  background-color:#f9f9fa(255, 255, 255, 0.03);
+  background-color: #f9f9fa(255, 255, 255, 0.03);
   border: 1px solid #dcdcdc;
   border-radius: 12px;
   padding: 0 16px;
@@ -204,7 +204,7 @@
 }
 
 .inputElement::placeholder {
-  color: rgba(0, 0, 0, 0.3) ;
+  color: rgba(0, 0, 0, 0.3);
 }
 
 /* Переключатель пола */
@@ -269,13 +269,11 @@
   background-color: #1e45c4;
 }
 
-
 .infoSidebar {
   display: flex;
   flex-direction: column;
   width: 100%;
 }
-
 
 .advantagesCard {
   background-color: var(--color-item-bg);
@@ -319,7 +317,7 @@
 
 .advantageItem {
   display: flex;
-   align-items: center;
+  align-items: center;
   gap: 12px;
 }
 
@@ -335,7 +333,7 @@
 }
 
 .iconBlue {
-color: #2b5bf4;
+  color: #2b5bf4;
 }
 
 .advantagesItemText {
