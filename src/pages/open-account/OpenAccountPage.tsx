@@ -1,6 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { Box, IconButton, useMediaQuery } from "@mui/material";
-import { useTheme } from "@mui/material/styles";
+import { Box, IconButton } from "@mui/material";
 import { useState } from "react";
 
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
@@ -54,6 +53,13 @@ const accountOptions = [
     icon: <BusinessCenterIcon className={styles.iconPurple} />,
     bgClass: styles.bgPurple,
   },
+  {
+    id: "support",
+    title: "Остались вопросы?",
+    description: "Наши специалисты помогут вам выбрать подходящий счет",
+    icon: <InfoOutlinedIcon className={styles.iconBlue} />,
+    bgClass: styles.bgBlue,
+  },
 ];
 
 const advantages = [
@@ -76,10 +82,17 @@ const advantages = [
 
 export default function OpenAccountPage() {
   const navigate = useNavigate();
-  const theme = useTheme();
-  const isDesktop = useMediaQuery(theme.breakpoints.up("md"));
-
   const [selectedAccountId, setSelectedAccountId] = useState("current");
+
+  const handleCardClick = (id: string) => {
+    setSelectedAccountId(id);
+    if (id === "support") {
+      navigate("/support");
+      console.log("Переход в поддержку: остались вопросы?");
+    } else {
+      console.log("Выбран счет:", id);
+    }
+  };
 
   return (
     <div className={styles.pageContainer}>
@@ -100,43 +113,45 @@ export default function OpenAccountPage() {
         </Box>
 
         <Box className={styles.layoutGrid}>
-          <Box className={styles.accountsList}>
+          <Box component="ul" className={styles.accountsList}>
             {accountOptions.map((acc) => (
-              <Box
-                key={acc.id}
-                className={`${styles.accountCard} ${acc.id === selectedAccountId ? styles.active : ""}`}
-                onClick={() => {
-                  setSelectedAccountId(acc.id);
-                  console.log("Выбран счет:", acc.id);
-                }}
-              >
-                <Box className={`${styles.iconWrapper} ${acc.bgClass}`}>{acc.icon}</Box>
-                <Box className={styles.cardText}>
-                  <h3 className={styles.cardTitle}>{acc.title}</h3>
-                  <p className={styles.cardDesc}>{acc.description}</p>
+              <li key={acc.id} className={styles.listItem}>
+                <Box
+                  component="button"
+                  type="button"
+                  className={`${styles.accountCard} ${acc.id === selectedAccountId ? styles.active : styles.accountCard}`}
+                  onClick={() => {
+                    handleCardClick(acc.id);
+                    console.log("Выбран счет:", acc.id);
+                  }}
+                >
+                  <Box className={`${styles.iconWrapper} ${acc.bgClass}`}>{acc.icon}</Box>
+
+                  <Box className={styles.cardText}>
+                    <h3 className={styles.cardTitle}>{acc.title}</h3>
+                    <p className={styles.cardDesc}>{acc.description}</p>
+                  </Box>
+                  <ChevronRightIcon className={styles.chevronIcon} />
                 </Box>
-                <ChevronRightIcon className={styles.chevronIcon} />
-              </Box>
+              </li>
             ))}
           </Box>
 
-          {isDesktop && (
-            <Box className={styles.infoSidebar}>
-              <Box className={styles.advantagesCard}>
-                {advantages.map((adv) => (
-                  <Box key={adv.title} className={styles.advantageItem}>
-                    {adv.icon}
-                    <Box>
-                      <h4 className={styles.advantageTitle}>{adv.title}</h4>
-                      <p className={styles.cardDesc}>{adv.description}</p>
-                    </Box>
+          <Box className={styles.infoSidebar}>
+            <Box className={styles.advantagesCard}>
+              {advantages.map((adv) => (
+                <Box key={adv.title} className={styles.advantageItem}>
+                  {adv.icon}
+                  <Box>
+                    <h4 className={styles.advantageTitle}>{adv.title}</h4>
+                    <p className={styles.cardDesc}>{adv.description}</p>
                   </Box>
-                ))}
-              </Box>
-
-              <SupportCard />
+                </Box>
+              ))}
             </Box>
-          )}
+
+            <SupportCard />
+          </Box>
         </Box>
       </Box>
     </div>
