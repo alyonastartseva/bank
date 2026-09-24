@@ -52,14 +52,16 @@ export const CardTransferForm = () => {
   const [isRecognizing, setIsRecognizing] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
+  const isScannerOpenRef = useRef(false);
   const [scanError, setScanError] = useState<string | null>(null);
+  
 
   const handleCardNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const raw = e.target.value;
     const parsed = parseCardNumber(raw);
     setCardNumber(parsed);
 
-    if (parsed.length === 16 && validateCard(parsed).isValid) {
+    if (parsed.length === CARD_NUMBER_LENGTH && validateCard(parsed).isValid) {
       setRecipientName("AR Jonson");
     } else {
       setRecipientName("");
@@ -118,6 +120,10 @@ useEffect(() => {
   };
 }, [isScannerOpen, t]);
 
+useEffect(() => {
+  isScannerOpenRef.current = isScannerOpen;
+}, [isScannerOpen]);
+
 const handleRecognize = async () => {
     if (!videoRef.current) return;
     setIsRecognizing(true);
@@ -146,6 +152,8 @@ ctx.putImageData(imageData, 0, 0);
         const { data: ocrData } = await Tesseract.recognize(canvas, "eng", {
           tessedit_char_whitelist: "0123456789",
         });
+
+        if (!isScannerOpenRef.current) return;
 
         const digits = ocrData.text.replace(/\D/g, "");
 if (digits.length >= CARD_NUMBER_LENGTH) {
