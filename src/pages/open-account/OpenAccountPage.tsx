@@ -53,13 +53,7 @@ const accountOptions = [
     icon: <BusinessCenterIcon className={styles.iconPurple} />,
     bgClass: styles.bgPurple,
   },
-  {
-    id: "support",
-    title: "Остались вопросы?",
-    description: "Наши специалисты помогут вам выбрать подходящий счет",
-    icon: <InfoOutlinedIcon className={styles.iconBlue} />,
-    bgClass: styles.bgBlue,
-  },
+
 ];
 
 const advantages = [
@@ -86,12 +80,6 @@ export default function OpenAccountPage() {
 
   const handleCardClick = (id: string) => {
     setSelectedAccountId(id);
-    if (id === "support") {
-      navigate("/support");
-      console.log("Переход в поддержку: остались вопросы?");
-    } else {
-      console.log("Выбран счет:", id);
-    }
   };
 
   return (
