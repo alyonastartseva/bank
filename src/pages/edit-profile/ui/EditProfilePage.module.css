@@ -89,9 +89,10 @@
     align-items: center;
     gap: 12px;
     padding: 4px 0;
-  }
-  .fieldDate {
-    gap: 0;
+
+    &Date {
+      gap: 0;
+    }
   }
 
   .fieldIcon {

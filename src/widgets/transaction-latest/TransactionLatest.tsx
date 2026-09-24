@@ -1,10 +1,10 @@
 import { Box, Button, Typography } from "@mui/material";
-import TransactionItem from "../../../shared/ui/transactionItem/TransactionItem";
+import TransactionItem from "../../shared/ui/transactionItem/TransactionItem";
 import { useGetTransactionsQuery } from "@/entities/transaction/api/transaction.api";
 import { mapTransaction } from "@/entities/transaction/lib/mapTransaction";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { AppRoutes } from "../../../shared/config/routes";
+import { AppRoutes } from "../../shared/config/routes";
 import styles from "./TransactionLatest.module.css";
 
 const TRANSACTION_LIMIT = 5;

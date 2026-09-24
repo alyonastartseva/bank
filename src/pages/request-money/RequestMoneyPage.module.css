@@ -54,6 +54,10 @@
   }
   .fieldDate {
     gap: 0;
+
+    &Date {
+      gap: 0;
+    }
   }
 
   .fieldIcon {
