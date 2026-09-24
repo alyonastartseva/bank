@@ -14,6 +14,7 @@ import type { cardType } from "@/shared/types/cardType";
 import { formatCardNumber, lastDigits, parseCardNumber } from "@/shared/ui/Input/masks";
 import { validateCard } from "@/shared/ui/Input/validators";
 import Tesseract from "tesseract.js";
+import { useDebitMutation } from "@/entities/account/api/account-api";
 
 
 const cards: (cardType & { balance: string })[] = [
@@ -43,7 +44,8 @@ const CARD_NUMBER_LENGTH = 16;
 
 export const CardTransferForm = () => {
   const { t } = useTranslation();
-
+  const [transferRequest, { isLoading }] = useDebitMutation();
+  const [requestError, setRequestError] = useState<string>("");
   const [selectedCard, setSelectedCard] = useState(cards[0]);
   const [showCardSelector, setShowCardSelector] = useState(false);
   const [cardNumber, setCardNumber] = useState("");
@@ -67,6 +69,24 @@ export const CardTransferForm = () => {
       setRecipientName("");
     }
   };
+  const handleChange = async (e: React.SyntheticEvent<HTMLFormElement>) => {
+    e.preventDefault();
+     try {
+    const idempotencyKey = crypto.randomUUID();
+    await transferRequest({
+      sourceAccountId: selectedCard.id,
+      targetAccountId: cardNumber,
+      amount: 100,
+      currency: "USD",
+      idempotencyKey: idempotencyKey,
+    }).unwrap();
+    setRequestError("");
+    setCardNumber("");
+  } catch {
+    setRequestError(t(`cardTransfer.requestError`));
+  }
+};
+
 
 const closeScanner = () => {
   setIsScannerOpen(false);
@@ -180,7 +200,7 @@ if (digits.length >= CARD_NUMBER_LENGTH) {
 
 
   return (
-    <>
+    <form onSubmit={handleChange}>
       <div className={styles.contentWrapper}>
         {/* С карты */}
         <Box
@@ -360,8 +380,12 @@ if (digits.length >= CARD_NUMBER_LENGTH) {
         </Box>
       </div>
 
-      <button className={styles.sendButton}>{t("cardTransfer.transferMoney")}</button>
-    </>
+      {requestError && <p className={styles.errorMessage}>{requestError}</p>}
+
+      <button disabled={isLoading} type="submit" className={styles.sendButton}>
+        {t("cardTransfer.transferMoney")}
+      </button>
+    </form>
   );
 };
 

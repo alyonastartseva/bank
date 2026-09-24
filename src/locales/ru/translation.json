@@ -57,21 +57,7 @@
     "joined": "Присоединился {{date}}",
     "cancel": "Отмена",
     "saveChanges": "Сохранить изменения",
-    "edit": "Редактировать",
-    "months": [
-      "Января",
-      "Февраля",
-      "Марта",
-      "Апреля",
-      "Мая",
-      "Июня",
-      "Июля",
-      "Августа",
-      "Сентября",
-      "Октября",
-      "Ноября",
-      "Декабря"
-    ]
+    "edit": "Редактировать"
   },
   "statistics": {
     "title": "Статистика"
@@ -93,6 +79,12 @@
     "de": "Немецкий",
     "jp": "Японский",
     "fr": "Французский"
+  },
+  "country": {
+    "UnitedStates": "Соединённые Штаты",
+    "Russia": "Россия",
+    "Sweden": "Швеция",
+    "Kazakhstan": "Казахстан"
   },
   "transaction": {
     "title": "Транзакции",
@@ -121,21 +113,44 @@
     "title": "История транзакций",
     "seeAll": "Смотреть все",
     "today": "Сегодня",
-    "empty": "Список транзакций пуст"
+    "empty": "Поле транзакций пусто"
   },
   "transactionLatest": {
     "title": "Последние операции",
-    "seeAll": "Смотреть все",
+    "seeAll": "Показать все",
     "loading": "Загрузка...",
-    "empty": "Список транзакций пуст",
-    "errorMessage": "Ошибка загрузки"
+    "errorMessage": "Ошибка загрузки",
+    "empty": "Список операций пуст"
+  },
+  "transactionDetails": {
+    "title": "Детали операции",
+    "status": {
+      "COMPLETED": "Успешно",
+      "FAILED": "Отклонено",
+      "PENDING": "В обработке"
+    },
+    "category": {
+      "Entertainment": "Развлечения",
+      "Shopping": "Покупки",
+      "Transaction": "Переводы",
+      "Music": "Музыка"
+    },
+    "labels": {
+      "amount": "Сумма",
+      "dateTime": "Дата и время",
+      "category": "Категория",
+      "status": "Статус",
+      "sourceAccount": "Счёт списания",
+      "commission": "Комиссия",
+      "authCode": "Код авторизации",
+      "merchantLocation": "Место проведения",
+      "countryLabel": "Страна",
+      "transactionId": "id Транзакции",
+      "downloadReceipt": "Скачать чек"
+    }
   },
   "search": {
     "title": "Поиск"
-  },
-  "accounts": {
-    "loadError": "Не удалось загрузить счета",
-    "empty": "У вас пока нет счетов"
   },
   "accountsManagement": {
     "title": "Управление счетами",
@@ -203,7 +218,9 @@
     "monthlyDueBy": "Срок возврата до",
     "enterAmount": "Введите сумму",
     "changeCurrency": "Сменить валюту?",
-    "sendMoney": "Отправить запрос"
+    "sendMoney": "Отправить запрос",
+    "fillAllFields": "Пожалуйста, заполните все обязательные поля",
+    "requestError": "Ошибка отправки данных"
   },
   "sendMoney": {
     "title": "Отправить деньги",
@@ -228,7 +245,8 @@
     "recipientGets": "Получатель получит",
     "processingTime": "Срок зачисления",
     "instantly": "Моментально",
-    "transferButton": "Перевести деньги"
+    "transferButton": "Перевести деньги",
+    "requestError": "Ошибка отправки данных"
   },
   "cardTransfer": {
     "title": "На карту",
@@ -241,7 +259,8 @@
     "free": "Бесплатно",
     "term": "Срок зачисления",
     "instantly": "Моментально",
-    "transferMoney": "Перевести деньги"
+    "transferMoney": "Перевести деньги",
+    "requestError": "Ошибка отправки данных"
   },
 
   "scanner": {
@@ -273,7 +292,8 @@
     "withCommission": "С учётом комиссии",
     "term": "Срок зачисления",
     "termValue": "1–3 рабочих дня",
-    "transferMoney": "Перевести деньги"
+    "transferMoney": "Перевести деньги",
+    "transferError": "Не удалось совершить перевод"
   },
   "selectCurrency": {
     "title": "Выберите валюту",
@@ -302,24 +322,5 @@
   },
   "notifications": {
     "title": "Уведомления"
-  },
-  "cardSettings": {
-    "title": "Настройки карты",
-    "cardManagement": {
-      "primary": "Управление картой",
-      "secondary": "Блокировка карты, перевыпуск и другое"
-    },
-    "changePIN": {
-      "primary": "Изменение PIN-кода",
-      "secondary": "Установите новый PIN-код для карты"
-    },
-    "security": {
-      "primary": "Безопасность",
-      "secondary": "3D Secure, подтверждения и ограничения"
-    },
-    "notifications": {
-      "primary": "Уведомления",
-      "secondary": "СМС и push-уведомления по карте"
-    }
   }
 }

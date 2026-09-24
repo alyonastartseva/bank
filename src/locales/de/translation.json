@@ -94,6 +94,12 @@
     "jp": "Japanisch",
     "fr": "Französisch"
   },
+  "country": {
+    "UnitedStates": "Vereinigte Staaten",
+    "Russia": "Russland",
+    "Sweden": "Schweden",
+    "Kazakhstan": "Kasachstan"
+  },
   "transaction": {
     "title": "Transaktion",
     "sellAll": "Alle verkaufen",
@@ -123,6 +129,33 @@
     "loading": "Laden...",
     "empty": "Die Transaktionsliste ist leer",
     "errorMessage": "Ladefehler"
+  },
+  "transactionDetails": {
+    "title": "Transaktionsdetails",
+    "status": {
+      "COMPLETED": "Erfolgreich",
+      "FAILED": "Abgelehnt",
+      "PENDING": "In Bearbeitung"
+    },
+    "category": {
+      "Entertainment": "Unterhaltung",
+      "Shopping": "Einkaufen",
+      "Transaction": "Überweisungen",
+      "Music": "Musik"
+    },
+    "labels": {
+      "amount": "Betrag",
+      "category": "Kategorie",
+      "status": "Status",
+      "dateTime": "Datum & Uhrzeit",
+      "sourceAccount": "Belastungskonto",
+      "commission": "Gebühr",
+      "authCode": "Autorisierungscode",
+      "merchantLocation": "Händlerstandort",
+      "countryLabel": "Land",
+      "transactionId": "Transaktions-ID",
+      "downloadReceipt": "Beleg herunterladen"
+    }
   },
   "accountsManagement": {
     "title": "Kontoverwaltung",
@@ -190,7 +223,8 @@
     "monthlyDueBy": "Monatlich fällig bis",
     "enterAmount": "Betrag eingeben",
     "changeCurrency": "Währung wechseln?",
-    "sendMoney": "Anfrage senden"
+    "sendMoney": "Anfrage senden",
+    "requestError": "Fehler beim Senden der Daten"
   },
   "bankTransfer": {
     "title": "Auf Konto",
@@ -210,7 +244,40 @@
     "withCommission": "Inklusive Provision",
     "term": "Überweisungsdauer",
     "termValue": "1-3 Werktage",
-    "transferMoney": "Geld überweisen"
+    "transferMoney": "Geld überweisen",
+    "transferError": "Überweisung fehlgeschlagen"
+  },
+  "cardTransfer": {
+    "title": "На карту",
+    "fromCard": "С карты",
+    "available": "Доступно",
+    "cardNumber": "Номер карты получателя",
+    "recipient": "Получатель",
+    "recipientPlaceholder": "Имя отобразится автоматически",
+    "commission": "Комиссия",
+    "free": "Бесплатно",
+    "term": "Срок зачисления",
+    "instantly": "Моментально",
+    "transferMoney": "Перевести деньги",
+    "requestError": "Ошибка отправки данных"
+  },
+  "transferBetweenAccounts": {
+    "title": "Zwischen eigenen Konten",
+    "history": "Überweisungshistorie",
+    "source": "Von",
+    "available": "Verfügbar",
+    "swapAccounts": "Konten tauschen",
+    "destination": "Nach",
+    "afterTransfer": "Nach der Überweisung",
+    "exchangeRate": "Wechselkurs",
+    "updated": "Vor 15 Sekunden aktualisiert",
+    "commission": "Gebühr",
+    "free": "Kostenlos",
+    "recipientGets": "Empfänger erhält",
+    "processingTime": "Bearbeitungszeit",
+    "instantly": "Sofort",
+    "transferButton": "Geld überweisen",
+    "requestError": "Fehler beim Senden der Daten"
   },
   "home": {
     "title": "Startseite"
@@ -244,24 +311,5 @@
   "common": {
     "loading": "Laden...",
     "retry": "Wiederholen"
-  },
-  "cardSettings": {
-    "title": "Karteneinstellungen",
-    "cardManagement": {
-      "primary": "Kartenverwaltung",
-      "secondary": "Kartensperrung, Neuausstellung und mehr"
-    },
-    "changePIN": {
-      "primary": "PIN ändern",
-      "secondary": "Legen Sie eine neue PIN für Ihre Karte fest"
-    },
-    "security": {
-      "primary": "Sicherheit",
-      "secondary": "3D Secure, Bestätigungen und Limits"
-    },
-    "notifications": {
-      "primary": "Benachrichtigungen",
-      "secondary": "SMS- und Push-Benachrichtigungen für Ihre Karte"
-    }
   }
 }

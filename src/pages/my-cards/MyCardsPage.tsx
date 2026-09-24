@@ -19,7 +19,7 @@ import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { AppRoutes } from "@/shared/config/routes";
 import { TransactionLatest } from "@/widgets/transaction-latest";
-import CardSettings from "@/widgets/CardSettings/CardSettings.tsx";
+import CardSettings from "@/widgets/CardSettings/CardSettings";
 
 const MyCardsPage = () => {
   const { t } = useTranslation();
@@ -72,7 +72,7 @@ const MyCardsPage = () => {
           <TransactionLatest />
           <RecentTransactions limit={3} />
           <MonthlyLimit />
-          <CardSettings/>
+          <CardSettings />
           <BottomNavigation />
         </div>
       </Box>
