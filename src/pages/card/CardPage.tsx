@@ -5,7 +5,7 @@ import { useGetCardByIdQuery } from "@/entities/card/api/card-api.ts";
 
 const CardPage = () => {
   const { cardId } = useParams();
-  const { data, isLoading, isError } = useGetCardByIdQuery(cardId as string, {
+  const { data, isLoading, isError } = useGetCardByIdQuery(cardId ?? "", {
     skip: !cardId,
   });
 
