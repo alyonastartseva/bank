@@ -332,5 +332,33 @@
   "common": {
     "loading": "Loading...",
     "retry": "Retry"
-  }
+  },
+  "CardManagementSwitches": {
+    "contactless": {
+      "primary": "Contactless Payments",
+      "secondary": "Payments in stores and apps"
+    },
+    "internetShopping": {
+      "primary": "Online Shopping",
+      "secondary": "Payments in foreign online stores"
+    },
+    "atm": {
+      "primary": "Cash Withdrawal",
+      "secondary": "Withdrawing cash at ATMs"
+    },
+    "secure": {
+      "primary": "3D Secure",
+      "secondary": "Confirmation of online payments"
+    },
+    "notification": {
+      "primary": "Card notifications",
+      "secondary": "SMS and push notifications about transactions"
+    }
+  },
+  "copy": "Copy",
+  "copied": "Copied!",
+  "show": "Show",
+  "hide": "Hide",
+  "billingAddress": "Billing address",
+  "noBillingAddress": "Not specified"
 }

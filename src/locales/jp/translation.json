@@ -312,5 +312,33 @@
   "common": {
     "loading": "読み込み中...",
     "retry": "再試行"
+  },
+  "CardManagementSwitches": {
+    "contactless": {
+      "primary": "非接触決済",
+      "secondary": "店舗やアプリでの支払い"
+    },
+    "internetShopping": {
+      "primary": "オンラインショッピング",
+      "secondary": "海外のオンラインストアでの支払い"
+    },
+    "atm": {
+      "primary": "現金引き出し",
+      "secondary": "ATMでの現金引き出し"
+    },
+    "secure": {
+      "primary": "3Dセキュア",
+      "secondary": "オンライン決済の確認"
+    },
+    "notification": {
+      "primary": "カード通知",
+      "secondary": "取引に関するSMSおよびプッシュ通知"
+    },
+    "copy": "コピー",
+    "copied": "コピーしました！",
+    "show": "表示",
+    "hide": "非表示",
+    "billingAddress": "請求先住所",
+    "noBillingAddress": "未指定"
   }
 }

@@ -310,5 +310,33 @@
   },
   "notifications": {
     "title": "Уведомления"
-  }
+  },
+  "CardManagementSwitches": {
+    "contactless": {
+      "primary": "Бесконтактные платежи",
+      "secondary": "Оплата в магазинах и приложениях"
+    },
+    "internetShopping": {
+      "primary": "Покупки в интернете",
+      "secondary": "Оплата в зарубежных интернет-магазинах"
+    },
+    "atm": {
+      "primary": "Снятие наличных",
+      "secondary": "Снятие денег в банкоматах"
+    },
+    "secure": {
+      "primary": "3D Secure",
+      "secondary": "Подтверждение онлайн-платежей"
+    },
+    "notification": {
+      "primary": "Уведомления по карте",
+      "secondary": "SMS и push-уведомления об операциях"
+    }
+  },
+  "copy": "Скопировать",
+  "copied": "Скопировано!",
+  "show": "Показать",
+  "hide": "Скрыть",
+  "billingAddress": "Адрес для выставления счета",
+  "noBillingAddress": "Не указано"
 }
