@@ -53,7 +53,6 @@ const accountOptions = [
     icon: <BusinessCenterIcon className={styles.iconPurple} />,
     bgClass: styles.bgPurple,
   },
-
 ];
 
 const advantages = [
