@@ -86,7 +86,7 @@ export const RequestMoneyForm = ({ initialData, onSucces }: RequestMoneyFormProp
         targetAccountId: paymentDetails.targetAccountId,
         amount: Number(amount),
         currency: paymentDetails.currency,
-        idempotencyKey: idempotencyKey,
+        idempotencyKey,
       }).unwrap();
 
       setFormError("");

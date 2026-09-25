@@ -53,6 +53,6 @@ export const formatCurrency = (
 
   return new Intl.NumberFormat(lang, {
     style: "currency",
-    currency: currency,
+    currency,
   }).format(amount);
 };
