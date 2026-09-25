@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState} from "react";
 import { useTranslation } from "react-i18next";
 import { Avatar, AvatarGroup, Box, IconButton } from "@mui/material";
 import CreditCardIcon from "@mui/icons-material/CreditCard";
@@ -13,8 +13,9 @@ import { cardMock } from "@/widgets/card/cardMock";
 import type { cardType } from "@/shared/types/cardType";
 import { formatCardNumber, lastDigits, parseCardNumber } from "@/shared/ui/Input/masks";
 import { validateCard } from "@/shared/ui/Input/validators";
-import Tesseract from "tesseract.js";
 import { useDebitMutation } from "@/entities/account/api/account-api";
+import { useCardScanner } from "@/shared/hooks/useCardScanner";
+import { ScannerModal } from "@/shared/ui/ScannerModal/ScannerModal";
 
 
 const cards: (cardType & { balance: string })[] = [
@@ -50,13 +51,21 @@ export const CardTransferForm = () => {
   const [showCardSelector, setShowCardSelector] = useState(false);
   const [cardNumber, setCardNumber] = useState("");
   const [recipientName, setRecipientName] = useState("");
-  const [isScannerOpen, setIsScannerOpen] = useState(false);
-  const [isRecognizing, setIsRecognizing] = useState(false);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  const streamRef = useRef<MediaStream | null>(null);
-  const isScannerOpenRef = useRef(false);
-  const [scanError, setScanError] = useState<string | null>(null);
-  
+
+ const {
+    isScannerOpen,
+    isRecognizing,
+    scanError,
+    videoRef,
+    openScanner,
+    closeScanner,
+    handleRecognize,
+  } = useCardScanner({
+    onScan: (number) => {
+      setCardNumber(number);
+      setRecipientName("AR Jonson");
+    },
+  });
 
   const handleCardNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const raw = e.target.value;
@@ -86,118 +95,6 @@ export const CardTransferForm = () => {
     setRequestError(t(`cardTransfer.requestError`));
   }
 };
-
-
-const closeScanner = () => {
-  setIsScannerOpen(false);
-  setScanError(null);
-  if (streamRef.current) {
-    streamRef.current.getTracks().forEach((track) => track.stop());
-    streamRef.current = null;
-  }
-};
-
-useEffect(() => {
-  if (!isScannerOpen) return;
-
-  setScanError(null);
-  let isActive = true;
-
-  const startCamera = async () => {
-    if (!navigator.mediaDevices?.getUserMedia) {
-      setScanError(t("scanner.browserNotSupported"));
-      return;
-    }
-
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: "environment" },
-      });
-
-      if (!isActive) {
-        stream.getTracks().forEach((track) => track.stop());
-        return;
-      }
-
-      streamRef.current = stream;
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
-      }
-    } catch (err) {
-      console.warn("Ошибка доступа к камере:", err);
-      setScanError(t("scanner.cameraAccessError"));
-    }
-  };
-
-  startCamera();
-
-  return () => {
-    isActive = false;
-    if (streamRef.current) {
-      streamRef.current.getTracks().forEach((track) => track.stop());
-      streamRef.current = null;
-    }
-  };
-}, [isScannerOpen, t]);
-
-useEffect(() => {
-  isScannerOpenRef.current = isScannerOpen;
-}, [isScannerOpen]);
-
-const handleRecognize = async () => {
-    if (!videoRef.current) return;
-    setIsRecognizing(true);
-
-    try {
-      const video = videoRef.current;
-      const canvas = document.createElement("canvas");
-      canvas.width = video.videoWidth;
-      canvas.height = video.videoHeight;
-      const ctx = canvas.getContext("2d");
-
-      if (ctx) {
-        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-
-       const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-const data = imageData.data;
-for (let i = 0; i < data.length; i += 4) {
-  const gray = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
-  data[i] = gray;
-  data[i + 1] = gray;
-  data[i + 2] = gray;
-}
-
-ctx.putImageData(imageData, 0, 0);
-
-        const { data: ocrData } = await Tesseract.recognize(canvas, "eng", {
-          tessedit_char_whitelist: "0123456789",
-        });
-
-        if (!isScannerOpenRef.current) return;
-
-        const digits = ocrData.text.replace(/\D/g, "");
-if (digits.length >= CARD_NUMBER_LENGTH) {
-  const number = digits.slice(0, CARD_NUMBER_LENGTH);
-
-  if (validateCard(number).isValid) {
-    setCardNumber(number);
-    setRecipientName("AR Jonson");
-    closeScanner();
-  } else {
-    setScanError(t("scanner.invalidCard"));
-  }
-} else {
-  setScanError(t("scanner.recognizeError"));
-}
-      }
-   } catch (err) {
-  console.warn("Ошибка распознавания:", err);
-  setScanError(t("scanner.recognizeError"));
-} finally {
-      setIsRecognizing(false);
-    }
-  };
-
 
   return (
     <form onSubmit={handleChange}>
@@ -289,10 +186,7 @@ if (digits.length >= CARD_NUMBER_LENGTH) {
             
             <IconButton
   sx={{ flexShrink: 0, padding: 0 }}
-  onClick={() => {
-    setScanError(null); 
-    setIsScannerOpen(true);
-  }}
+  onClick={openScanner}
 >
   <CropFreeIcon sx={{ fill: "var(--color-primary, #1a73e8)", width: 28 }} />
 </IconButton>
@@ -300,40 +194,14 @@ if (digits.length >= CARD_NUMBER_LENGTH) {
         </Box>
 
 {/* ===== Модальное окно сканера ===== */}
-{isScannerOpen && (
-  <div className={styles.scannerOverlay}>
-    <div className={styles.scannerContainer}>
-      <video
-        ref={videoRef}
-        autoPlay
-        playsInline
-        muted
-        className={styles.scannerVideo}
-      />
-
-      <button
-        onClick={handleRecognize}
-        className={`${styles.scannerCloseButton} ${styles.scannerRecognizeButton}`}
-        disabled={isRecognizing}
-      >
-        {isRecognizing ? t("scanner.recognizing") : t("scanner.scan")}
-      </button>
-
-      <button
-        onClick={closeScanner}
-        className={`${styles.scannerCloseButton} ${styles.scannerCloseSecondary}`}
-      >
-        {t("scanner.close")}
-      </button>
-
-     {scanError && (
-        <div className={styles.scannerError}>
-          {scanError}
-        </div>
-      )}
-    </div>
-  </div>
-)}
+<ScannerModal
+  isOpen={isScannerOpen}
+  isRecognizing={isRecognizing}
+  scanError={scanError}
+  videoRef={videoRef}
+  onRecognize={handleRecognize}
+  onClose={closeScanner}
+/>
 
         {/* Получатель */}
         <Box className={styles.cardBlock}>
