@@ -3,6 +3,30 @@ import { useTranslation } from "react-i18next";
 import Tesseract from "tesseract.js";
 import { validateCard } from "@/shared/ui/Input/validators";
 
+// Формула яркости
+const RED_LUMA_COEFFICIENT = 0.299;
+const GREEN_LUMA_COEFFICIENT = 0.587;
+const BLUE_LUMA_COEFFICIENT = 0.114;
+const RGBA_CHANNEL_COUNT = 4;
+// черно-белое изображение
+const toGrayscale = (ctx: CanvasRenderingContext2D, width: number, height: number) => {
+  const imageData = ctx.getImageData(0, 0, width, height);
+  const pixels = imageData.data;
+
+  for (let i = 0; i < pixels.length; i += RGBA_CHANNEL_COUNT) {
+    const brightness =
+      RED_LUMA_COEFFICIENT * pixels[i] +
+      GREEN_LUMA_COEFFICIENT * pixels[i + 1] +
+      BLUE_LUMA_COEFFICIENT * pixels[i + 2];
+
+    pixels[i] = brightness;
+    pixels[i + 1] = brightness;
+    pixels[i + 2] = brightness;
+  }
+
+  ctx.putImageData(imageData, 0, 0);
+};
+
 const CARD_NUMBER_LENGTH = 16;
 
 interface IUseCardScannerProps {
@@ -91,21 +115,14 @@ export const useCardScanner = ({ onScan }: IUseCardScannerProps) => {
       const ctx = canvas.getContext("2d");
 
       if (ctx) {
-        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+          ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
 
-        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-        const data = imageData.data;
-        for (let i = 0; i < data.length; i += 4) {
-          const gray = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
-          data[i] = gray;
-          data[i + 1] = gray;
-          data[i + 2] = gray;
-        }
-        ctx.putImageData(imageData, 0, 0);
+          toGrayscale(ctx, canvas.width, canvas.height);
 
-        const { data: ocrData } = await Tesseract.recognize(canvas, "eng", {
-          tessedit_char_whitelist: "0123456789",
-        });
+          const { data: ocrData } = await Tesseract.recognize(canvas, "eng", {
+            tessedit_char_whitelist: "0123456789",
+         });
+
 
         if (!isScannerOpenRef.current) return;
 
