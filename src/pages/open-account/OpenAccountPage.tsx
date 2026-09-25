@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { Box, IconButton } from "@mui/material";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
@@ -20,36 +21,36 @@ import layoutStyles from "@/shared/styles/pageLayout.module.css";
 const accountOptions = [
   {
     id: "current",
-    title: "Текущий счет",
-    description: "Для повседневных операций: платежи, переводы, покупки",
+    title: "accountOptions.current.title",
+    description: "accountOptions.current.description",
     icon: <AccountBalanceWalletIcon className={styles.iconBlue} />,
     bgClass: styles.bgBlue,
   },
   {
     id: "cumulative",
-    title: "Накопительный счет",
-    description: "Копите с выгодной ставкой и получайте доход",
+    title: "accountOptions.cumulative.title",
+    description: "accountOptions.cumulative.description",
     icon: <SavingsIcon className={styles.iconPurple} />,
     bgClass: styles.bgPurple,
   },
   {
     id: "deposit",
-    title: "Вклад",
-    description: "Разместите средства на выгодных условиях",
+    title: "accountOptions.deposit.title",
+    description: "accountOptions.deposit.description",
     icon: <AccountBalanceIcon className={styles.iconGreen} />,
     bgClass: styles.bgGreen,
   },
   {
     id: "currency",
-    title: "Валютный счет",
-    description: "Для операций в иностранной валюте и хранения средств",
+    title: "accountOptions.currency.title",
+    description: "accountOptions.currency.description",
     icon: <CurrencyExchangeIcon className={styles.iconOrange} />,
     bgClass: styles.bgOrange,
   },
   {
     id: "business",
-    title: "Счет для бизнеса",
-    description: "Удобное управление финансами вашего бизнеса",
+    title: "accountOptions.business.title",
+    description: "accountOptions.business.description",
     icon: <BusinessCenterIcon className={styles.iconPurple} />,
     bgClass: styles.bgPurple,
   },
@@ -57,24 +58,25 @@ const accountOptions = [
 
 const advantages = [
   {
-    title: "Надежно",
-    description: "Современные технологии защиты ваших средств",
+    title: "advantages.reliable.title",
+    description: "advantages.reliable.description",
     icon: <ShieldOutlinedIcon className={styles.iconBlue} />,
   },
   {
-    title: "Быстро",
-    description: "Открытие счета — всего несколько минут",
+     title: "advantages.fast.title",
+    description: "advantages.fast.description",
     icon: <FlashOnOutlinedIcon className={styles.iconBlue} />,
   },
   {
-    title: "Удобно",
-    description: "Управляйте счетами в приложении и веб-версии",
+    title: "advantages.convenient.title",
+    description: "advantages.convenient.description",
     icon: <LockOutlinedIcon className={styles.iconBlue} />,
   },
 ];
 
 export default function OpenAccountPage() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const [selectedAccountId, setSelectedAccountId] = useState("current");
 
   const handleCardClick = (id: string) => {
@@ -90,11 +92,9 @@ export default function OpenAccountPage() {
           </IconButton>
 
           <Box className={styles.titleBlock}>
-            <h1 className={styles.pageTitle}>Открыть счет</h1>
+            <h1 className={styles.pageTitle}>{t('openAccountPage.title')}</h1>
             <p className={styles.pageSubtitle}>
-              Выберите подходящий тип счета и начните пользоваться
-              <br />
-              всеми возможностями нашего банка
+             {t('openAccountPage.subtitle')}
             </p>
           </Box>
         </Box>
@@ -115,8 +115,8 @@ export default function OpenAccountPage() {
                   <Box className={`${styles.iconWrapper} ${acc.bgClass}`}>{acc.icon}</Box>
 
                   <Box className={styles.cardText}>
-                    <h3 className={styles.cardTitle}>{acc.title}</h3>
-                    <p className={styles.cardDesc}>{acc.description}</p>
+                    <h3 className={styles.cardTitle}>{t(acc.title)}</h3>
+                    <p className={styles.cardDesc}>{t(acc.description)}</p>
                   </Box>
                   <ChevronRightIcon className={styles.chevronIcon} />
                 </Box>
@@ -130,8 +130,8 @@ export default function OpenAccountPage() {
                 <Box key={adv.title} className={styles.advantageItem}>
                   {adv.icon}
                   <Box>
-                    <h4 className={styles.advantageTitle}>{adv.title}</h4>
-                    <p className={styles.cardDesc}>{adv.description}</p>
+                    <h4 className={styles.advantageTitle}>{t(adv.title)}</h4>
+                    <p className={styles.cardDesc}>{t(adv.description)}</p>
                   </Box>
                 </Box>
               ))}
@@ -146,17 +146,19 @@ export default function OpenAccountPage() {
 }
 
 function SupportCard() {
+    const { t } = useTranslation();
+
   return (
     <Box className={styles.supportCard}>
       <Box className={styles.advantageItem}>
         <InfoOutlinedIcon className={styles.iconBlue} />
         <Box>
-          <h4 className={styles.advantageTitle}>Остались вопросы?</h4>
+          <h4 className={styles.advantageTitle}>{t('supportCard.title')}</h4>
           <p className={`${styles.cardDesc} ${styles.smallText}`}>
-            Наши специалисты помогут вам выбрать подходящий счет
+            {t('supportCard.description')}
           </p>
           <div className={styles.supportLink}>
-            Связаться с поддержкой <ChevronRightIcon fontSize="small" />
+            {t('supportCard.linkText')} <ChevronRightIcon fontSize="small" />
           </div>
         </Box>
       </Box>
