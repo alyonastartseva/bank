@@ -22,6 +22,8 @@ import { useTranslation } from "react-i18next";
 import { AppRoutes } from "@/shared/config/routes";
 import { useGetCardsByUserIdQuery } from "@/entities/card/api/card-api.ts";
 import Typography from "@mui/material/Typography";
+import { TransactionLatest } from "@/widgets/transaction-latest";
+import CardSettings from "@/widgets/CardSettings/CardSettings";
 
 const MyCardsPage = () => {
   const { t } = useTranslation();
@@ -72,7 +74,7 @@ const MyCardsPage = () => {
               className={styles.addCardButton}
               onClick={handleAddCard}
             >
-              <AddRoundedIcon aria-hidden="true" />
+              <AddRoundedIcon aria-hidden="false" />
 
               <span>{t("addNewCard.addButton")}</span>
             </button>
@@ -107,8 +109,10 @@ const MyCardsPage = () => {
             )}
           </Box>
 
+          <TransactionLatest />
           <RecentTransactions limit={3} />
           <MonthlyLimit />
+          <CardSettings />
           <BottomNavigation />
         </div>
       </Box>

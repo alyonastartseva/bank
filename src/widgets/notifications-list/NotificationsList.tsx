@@ -15,7 +15,7 @@ const NotificationsList = () => {
   ];
 
   return (
-    <List className={styles.section}>
+    <List>
       {sections.map(
         ({ label, items }) =>
           items.length > 0 && (
