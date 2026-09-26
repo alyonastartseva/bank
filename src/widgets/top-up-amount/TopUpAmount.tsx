@@ -3,14 +3,20 @@ import styles from "./TopUpAmount.module.css";
 import { useState } from "react";
 import InfoIcon from "@mui/icons-material/Info";
 import { useTranslation } from "react-i18next";
+import { CurrencySelectModal } from "@/features/select-currency";
+import type { CurrencyCode } from "@/entities/currency";
 
 interface TopUpAmountProps {
-  currency?: string;
+  currency: CurrencyCode;
+  onCurrencyChange: (code: CurrencyCode) => void;
 }
 
-export const TopUpAmount = ({ currency }: TopUpAmountProps) => {
+const quickAmounts = [100, 500, 1000];
+
+export const TopUpAmount = ({ currency, onCurrencyChange }: TopUpAmountProps) => {
   const { t, i18n } = useTranslation();
   const [amount, setAmount] = useState("");
+  const [isCurrencyOpen, setIsCurrencyOpen] = useState(false);
 
   const amountPlaceholder = new Intl.NumberFormat(i18n.language, {
     minimumFractionDigits: 2,
@@ -25,8 +31,6 @@ export const TopUpAmount = ({ currency }: TopUpAmountProps) => {
     }
   };
 
-  const quickAmounts = [100, 500, 1000];
-
   return (
     <Box className={styles.topUpAmountContainer}>
       <p className={styles.primaryText}>{t("topUp.amount.title")}</p>
@@ -36,7 +40,7 @@ export const TopUpAmount = ({ currency }: TopUpAmountProps) => {
           <div className={styles.amountHeader}>
             <span className={styles.amountLabel}>{t("topUp.amount.enterAmount")}</span>
 
-            <button type="button" className={styles.changeCurrency}>
+            <button type="button" className={styles.changeCurrency} onClick={() => setIsCurrencyOpen(true)}>
               {t("topUp.amount.changeCurrency")}
             </button>
           </div>
@@ -74,6 +78,15 @@ export const TopUpAmount = ({ currency }: TopUpAmountProps) => {
           {t("topUp.amount.minimumAmount")} 10,00 {currency}
         </p>
       </Box>
+      <CurrencySelectModal
+        open={isCurrencyOpen}
+        selectedCode={currency}
+        onClose={() => setIsCurrencyOpen(false)}
+        onConfirm={(code) => {
+          onCurrencyChange(code);
+          setIsCurrencyOpen(false);
+        }}
+      />
     </Box>
   );
 };

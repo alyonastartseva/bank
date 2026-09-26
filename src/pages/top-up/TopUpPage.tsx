@@ -4,16 +4,18 @@ import styles from "./TopUpPage.module.css";
 import { TopUpCardSwiper } from "@/widgets/top-up-card-swiper/TopUpCardSwiper";
 import { TopUpMethods } from "@/widgets/top-up-methods/TopUpMethods";
 import { TopUpAmount } from "@/widgets/top-up-amount/TopUpAmount";
-import { useGetMyAccountsQuery } from "@/entities/account/api/account-api";
+
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { useState } from "react";
+import type { CurrencyCode } from "@/entities/currency";
 
 const TopUpPage = () => {
   const navigate = useNavigate();
-  const { data: accountsResponse } = useGetMyAccountsQuery();
   const { t } = useTranslation();
 
-  const accounts = accountsResponse?.content ?? [];
+  const [selectedCurrency, setSelectedCurrency] = useState<CurrencyCode>("USD");
+
   return (
     <Container className={styles.pageContainer}>
       <ProfileHeader />
@@ -30,7 +32,10 @@ const TopUpPage = () => {
 
         <Box className={styles.topUpSettings}>
           <TopUpMethods />
-          {accounts.length > 0 && <TopUpAmount currency={accounts[0].currency} />}
+          <TopUpAmount
+            currency={selectedCurrency}
+            onCurrencyChange={setSelectedCurrency}
+          />
         </Box>
 
         <button className={styles.continueBtn} onClick={() => navigate("/")}>
