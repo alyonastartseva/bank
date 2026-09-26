@@ -1,0 +1,4 @@
+export const RED_LUMA_COEFFICIENT = 0.299;
+export const GREEN_LUMA_COEFFICIENT = 0.587;
+export const BLUE_LUMA_COEFFICIENT = 0.114;
+export const RGBA_CHANNEL_COUNT = 4;
