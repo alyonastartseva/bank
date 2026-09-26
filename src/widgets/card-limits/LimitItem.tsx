@@ -18,8 +18,12 @@ export const LimitItem = ({ title, remaining, limit, currency }: LimitItemProps)
   const { t } = useTranslation();
   const safeRemaining = typeof remaining === "number" && remaining >= 0 ? remaining : 0;
   const safeLimit = typeof limit === "number" && limit >= 0 ? limit : 0;
-
-  const progress = safeLimit > 0 ? Math.min((safeRemaining / safeLimit) * 100, 100) : 0;
+  const PERCENT_MULTIPLIER = 100;
+  const MAX_PROGRESS_PERCENT = 100;
+  const progress =
+    safeLimit > 0
+      ? Math.min((safeRemaining / safeLimit) * PERCENT_MULTIPLIER, MAX_PROGRESS_PERCENT)
+      : 0;
 
   const formattedLimit = formatter.format(safeLimit);
   const formattedRemaining = formatter.format(safeRemaining);
