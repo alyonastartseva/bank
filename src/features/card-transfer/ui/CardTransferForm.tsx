@@ -69,7 +69,7 @@ export const CardTransferForm = () => {
         targetAccountId: cardNumber,
         amount: 100,
         currency: "USD",
-        idempotencyKey: idempotencyKey,
+        idempotencyKey,
       }).unwrap();
       setRequestError("");
       setCardNumber("");

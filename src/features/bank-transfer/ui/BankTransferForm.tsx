@@ -83,7 +83,7 @@ export const BankTransferForm = () => {
         targetAccountId: accountNumber,
         amount: Number(amount),
         currency: "USD",
-        idempotencyKey: idempotencyKey,
+        idempotencyKey,
       }).unwrap();
 
       setTransferError("");

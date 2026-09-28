@@ -52,7 +52,7 @@ export function TransferBetweenAccounts({ amount }: TransferBetweenAccountsProps
         targetAccountId: targetAccount.id,
         amount: Number(amount),
         currency: sourceAccount.currency,
-        idempotencyKey: idempotencyKey,
+        idempotencyKey,
       }).unwrap();
     } catch {
       setRequestError(t(`transferBetweenAccounts.requestError`));
