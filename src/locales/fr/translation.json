@@ -312,8 +312,8 @@
   "common": {
     "loading": "Chargement...",
     "retry": "Réessayer"
-  }
-  {
+  },
+
   "openAccountPage": {
     "title": "Ouvrir un compte",
     "subtitle": "Choisissez le type de compte adapté et commencez à utiliser\ntoutes les fonctionnalités de notre banque"
@@ -359,5 +359,4 @@
     "description": "Nos spécialistes vous aideront à choisir le compte adapté",
     "linkText": "Contacter le support"
   }
-}
 }

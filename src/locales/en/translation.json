@@ -332,9 +332,8 @@
   "common": {
     "loading": "Loading...",
     "retry": "Retry"
-  }
+  },
 
-  {
   "openAccountPage": {
     "title": "Open an Account",
     "subtitle": "Choose the right account type and start using\nall the possibilities of our bank"
@@ -381,5 +380,3 @@
     "linkText": "Contact Support"
   }
 }
-}
-

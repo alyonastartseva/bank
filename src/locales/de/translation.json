@@ -311,9 +311,8 @@
   "common": {
     "loading": "Laden...",
     "retry": "Wiederholen"
-  }
+  },
 
-  {
   "openAccountPage": {
     "title": "Konto eröffnen",
     "subtitle": "Wählen Sie den passenden Kontotyp und nutzen Sie alle Möglichkeiten unserer Bank"
@@ -359,5 +358,4 @@
     "description": "Unsere Spezialisten helfen Ihnen bei der Auswahl des passenden Kontos",
     "linkText": "Support kontaktieren"
   }
-}
 }
