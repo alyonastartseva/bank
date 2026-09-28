@@ -63,7 +63,7 @@ const advantages = [
     icon: <ShieldOutlinedIcon className={styles.iconBlue} />,
   },
   {
-     title: "advantages.fast.title",
+    title: "advantages.fast.title",
     description: "advantages.fast.description",
     icon: <FlashOnOutlinedIcon className={styles.iconBlue} />,
   },
@@ -92,10 +92,8 @@ export default function OpenAccountPage() {
           </IconButton>
 
           <Box className={styles.titleBlock}>
-            <h1 className={styles.pageTitle}>{t('openAccountPage.title')}</h1>
-            <p className={styles.pageSubtitle}>
-             {t('openAccountPage.subtitle')}
-            </p>
+            <h1 className={styles.pageTitle}>{t("openAccountPage.title")}</h1>
+            <p className={styles.pageSubtitle}>{t("openAccountPage.subtitle")}</p>
           </Box>
         </Box>
 
@@ -146,19 +144,19 @@ export default function OpenAccountPage() {
 }
 
 function SupportCard() {
-    const { t } = useTranslation();
+  const { t } = useTranslation();
 
   return (
     <Box className={styles.supportCard}>
       <Box className={styles.advantageItem}>
         <InfoOutlinedIcon className={styles.iconBlue} />
         <Box>
-          <h4 className={styles.advantageTitle}>{t('supportCard.title')}</h4>
+          <h4 className={styles.advantageTitle}>{t("supportCard.title")}</h4>
           <p className={`${styles.cardDesc} ${styles.smallText}`}>
-            {t('supportCard.description')}
+            {t("supportCard.description")}
           </p>
           <div className={styles.supportLink}>
-            {t('supportCard.linkText')} <ChevronRightIcon fontSize="small" />
+            {t("supportCard.linkText")} <ChevronRightIcon fontSize="small" />
           </div>
         </Box>
       </Box>

@@ -313,4 +313,51 @@
     "loading": "Chargement...",
     "retry": "Réessayer"
   }
+  {
+  "openAccountPage": {
+    "title": "Ouvrir un compte",
+    "subtitle": "Choisissez le type de compte adapté et commencez à utiliser\ntoutes les fonctionnalités de notre banque"
+  },
+  "accountOptions": {
+    "current": {
+      "title": "Compte Courant",
+      "description": "Pour les opérations quotidiennes : paiements, virements, achats"
+    },
+    "cumulative": {
+      "title": "Compte d'Épargne",
+      "description": "Économisez avec un taux avantageux et gagnez des revenus"
+    },
+    "deposit": {
+      "title": "Dépôt",
+      "description": "Placez vos fonds à des conditions avantageuses"
+    },
+    "currency": {
+      "title": "Compte en Devises",
+      "description": "Pour les transactions en devises étrangères et le stockage de fonds"
+    },
+    "business": {
+      "title": "Compte pour Entreprises",
+      "description": "Gérez facilement les finances de votre entreprise"
+    }
+  },
+  "advantages": {
+    "reliable": {
+      "title": "Fiable",
+      "description": "Technologies modernes pour protéger vos fonds"
+    },
+    "fast": {
+      "title": "Rapide",
+      "description": "Ouverture de compte - en quelques minutes seulement"
+    },
+    "convenient": {
+      "title": "Pratique",
+      "description": "Gérez vos comptes dans l'application et la version web"
+    }
+  },
+  "supportCard": {
+    "title": "Encore des questions ?",
+    "description": "Nos spécialistes vous aideront à choisir le compte adapté",
+    "linkText": "Contacter le support"
+  }
+}
 }

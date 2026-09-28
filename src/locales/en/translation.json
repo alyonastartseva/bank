@@ -333,4 +333,53 @@
     "loading": "Loading...",
     "retry": "Retry"
   }
+
+  {
+  "openAccountPage": {
+    "title": "Open an Account",
+    "subtitle": "Choose the right account type and start using\nall the possibilities of our bank"
+  },
+  "accountOptions": {
+    "current": {
+      "title": "Current Account",
+      "description": "For everyday operations: payments, transfers, purchases"
+    },
+    "cumulative": {
+      "title": "Savings Account",
+      "description": "Save with a favorable rate and earn income"
+    },
+    "deposit": {
+      "title": "Deposit",
+      "description": "Place your funds on favorable terms"
+    },
+    "currency": {
+      "title": "Foreign Currency Account",
+      "description": "For transactions in foreign currency and storing funds"
+    },
+    "business": {
+      "title": "Business Account",
+      "description": "Conveniently manage your business finances"
+    }
+  },
+  "advantages": {
+    "reliable": {
+      "title": "Reliable",
+      "description": "Modern technologies to protect your funds"
+    },
+    "fast": {
+      "title": "Fast",
+      "description": "Opening an account - in just a few minutes"
+    },
+    "convenient": {
+      "title": "Convenient",
+      "description": "Manage accounts in the app and web version"
+    }
+  },
+  "supportCard": {
+    "title": "Still have questions?",
+    "description": "Our specialists will help you choose the right account",
+    "linkText": "Contact Support"
+  }
 }
+}
+
