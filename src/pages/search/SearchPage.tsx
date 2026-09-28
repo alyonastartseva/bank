@@ -4,6 +4,7 @@ import InputBase from "@mui/material/InputBase";
 import IconButton from "@mui/material/IconButton";
 
 import styles from "./SearchPage.module.css";
+import layoutStyles from "@/shared/styles/pageLayout.module.css"
 import searchIcon from "@/shared/icons/loupe_grey.svg";
 import closeIcon from "@/shared/icons/close_grey.svg";
 import { transactions } from "@/entities/transaction";
@@ -60,102 +61,105 @@ export function SearchPage() {
     isFocused && (searchValue === "" ? history.length > 0 : filteredHistory.length > 0);
 
   return (
-    <Box className={styles.container}>
-      <Box className={styles.searchWrapper}>
-        <Box className={styles.searchForm}>
-          <img
-            src={searchIcon}
-            alt="search"
-            className={styles.searchIcon}
-            onClick={() => {
-              handleSaveHistory(searchValue);
-              inputRef.current?.blur();
-            }}
-          />
-          <InputBase
-            placeholder="Search"
-            value={searchValue}
-            onChange={(e) => setSearchValue(e.target.value)}
-            className={styles.searchInput}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") {
-                handleSaveHistory(searchValue);
-                inputRef.current?.blur();
-              }
-            }}
-            onFocus={() => setIsFocused(true)}
-            onBlur={() => setIsFocused(false)}
-            inputRef={inputRef}
-            fullWidth
-            sx={{
-              color: "var(--color-text-primary)",
-              "& input::placeholder": {
-                color: "var(--color-text-secondary)",
-                opacity: 1,
-              },
-              "& input": {
-                padding: 0,
-              },
-            }}
-          />
-          {searchValue && (
-            <img
-              src={closeIcon}
-              alt="clear"
-              className={styles.clearIcon}
-              onClick={handleClear}
-            />
-          )}
-        </Box>
-
-        {shouldShowDropdown && (
-          <Box className={styles.historyDropdown} onMouseDown={(e) => e.preventDefault()}>
-            {(searchValue === "" ? history : filteredHistory).map((item) => (
-              <Box
-                key={item}
-                className={styles.historyItem}
-                onMouseDown={() => {
-                  setSearchValue(item);
+    <Box className={layoutStyles.page}>
+      <Box className={layoutStyles.container}>
+        <div className={layoutStyles.stack}>
+          <Box className={styles.searchWrapper}>
+            <Box className={styles.searchForm}>
+              <img
+                src={searchIcon}
+                alt="search"
+                className={styles.searchIcon}
+                onClick={() => {
+                  handleSaveHistory(searchValue);
                   inputRef.current?.blur();
                 }}
+              />
+              <InputBase
+                placeholder="Search"
+                value={searchValue}
+                onChange={(e) => setSearchValue(e.target.value)}
+                className={styles.searchInput}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    handleSaveHistory(searchValue);
+                    inputRef.current?.blur();
+                  }
+                }}
+                onFocus={() => setIsFocused(true)}
+                onBlur={() => setIsFocused(false)}
+                inputRef={inputRef}
+                fullWidth
+                sx={{
+                  color: "var(--color-text-primary)",
+                  "& input::placeholder": {
+                    color: "var(--color-text-secondary)",
+                    opacity: 1,
+                  },
+                  "& input": {
+                    padding: 0,
+                  },
+                }}
+              />
+              {searchValue && (
+                <img
+                  src={closeIcon}
+                  alt="clear"
+                  className={styles.clearIcon}
+                  onClick={handleClear}
+                />
+              )}
+            </Box>
+
+            {shouldShowDropdown && (
+              <Box
+                className={styles.historyDropdown}
+                onMouseDown={(e) => e.preventDefault()}
               >
-                <span className={styles.historyText}>{item}</span>
-                <IconButton
-                  size="small"
-                  className={styles.deleteItemBtn}
-                  onMouseDown={(e) => handleDeleteHistoryItem(item as string, e)}
-                >
-                  ✕
-                </IconButton>
+                {(searchValue === "" ? history : filteredHistory).map((item) => (
+                  <Box
+                    key={item}
+                    className={styles.historyItem}
+                    onMouseDown={() => {
+                      setSearchValue(item);
+                      inputRef.current?.blur();
+                    }}
+                  >
+                    <span className={styles.historyText}>{item}</span>
+                    <IconButton
+                      size="small"
+                      className={styles.deleteItemBtn}
+                      onMouseDown={(e) => handleDeleteHistoryItem(item as string, e)}
+                    >
+                      ✕
+                    </IconButton>
+                  </Box>
+                ))}
+              </Box>
+            )}
+          </Box>
+
+          <Box className={styles.transactionsList}>
+            {filteredTransactions.map((tx) => (
+              <Box
+                key={tx.id}
+                onClick={() => {
+                  handleSaveHistory(tx.name);
+                  setSearchValue(tx.name);
+                  inputRef.current?.blur();
+                }}
+                sx={{ cursor: "pointer" }}
+              >
+                <TransactionItem
+                  icon={tx.icon}
+                  name={tx.name}
+                  category={tx.category}
+                  price={tx.amount}
+                />
               </Box>
             ))}
           </Box>
-        )}
-      </Box>
-
-      <Box className={styles.transactionsList}>
-        {/* Для дальнейшего ревью - в рамках задачи сделан UI поиск, а вот починить иконки и их инверсию можно только в reset.css
-        и в TransactionItem, в идеале там нужно разделить будет монохромные и цветные и уже отталкиваясь от типа давать инверсию цвета.
-        
-        */}
-        {filteredTransactions.map((tx) => (
-          <Box
-            key={tx.id}
-            onClick={() => {
-              handleSaveHistory(tx.name);
-              setSearchValue(tx.name);
-              inputRef.current?.blur();
-            }}
-            sx={{ cursor: "pointer" }}
-          >
-            <TransactionItem
-              icon={tx.icon}
-              name={tx.name}
-              category={tx.category}
-              price={tx.amount}
-            />
-          </Box>
-        ))}
+        </div>
       </Box>
     </Box>
   );
