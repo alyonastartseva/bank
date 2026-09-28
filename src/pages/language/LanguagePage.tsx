@@ -74,14 +74,12 @@ export default function LanguagePage() {
           variant="outlined"
           size="small"
           className={styles.search}
-          slotProps={{
-            input: {
+          InputProps={{
               startAdornment: (
                 <InputAdornment position="start">
                   <SearchIcon />
                 </InputAdornment>
               ),
-            },
           }}
         />
 
