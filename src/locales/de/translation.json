@@ -339,6 +339,14 @@
       "description": "Verwalten Sie die Finanzen Ihres Unternehmens bequem"
     }
   },
+  "cardLimits": {
+  "title": "Kartenlimits",
+  "dailySpending": "Tägliche Ausgaben",
+  "dailyCashWithdrawal": "Tägliche Bargeldabhebung",
+  "monthlySpending": "Monatliche Ausgaben",
+  "remaining": "Verbleibend",
+  "limit": "Limit"
+},
   "advantages": {
     "reliable": {
       "title": "Zuverlässig",

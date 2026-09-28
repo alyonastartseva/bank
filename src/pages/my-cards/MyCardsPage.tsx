@@ -20,6 +20,7 @@ import AddRoundedIcon from "@mui/icons-material/AddRounded";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { AppRoutes } from "@/shared/config/routes";
+import { CardLimits } from "@/widgets/card-limits/CardLimits";
 import { useGetCardsByUserIdQuery } from "@/entities/card/api/card-api.ts";
 import Typography from "@mui/material/Typography";
 import { TransactionLatest } from "@/widgets/transaction-latest";
@@ -112,6 +113,8 @@ const MyCardsPage = () => {
           <TransactionLatest />
           <RecentTransactions limit={3} />
           <MonthlyLimit />
+          <CardLimits currency={accounts[0]?.currency} />
+          <CardSettings />
           <CardSettings />
           <BottomNavigation />
         </div>

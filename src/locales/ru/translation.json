@@ -343,6 +343,14 @@
       "description": "Удобное управление финансами вашего бизнеса"
     }
   },
+  "cardLimits": {
+    "title": "Лимиты по карте",
+    "dailySpending": "Траты в день",
+    "dailyCashWithdrawal": "Снятие наличных в день",
+    "monthlySpending": "Траты в месяц",
+    "remaining": "Осталось",
+    "limit": "Лимит"
+  },
   "advantages": {
     "reliable": {
       "title": "Надежно",

@@ -360,6 +360,14 @@
       "description": "Conveniently manage your business finances"
     }
   },
+  "cardLimits": {
+    "title": "Card limits",
+    "dailySpending": "Daily spending",
+    "dailyCashWithdrawal": "Daily cash withdrawal",
+    "monthlySpending": "Monthly spending",
+    "remaining": "Remaining",
+    "limit": "Limit"
+  },
   "advantages": {
     "reliable": {
       "title": "Reliable",

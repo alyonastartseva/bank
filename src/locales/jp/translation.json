@@ -340,6 +340,14 @@
       "description": "ビジネスの財務を便利に管理"
     }
   },
+  "cardLimits": {
+    "title": "カード利用限度額",
+    "dailySpending": "1日の利用額",
+    "dailyCashWithdrawal": "1日の現金引き出し額",
+    "monthlySpending": "1か月の利用額",
+    "remaining": "残り",
+    "limit": "限度額"
+  },
   "advantages": {
     "reliable": {
       "title": "信頼性",

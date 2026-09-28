@@ -340,6 +340,14 @@
       "description": "Gérez facilement les finances de votre entreprise"
     }
   },
+  "cardLimits": {
+    "title": "Limites de la carte",
+    "dailySpending": "Dépenses quotidiennes",
+    "dailyCashWithdrawal": "Retrait d'espèces quotidien",
+    "monthlySpending": "Dépenses mensuelles",
+    "remaining": "Restant",
+    "limit": "Limite"
+  },
   "advantages": {
     "reliable": {
       "title": "Fiable",
