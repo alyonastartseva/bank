@@ -313,32 +313,58 @@
     "loading": "読み込み中...",
     "retry": "再試行"
   },
-  "CardManagementSwitches": {
-    "contactless": {
-      "primary": "非接触決済",
-      "secondary": "店舗やアプリでの支払い"
+
+  "openAccountPage": {
+    "title": "口座開設",
+    "subtitle": "適切な口座タイプを選択し、当行のすべての機能をご利用ください"
+  },
+  "accountOptions": {
+    "current": {
+      "title": "普通預金口座",
+      "description": "日常的な取引、支払い、送金、購入に"
     },
-    "internetShopping": {
-      "primary": "オンラインショッピング",
-      "secondary": "海外のオンラインストアでの支払い"
+    "cumulative": {
+      "title": "定期預金口座",
+      "description": "有利な利率で貯蓄し、収入を得る"
     },
-    "atm": {
-      "primary": "現金引き出し",
-      "secondary": "ATMでの現金引き出し"
+    "deposit": {
+      "title": "定期預金",
+      "description": "有利な条件で資金を預ける"
     },
-    "secure": {
-      "primary": "3Dセキュア",
-      "secondary": "オンライン決済の確認"
+    "currency": {
+      "title": "外貨預金口座",
+      "description": "外貨での取引および資金の保管に"
     },
-    "notification": {
-      "primary": "カード通知",
-      "secondary": "取引に関するSMSおよびプッシュ通知"
+    "business": {
+      "title": "ビジネス用口座",
+      "description": "ビジネスの財務を便利に管理"
+    }
+  },
+  "cardLimits": {
+    "title": "カード利用限度額",
+    "dailySpending": "1日の利用額",
+    "dailyCashWithdrawal": "1日の現金引き出し額",
+    "monthlySpending": "1か月の利用額",
+    "remaining": "残り",
+    "limit": "限度額"
+  },
+  "advantages": {
+    "reliable": {
+      "title": "信頼性",
+      "description": "あなたの資金を保護する最新のセキュリティ技術"
     },
-    "copy": "コピー",
-    "copied": "コピーしました！",
-    "show": "表示",
-    "hide": "非表示",
-    "billingAddress": "請求先住所",
-    "noBillingAddress": "未指定"
+    "fast": {
+      "title": "迅速",
+      "description": "口座開設はわずか数分"
+    },
+    "convenient": {
+      "title": "便利",
+      "description": "アプリとWeb版で口座を管理"
+    }
+  },
+  "supportCard": {
+    "title": "まだご不明な点はありますか？",
+    "description": "専門家が適切な口座選びをお手伝いします",
+    "linkText": "サポートに連絡"
   }
 }

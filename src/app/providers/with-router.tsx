@@ -32,6 +32,7 @@ import AccountsManagementPage from "@/pages/accounts-management/AccountsManageme
 import CardTransferPage from "@/pages/card-transfer";
 import BankTransferPage from "@/pages/bank-transfer";
 import NotificationsPage from "@/pages/notifications/NotificationsPage";
+import OpenAccountPage from "@/pages/open-account/OpenAccountPage";
 import CardPage from "@/pages/card/CardPage.tsx";
 import CardManagementPage from "@/pages/card-management/CardManagementPage.tsx";
 
@@ -64,6 +65,7 @@ const router = createBrowserRouter([
       { path: AppRoutes.STATISTICS, element: <StatisticsPage /> },
       { path: AppRoutes.MY_CARDS, element: <MyCardsPage /> },
       { path: AppRoutes.SETTINGS, element: <SettingsPage /> },
+      { path: AppRoutes.OPEN_ACCOUNT, element: <OpenAccountPage /> },
       {
         path: AppRoutes.CARD,
         element: <CardPage />,

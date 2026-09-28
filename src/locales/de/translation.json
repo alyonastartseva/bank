@@ -312,32 +312,58 @@
     "loading": "Laden...",
     "retry": "Wiederholen"
   },
-  "CardManagementSwitches": {
-    "contactless": {
-      "primary": "Kontaktlose Zahlungen",
-      "secondary": "Bezahlen in Geschäften und Apps"
+
+  "openAccountPage": {
+    "title": "Konto eröffnen",
+    "subtitle": "Wählen Sie den passenden Kontotyp und nutzen Sie alle Möglichkeiten unserer Bank"
+  },
+  "accountOptions": {
+    "current": {
+      "title": "Girokonto",
+      "description": "Für alltägliche Transaktionen: Zahlungen, Überweisungen, Einkäufe"
     },
-    "internetShopping": {
-      "primary": "Online-Einkäufe",
-      "secondary": "Zahlungen in ausländischen Online-Shops"
+    "cumulative": {
+      "title": "Sparkonto",
+      "description": "Sparen Sie mit einem vorteilhaften Zinssatz und erzielen Sie Erträge"
     },
-    "atm": {
-      "primary": "Bargeldabhebung",
-      "secondary": "Geldabhebung am Geldautomaten"
+    "deposit": {
+      "title": "Festgeld",
+      "description": "Legen Sie Ihre Gelder zu vorteilhaften Konditionen an"
     },
-    "secure": {
-      "primary": "3D Secure",
-      "secondary": "Bestätigung von Online-Zahlungen"
+    "currency": {
+      "title": "Devisenkonto",
+      "description": "Für Transaktionen in Fremdwährung und zur Aufbewahrung von Geldern"
     },
-    "notification": {
-      "primary": "Kartenbenachrichtigungen",
-      "secondary": "SMS- und Push-Benachrichtigungen zu Transaktionen"
+    "business": {
+      "title": "Geschäftskonto",
+      "description": "Verwalten Sie die Finanzen Ihres Unternehmens bequem"
     }
   },
-  "copy": "Kopieren",
-  "copied": "Kopiert!",
-  "show": "Anzeigen",
-  "hide": "Ausblenden",
-  "billingAddress": "Rechnungsadresse",
-  "noBillingAddress": "Nicht angegeben"
+  "cardLimits": {
+  "title": "Kartenlimits",
+  "dailySpending": "Tägliche Ausgaben",
+  "dailyCashWithdrawal": "Tägliche Bargeldabhebung",
+  "monthlySpending": "Monatliche Ausgaben",
+  "remaining": "Verbleibend",
+  "limit": "Limit"
+},
+  "advantages": {
+    "reliable": {
+      "title": "Zuverlässig",
+      "description": "Moderne Sicherheitstechnologien zum Schutz Ihrer Gelder"
+    },
+    "fast": {
+      "title": "Schnell",
+      "description": "Kontoeröffnung – in nur wenigen Minuten"
+    },
+    "convenient": {
+      "title": "Bequem",
+      "description": "Verwalten Sie Konten in der App und im Web"
+    }
+  },
+  "supportCard": {
+    "title": "Noch Fragen?",
+    "description": "Unsere Spezialisten helfen Ihnen bei der Auswahl des passenden Kontos",
+    "linkText": "Support kontaktieren"
+  }
 }
