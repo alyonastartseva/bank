@@ -119,3 +119,32 @@
 .drawerNav .logo {
   display: block;
 }
+
+.openAccountBtn {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  border: none;
+  outline: none;
+  border-radius: 10px;
+  padding: 10px;
+
+  cursor: pointer;
+  font-family: inherit;
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+
+.openAccountBtn:hover {
+  background-color: rgba(155, 178, 212, 0.1);
+  color: var(--color-primary);
+}
+
+.openAccountActive {
+  color: var(--color-primary);
+  background-color: rgba(155, 178, 212, 0.2);
+}

@@ -15,7 +15,6 @@ import SignUpPage from "@/pages/sign-up/SignUpPage";
 import HomePage from "@/pages/home/HomePage";
 import StatisticsPage from "@/pages/statistics/StatisticsPage";
 import MyCardsPage from "@/pages/my-cards/MyCardsPage";
-import InfoAboutCard from "@/pages/info-card/InfoAboutCard";
 import SettingsPage from "@/pages/settings/SettingsPage";
 import TransactionHistoryPage from "@/pages/transaction-history/TransactionHistoryPage";
 import ProfilePage from "@/pages/profile/ui/ProfilePage";
@@ -30,10 +29,14 @@ import ChangePasswordPage from "@/pages/change-password/ChangePasswordPage";
 import TermsPage from "@/pages/terms/ui/TermsPage.tsx";
 import TopUpPage from "@/pages/top-up/TopUpPage";
 
+import TransactionDetails from "@/pages/transactionDetails/ui/TransactionDetails";
 import AccountsManagementPage from "@/pages/accounts-management/AccountsManagementPage";
 import CardTransferPage from "@/pages/card-transfer";
 import BankTransferPage from "@/pages/bank-transfer";
 import NotificationsPage from "@/pages/notifications/NotificationsPage";
+import OpenAccountPage from "@/pages/open-account/OpenAccountPage";
+import CardPage from "@/pages/card/CardPage.tsx";
+import CardManagementPage from "@/pages/card-management/CardManagementPage.tsx";
 
 const router = createBrowserRouter([
   // ========== ПУБЛИЧНЫЕ РОУТЫ (без layout) ==========
@@ -64,7 +67,12 @@ const router = createBrowserRouter([
       { path: AppRoutes.STATISTICS, element: <StatisticsPage /> },
       { path: AppRoutes.MY_CARDS, element: <MyCardsPage /> },
       { path: AppRoutes.SETTINGS, element: <SettingsPage /> },
-      { path: AppRoutes.INFO_CARD, element: <InfoAboutCard /> },
+      { path: AppRoutes.OPEN_ACCOUNT, element: <OpenAccountPage /> },
+      {
+        path: AppRoutes.CARD,
+        element: <CardPage />,
+        children: [{ path: "card-management", element: <CardManagementPage /> }],
+      },
     ],
   },
 
@@ -75,8 +83,10 @@ const router = createBrowserRouter([
         <MainLayout hideNavOnMobile />
       </ProtectedRoute>
     ),
-    children: [{ path: AppRoutes.REQUEST_MONEY, element: <RequestMoneyPage /> },
-      {path: AppRoutes.TOP_UP, element: <TopUpPage />},
+    children: [
+      { path: AppRoutes.REQUEST_MONEY, element: <RequestMoneyPage /> },
+      { path: AppRoutes.TOP_UP, element: <TopUpPage /> },
+      { path: AppRoutes.TRANSACTION_DETAILS, element: <TransactionDetails /> },
     ],
   },
 
@@ -88,7 +98,11 @@ const router = createBrowserRouter([
       </ProtectedRoute>
     ),
     children: [
-      { path: AppRoutes.TRANSACTION_HISTORY, element: <TransactionHistoryPage /> },
+      {
+        path: AppRoutes.TRANSACTION_HISTORY,
+        element: <TransactionHistoryPage />,
+      },
+      { path: AppRoutes.TRANSACTION_DETAILS, element: <TransactionDetails /> },
       { path: AppRoutes.EDIT_PROFILE, element: <EditProfilePage /> },
       { path: AppRoutes.PROFILE, element: <ProfilePage /> },
       { path: AppRoutes.ADD_NEW_CARD, element: <AddNewCardPage /> },

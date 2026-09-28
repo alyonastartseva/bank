@@ -94,6 +94,12 @@
     "jp": "日本語",
     "fr": "フランス語"
   },
+  "country": {
+    "UnitedStates": "アメリカ合衆国",
+    "Russia": "ロシア",
+    "Sweden": "スウェーデン",
+    "Kazakhstan": "カザフスタン"
+  },
   "transaction": {
     "title": "取引",
     "sellAll": "すべて売却",
@@ -123,6 +129,33 @@
     "loading": "読み込み中...",
     "empty": "取引フィールドは空っています",
     "errorMessage": "読み込みエラー"
+  },
+  "transactionDetails": {
+    "title": "取引の詳細",
+    "status": {
+      "COMPLETED": "成功",
+      "FAILED": "拒否",
+      "PENDING": "保留中"
+    },
+    "category": {
+      "Entertainment": "エンターテインメント",
+      "Shopping": "ショッピング",
+      "Transaction": "振込",
+      "Music": "音楽"
+    },
+    "labels": {
+      "amount": "金額",
+      "category": "カテゴリー",
+      "status": "ステータス",
+      "dateTime": "日時",
+      "sourceAccount": "振替元口座",
+      "commission": "手数料",
+      "authCode": "承認コード",
+      "merchantLocation": "加盟店所在地",
+      "countryLabel": "国",
+      "transactionId": "取引ID",
+      "downloadReceipt": "レシートをダウンロード"
+    }
   },
   "accountsManagement": {
     "title": "口座管理",
@@ -190,7 +223,9 @@
     "monthlyDueBy": "毎月の返済期限",
     "enterAmount": "金額を入力",
     "changeCurrency": "通貨を変更",
-    "sendMoney": "送信"
+    "sendMoney": "送信",
+    "fillAllFields": "すべての必須項目を入力してください",
+    "requestError": "データの送信に失敗しました"
   },
   "bankTransfer": {
     "title": "口座へ",
@@ -210,7 +245,40 @@
     "withCommission": "手数料込み",
     "term": "送金時間",
     "termValue": "1-3営業日",
-    "transferMoney": "送金する"
+    "transferMoney": "送金する",
+    "transferError": "振込に失敗しました"
+  },
+  "cardTransfer": {
+    "title": "カード宛振込",
+    "fromCard": "振替元カード",
+    "available": "利用可能残高",
+    "cardNumber": "受取人のカード番号",
+    "recipient": "受取人",
+    "recipientPlaceholder": "氏名は自動的に表示されます",
+    "commission": "手数料",
+    "free": "無料",
+    "term": "入金時間",
+    "instantly": "即時",
+    "transferMoney": "送金する",
+    "requestError": "データの送信に失敗しました"
+  },
+  "transferBetweenAccounts": {
+    "title": "口座間振替",
+    "history": "振込履歴",
+    "source": "振替元口座",
+    "available": "利用可能残高",
+    "swapAccounts": "口座を入れ替える",
+    "destination": "振替先口座",
+    "afterTransfer": "振替後残高",
+    "exchangeRate": "為替レート",
+    "updated": "15秒前に更新",
+    "commission": "手数料",
+    "free": "無料",
+    "recipientGets": "受取額",
+    "processingTime": "入金時間",
+    "instantly": "即時",
+    "transferButton": "送金する",
+    "requestError": "データの送信に失敗しました"
   },
   "home": {
     "title": "ホーム"
@@ -260,18 +328,32 @@
     "cardManagement": {
       "primary": "カード管理",
       "secondary": "カードの利用停止、再発行など"
+    }
+  },
+  "openAccountPage": {
+    "title": "口座開設",
+    "subtitle": "適切な口座タイプを選択し、当行のすべての機能をご利用ください"
+  },
+  "accountOptions": {
+    "current": {
+      "title": "普通預金口座",
+      "description": "日常的な取引、支払い、送金、購入に"
     },
-    "changePIN": {
-      "primary": "PINコードの変更",
-      "secondary": "カードの新しいPINコードを設定"
+    "cumulative": {
+      "title": "定期預金口座",
+      "description": "有利な利率で貯蓄し、収入を得る"
     },
-    "security": {
-      "primary": "セキュリティ",
-      "secondary": "3Dセキュア、確認、利用制限"
+    "deposit": {
+      "title": "定期預金",
+      "description": "有利な条件で資金を預ける"
     },
-    "notifications": {
-      "primary": "通知",
-      "secondary": "カードに関するSMSおよびプッシュ通知"
+    "currency": {
+      "title": "外貨預金口座",
+      "description": "外貨での取引および資金の保管に"
+    },
+    "business": {
+      "title": "ビジネス用口座",
+      "description": "ビジネスの財務を便利に管理"
     }
   },
   "topUp": {
@@ -310,6 +392,33 @@
         "left": "前のカード",
         "right": "次のカード"
       }
+    },
+    "cardLimits": {
+      "title": "カード利用限度額",
+      "dailySpending": "1日の利用額",
+      "dailyCashWithdrawal": "1日の現金引き出し額",
+      "monthlySpending": "1か月の利用額",
+      "remaining": "残り",
+      "limit": "限度額"
+    },
+    "advantages": {
+      "reliable": {
+        "title": "信頼性",
+        "description": "あなたの資金を保護する最新のセキュリティ技術"
+      },
+      "fast": {
+        "title": "迅速",
+        "description": "口座開設はわずか数分"
+      },
+      "convenient": {
+        "title": "便利",
+        "description": "アプリとWeb版で口座を管理"
+      }
+    },
+    "supportCard": {
+      "title": "まだご不明な点はありますか？",
+      "description": "専門家が適切な口座選びをお手伝いします",
+      "linkText": "サポートに連絡"
     }
   }
 }
