@@ -313,32 +313,50 @@
     "loading": "Chargement...",
     "retry": "Réessayer"
   },
-  "CardManagementSwitches": {
-    "contactless": {
-      "primary": "Paiements sans contact",
-      "secondary": "Paiements en magasin et dans les applications"
+
+  "openAccountPage": {
+    "title": "Ouvrir un compte",
+    "subtitle": "Choisissez le type de compte adapté et commencez à utiliser\ntoutes les fonctionnalités de notre banque"
+  },
+  "accountOptions": {
+    "current": {
+      "title": "Compte Courant",
+      "description": "Pour les opérations quotidiennes : paiements, virements, achats"
     },
-    "internetShopping": {
-      "primary": "Achats en ligne",
-      "secondary": "Paiements sur des sites étrangers"
+    "cumulative": {
+      "title": "Compte d'Épargne",
+      "description": "Économisez avec un taux avantageux et gagnez des revenus"
     },
-    "atm": {
-      "primary": "Retrait d'espèces",
-      "secondary": "Retrait d'argent aux distributeurs"
+    "deposit": {
+      "title": "Dépôt",
+      "description": "Placez vos fonds à des conditions avantageuses"
     },
-    "secure": {
-      "primary": "3D Secure",
-      "secondary": "Confirmation des paiements en ligne"
+    "currency": {
+      "title": "Compte en Devises",
+      "description": "Pour les transactions en devises étrangères et le stockage de fonds"
     },
-    "notification": {
-      "primary": "Notifications de carte",
-      "secondary": "Notifications SMS et push relatives aux transactions"
+    "business": {
+      "title": "Compte pour Entreprises",
+      "description": "Gérez facilement les finances de votre entreprise"
     }
   },
-  "copy": "Copier",
-  "copied": "Copié !",
-  "show": "Afficher",
-  "hide": "Masquer",
-  "billingAddress": "Adresse de facturation",
-  "noBillingAddress": "Non spécifiée"
+  "advantages": {
+    "reliable": {
+      "title": "Fiable",
+      "description": "Technologies modernes pour protéger vos fonds"
+    },
+    "fast": {
+      "title": "Rapide",
+      "description": "Ouverture de compte - en quelques minutes seulement"
+    },
+    "convenient": {
+      "title": "Pratique",
+      "description": "Gérez vos comptes dans l'application et la version web"
+    }
+  },
+  "supportCard": {
+    "title": "Encore des questions ?",
+    "description": "Nos spécialistes vous aideront à choisir le compte adapté",
+    "linkText": "Contacter le support"
+  }
 }
