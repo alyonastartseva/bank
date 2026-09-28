@@ -6,7 +6,7 @@
   background-color: var(--color-footer-bg);
   gap: 30px;
 
-  @media screen and (max-width: 720px) {
+  @media screen and (max-width: 719px) {
     position: fixed;
     padding: 8px 16px;
     bottom: 0;
@@ -18,10 +18,11 @@
   }
 }
 
+
 .logo {
   color: var(--color-primary);
 
-  @media screen and (max-width: 720px) {
+  @media screen and (max-width: 719px) {
     display: none;
   }
 }
@@ -33,7 +34,7 @@
   gap: 8px;
   height: 100%;
 
-  @media screen and (max-width: 720px) {
+  @media screen and (max-width: 719px) {
     flex-direction: row;
     justify-content: space-around;
     align-items: center;
@@ -50,7 +51,7 @@
   border-radius: 10px;
   padding: 10px;
 
-  @media screen and (max-width: 720px) {
+  @media screen and (max-width: 719px) {
     flex-direction: column;
     gap: 4px;
     padding: 0;
@@ -66,7 +67,7 @@
   color: var(--color-primary);
   background-color: rgba(155, 178, 212, 0.2);
 
-  @media screen and (max-width: 720px) {
+  @media screen and (max-width: 719px) {
     background-color: inherit;
   }
 }
@@ -75,9 +76,48 @@
   font-size: 16px;
   font-weight: 500;
 
-  @media screen and (max-width: 720px) {
+  @media screen and (max-width: 719px) {
     font-size: 11px;
   }
+}
+.drawerNav {
+  position: static;
+  width: 250px;
+  height: 100%;
+  padding: 30px 16px;
+  gap: 30px;
+
+  bottom: auto;
+  left: auto;
+  right: auto;
+
+  border-top: none;
+}
+
+.drawerNav .navList {
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.drawerNav .navItem {
+  flex-direction: row;
+  align-items: center;
+  gap: 15px;
+  padding: 10px;
+}
+
+.drawerNav .label {
+  font-size: 16px;
+}
+
+.drawerNav .active {
+  background-color: rgba(155, 178, 212, 0.2);
+}
+
+.drawerNav .logo {
+  display: block;
 }
 
 .openAccountBtn {

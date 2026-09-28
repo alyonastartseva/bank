@@ -312,7 +312,23 @@
     "loading": "Laden...",
     "retry": "Wiederholen"
   },
-
+  "infoCard": {
+    "title": "Informationen zur Karte",
+    "showDetails": "Details anzeigen",
+    "noShowDetails": "Details ausblenden",
+    "typeCard": "Kartentyp",
+    "currency": "Währung",
+    "status": "Status",
+    "available": "Verfügbar",
+    "ownFunds": "Eigene Mittel"
+  },
+  "cardSettings": {
+    "title": "Karteneinstellungen",
+    "cardManagement": {
+      "primary": "Kartenverwaltung",
+      "secondary": "Kartensperrung, Neuausstellung und mehr"
+    }
+  },
   "openAccountPage": {
     "title": "Konto eröffnen",
     "subtitle": "Wählen Sie den passenden Kontotyp und nutzen Sie alle Möglichkeiten unserer Bank"
@@ -339,31 +355,69 @@
       "description": "Verwalten Sie die Finanzen Ihres Unternehmens bequem"
     }
   },
-  "cardLimits": {
-  "title": "Kartenlimits",
-  "dailySpending": "Tägliche Ausgaben",
-  "dailyCashWithdrawal": "Tägliche Bargeldabhebung",
-  "monthlySpending": "Monatliche Ausgaben",
-  "remaining": "Verbleibend",
-  "limit": "Limit"
-},
-  "advantages": {
-    "reliable": {
-      "title": "Zuverlässig",
-      "description": "Moderne Sicherheitstechnologien zum Schutz Ihrer Gelder"
+  "topUp": {
+    "title": "Aufladen",
+    "subtitle": "Wählen Sie eine Auflademethode für die Karte und geben Sie den Betrag ein",
+    "selectCard": "Wählen Sie eine Karte zum Aufladen",
+    "continue": "Weiter",
+
+    "methods": {
+      "title": "Auflademethode",
+      "fromCard": {
+        "primary": "Von einer anderen Karte",
+        "secondary": "Sofortige Gutschrift"
+      },
+      "fromBankAccount": {
+        "primary": "Von einem Bankkonto",
+        "secondary": "1–2 Werktage"
+      },
+      "cashAtAtm": {
+        "primary": "Bargeld am Geldautomaten",
+        "secondary": "Sofortige Gutschrift"
+      },
+      "fromAnotherBank": {
+        "primary": "Überweisung von einer anderen Bank",
+        "secondary": "1–3 Werktage"
+      }
     },
-    "fast": {
-      "title": "Schnell",
-      "description": "Kontoeröffnung – in nur wenigen Minuten"
+    "amount": {
+      "title": "Aufladebetrag",
+      "enterAmount": "Betrag eingeben",
+      "changeCurrency": "Währung ändern?",
+      "minimumAmount": "Mindestaufladebetrag"
     },
-    "convenient": {
-      "title": "Bequem",
-      "description": "Verwalten Sie Konten in der App und im Web"
+    "cardSwiper": {
+      "ariaLabel": {
+        "left": "Vorherige Karte",
+        "right": "Nächste Karte"
+      }
+    },
+    "cardLimits": {
+      "title": "Kartenlimits",
+      "dailySpending": "Tägliche Ausgaben",
+      "dailyCashWithdrawal": "Tägliche Bargeldabhebung",
+      "monthlySpending": "Monatliche Ausgaben",
+      "remaining": "Verbleibend",
+      "limit": "Limit"
+    },
+    "advantages": {
+      "reliable": {
+        "title": "Zuverlässig",
+        "description": "Moderne Sicherheitstechnologien zum Schutz Ihrer Gelder"
+      },
+      "fast": {
+        "title": "Schnell",
+        "description": "Kontoeröffnung – in nur wenigen Minuten"
+      },
+      "convenient": {
+        "title": "Bequem",
+        "description": "Verwalten Sie Konten in der App und im Web"
+      }
+    },
+    "supportCard": {
+      "title": "Noch Fragen?",
+      "description": "Unsere Spezialisten helfen Ihnen bei der Auswahl des passenden Kontos",
+      "linkText": "Support kontaktieren"
     }
-  },
-  "supportCard": {
-    "title": "Noch Fragen?",
-    "description": "Unsere Spezialisten helfen Ihnen bei der Auswahl des passenden Kontos",
-    "linkText": "Support kontaktieren"
   }
 }

@@ -1,0 +1,105 @@
+.topUpAmountContainer {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 15px;
+  background-color: var(--color-bg-secondary);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.primaryText {
+  color: var(--color-text-primary);
+  font-size: var(--font-sm);
+}
+
+.amountBox {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.amountCard {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 10px 15px;
+}
+.amountHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.amountLabel {
+  font-weight: 400;
+  font-size: var(--font-xs);
+  color: var(--color-text-secondary);
+}
+.changeCurrency {
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+
+  color: var(--color-primary);
+  cursor: pointer;
+  font-size: var(--font-xs);
+}
+.amountRow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.currencySymbol {
+  font-weight: 500;
+  font-size: 20px;
+  color: var(--color-text-secondary);
+}
+
+.amountValue {
+  flex: 1;
+  min-width: 0;
+  font-weight: 500;
+  font-size: 20px;
+  color: var(--color-text-primary);
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0;
+}
+
+.quickAmounts {
+  display: flex;
+  gap: 10px;
+}
+
+.quickAmountsBtn {
+  border: none;
+  flex: 1;
+  padding: 10px 0;
+  background: var(--color-bg-hover);
+  color: var(--color-text-primary);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+}
+
+.infoBox {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  margin-top: 20px;
+  padding: 15px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+}
+
+.infoIcon {
+  font-size: 40px;
+  color: var(--color-text-muted);
+}
+
+.infoText {
+  font-size: var(--font-xs);
+}

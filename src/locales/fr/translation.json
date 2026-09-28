@@ -313,7 +313,23 @@
     "loading": "Chargement...",
     "retry": "Réessayer"
   },
-
+  "infoCard": {
+    "title": "Informations sur la carte",
+    "showDetails": "Afficher les détails",
+    "noShowDetails": "Masquer les détails",
+    "typeCard": "Type de carte",
+    "currency": "Devise",
+    "status": "Statut",
+    "available": "Disponible",
+    "ownFunds": "Fonds propres"
+  },
+  "cardSettings": {
+    "title": "Paramètres de la carte",
+    "cardManagement": {
+      "primary": "Gestion de la carte",
+      "secondary": "Blocage, réémission de la carte et plus"
+    }
+  },
   "openAccountPage": {
     "title": "Ouvrir un compte",
     "subtitle": "Choisissez le type de compte adapté et commencez à utiliser\ntoutes les fonctionnalités de notre banque"
@@ -340,31 +356,69 @@
       "description": "Gérez facilement les finances de votre entreprise"
     }
   },
-  "cardLimits": {
-    "title": "Limites de la carte",
-    "dailySpending": "Dépenses quotidiennes",
-    "dailyCashWithdrawal": "Retrait d'espèces quotidien",
-    "monthlySpending": "Dépenses mensuelles",
-    "remaining": "Restant",
-    "limit": "Limite"
-  },
-  "advantages": {
-    "reliable": {
-      "title": "Fiable",
-      "description": "Technologies modernes pour protéger vos fonds"
+  "topUp": {
+    "title": "Recharger",
+    "subtitle": "Choisissez un mode de rechargement de la carte et saisissez le montant",
+    "selectCard": "Sélectionnez une carte à recharger",
+    "continue": "Continuer",
+
+    "methods": {
+      "title": "Mode de rechargement",
+      "fromCard": {
+        "primary": "Depuis une autre carte",
+        "secondary": "Crédit instantané"
+      },
+      "fromBankAccount": {
+        "primary": "Depuis un compte bancaire",
+        "secondary": "1 à 2 jours ouvrés"
+      },
+      "cashAtAtm": {
+        "primary": "En espèces au distributeur",
+        "secondary": "Crédit instantané"
+      },
+      "fromAnotherBank": {
+        "primary": "Virement depuis une autre banque",
+        "secondary": "1 à 3 jours ouvrés"
+      }
     },
-    "fast": {
-      "title": "Rapide",
-      "description": "Ouverture de compte - en quelques minutes seulement"
+    "amount": {
+      "title": "Montant du rechargement",
+      "enterAmount": "Saisissez le montant",
+      "changeCurrency": "Changer de devise ?",
+      "minimumAmount": "Montant minimum de rechargement"
     },
-    "convenient": {
-      "title": "Pratique",
-      "description": "Gérez vos comptes dans l'application et la version web"
+    "cardSwiper": {
+      "ariaLabel": {
+        "left": "Carte précédente",
+        "right": "Carte suivante"
+      }
+    },
+    "cardLimits": {
+      "title": "Limites de la carte",
+      "dailySpending": "Dépenses quotidiennes",
+      "dailyCashWithdrawal": "Retrait d'espèces quotidien",
+      "monthlySpending": "Dépenses mensuelles",
+      "remaining": "Restant",
+      "limit": "Limite"
+    },
+    "advantages": {
+      "reliable": {
+        "title": "Fiable",
+        "description": "Technologies modernes pour protéger vos fonds"
+      },
+      "fast": {
+        "title": "Rapide",
+        "description": "Ouverture de compte - en quelques minutes seulement"
+      },
+      "convenient": {
+        "title": "Pratique",
+        "description": "Gérez vos comptes dans l'application et la version web"
+      }
+    },
+    "supportCard": {
+      "title": "Encore des questions ?",
+      "description": "Nos spécialistes vous aideront à choisir le compte adapté",
+      "linkText": "Contacter le support"
     }
-  },
-  "supportCard": {
-    "title": "Encore des questions ?",
-    "description": "Nos spécialistes vous aideront à choisir le compte adapté",
-    "linkText": "Contacter le support"
   }
 }

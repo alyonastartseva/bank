@@ -313,7 +313,23 @@
     "loading": "読み込み中...",
     "retry": "再試行"
   },
-
+  "infoCard": {
+    "title": "カード情報",
+    "showDetails": "詳細を表示",
+    "noShowDetails": "詳細を非表示",
+    "typeCard": "カードの種類",
+    "currency": "通貨",
+    "status": "ステータス",
+    "available": "利用可能額",
+    "ownFunds": "自己資金"
+  },
+  "cardSettings": {
+    "title": "カード設定",
+    "cardManagement": {
+      "primary": "カード管理",
+      "secondary": "カードの利用停止、再発行など"
+    }
+  },
   "openAccountPage": {
     "title": "口座開設",
     "subtitle": "適切な口座タイプを選択し、当行のすべての機能をご利用ください"
@@ -340,31 +356,69 @@
       "description": "ビジネスの財務を便利に管理"
     }
   },
-  "cardLimits": {
-    "title": "カード利用限度額",
-    "dailySpending": "1日の利用額",
-    "dailyCashWithdrawal": "1日の現金引き出し額",
-    "monthlySpending": "1か月の利用額",
-    "remaining": "残り",
-    "limit": "限度額"
-  },
-  "advantages": {
-    "reliable": {
-      "title": "信頼性",
-      "description": "あなたの資金を保護する最新のセキュリティ技術"
+  "topUp": {
+    "title": "チャージ",
+    "subtitle": "カードのチャージ方法を選択し、金額を入力してください",
+    "selectCard": "チャージするカードを選択してください",
+    "continue": "続ける",
+
+    "methods": {
+      "title": "チャージ方法",
+      "fromCard": {
+        "primary": "他のカードから",
+        "secondary": "即時入金"
+      },
+      "fromBankAccount": {
+        "primary": "銀行口座から",
+        "secondary": "1～2営業日"
+      },
+      "cashAtAtm": {
+        "primary": "ATMで現金入金",
+        "secondary": "即時入金"
+      },
+      "fromAnotherBank": {
+        "primary": "他の銀行から振込",
+        "secondary": "1～3営業日"
+      }
     },
-    "fast": {
-      "title": "迅速",
-      "description": "口座開設はわずか数分"
+    "amount": {
+      "title": "チャージ金額",
+      "enterAmount": "金額を入力",
+      "changeCurrency": "通貨を変更しますか？",
+      "minimumAmount": "最低チャージ金額"
     },
-    "convenient": {
-      "title": "便利",
-      "description": "アプリとWeb版で口座を管理"
+    "cardSwiper": {
+      "ariaLabel": {
+        "left": "前のカード",
+        "right": "次のカード"
+      }
+    },
+    "cardLimits": {
+      "title": "カード利用限度額",
+      "dailySpending": "1日の利用額",
+      "dailyCashWithdrawal": "1日の現金引き出し額",
+      "monthlySpending": "1か月の利用額",
+      "remaining": "残り",
+      "limit": "限度額"
+    },
+    "advantages": {
+      "reliable": {
+        "title": "信頼性",
+        "description": "あなたの資金を保護する最新のセキュリティ技術"
+      },
+      "fast": {
+        "title": "迅速",
+        "description": "口座開設はわずか数分"
+      },
+      "convenient": {
+        "title": "便利",
+        "description": "アプリとWeb版で口座を管理"
+      }
+    },
+    "supportCard": {
+      "title": "まだご不明な点はありますか？",
+      "description": "専門家が適切な口座選びをお手伝いします",
+      "linkText": "サポートに連絡"
     }
-  },
-  "supportCard": {
-    "title": "まだご不明な点はありますか？",
-    "description": "専門家が適切な口座選びをお手伝いします",
-    "linkText": "サポートに連絡"
   }
 }
