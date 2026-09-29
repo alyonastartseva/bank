@@ -57,9 +57,7 @@ export default function OpenCurrentAccountPage() {
           </IconButton>
           <Box className={styles.titleBlock}>
             <h1 className={styles.pageTitle}>{t("openCurrentAccountPage.title")}</h1>
-            <p className={styles.pageSubtitle}>
-             {t("openCurrentAccountPage.subtitle")}
-            </p>
+            <p className={styles.pageSubtitle}>{t("openCurrentAccountPage.subtitle")}</p>
           </Box>
         </Box>
 
@@ -74,12 +72,16 @@ export default function OpenCurrentAccountPage() {
           <div className={styles.stepLine}></div>
           <div className={styles.step}>
             <div className={styles.stepCircle}>2</div>
-            <span className={styles.stepLabel}>{t("openCurrentAccountPage.steps.passportData")}</span>
+            <span className={styles.stepLabel}>
+              {t("openCurrentAccountPage.steps.passportData")}
+            </span>
           </div>
           <div className={styles.stepLine}></div>
           <div className={styles.step}>
             <div className={styles.stepCircle}>3</div>
-            <span className={styles.stepLabel}>{t("openCurrentAccountPage.steps.confirmation")}</span>
+            <span className={styles.stepLabel}>
+              {t("openCurrentAccountPage.steps.confirmation")}
+            </span>
           </div>
         </Box>
 
@@ -87,13 +89,18 @@ export default function OpenCurrentAccountPage() {
           {/* Левая часть: Форма */}
           <Box className={styles.formSection}>
             <Box className={styles.formHeader}>
-              <h2 className={styles.formTitle}>{t("openCurrentAccountPage.formTitle")}</h2>
-              <span className={styles.stepBadge}> {t("openCurrentAccountPage.stepBadge")}</span>
+              <h2 className={styles.formTitle}>
+                {t("openCurrentAccountPage.formTitle")}
+              </h2>
+              <span className={styles.stepBadge}>
+                {" "}
+                {t("openCurrentAccountPage.stepBadge")}
+              </span>
             </Box>
 
             <Box className={styles.inputGrid3}>
               <InputField
-               label={t("openCurrentAccountPage.fields.lastName")}
+                label={t("openCurrentAccountPage.fields.lastName")}
                 placeholder={t("openCurrentAccountPage.placeholders.lastName")}
                 icon={<PersonOutlineIcon />}
               />
@@ -111,12 +118,14 @@ export default function OpenCurrentAccountPage() {
 
             <Box className={styles.inputGrid2}>
               <InputField
-               label={t("openCurrentAccountPage.fields.birthDate")}
+                label={t("openCurrentAccountPage.fields.birthDate")}
                 placeholder="ДД.ММ.ГГГГ"
                 icon={<CalendarTodayIcon />}
               />
               <Box className={styles.inputGroup}>
-                <label className={styles.label}>{t("openCurrentAccountPage.fields.gender")}</label>
+                <label className={styles.label}>
+                  {t("openCurrentAccountPage.fields.gender")}
+                </label>
                 <Box className={styles.genderToggle}>
                   <button
                     className={`${styles.genderBtn} ${gender === "male" ? styles.activeGender : ""}`}
@@ -148,7 +157,9 @@ export default function OpenCurrentAccountPage() {
             </Box>
 
             <Box className={styles.addressHeader}>
-              <h3 className={styles.addressTitle}>{t("openCurrentAccountPage.address.title")}</h3>
+              <h3 className={styles.addressTitle}>
+                {t("openCurrentAccountPage.address.title")}
+              </h3>
             </Box>
 
             <Box className={styles.inputGrid2}>
@@ -166,7 +177,7 @@ export default function OpenCurrentAccountPage() {
 
             <Box className={styles.inputGrid3}>
               <InputField
-               label={t("openCurrentAccountPage.address.house")}
+                label={t("openCurrentAccountPage.address.house")}
                 placeholder={t("openCurrentAccountPage.placeholders.house")}
                 icon={<HomeOutlinedIcon />}
               />
@@ -176,7 +187,7 @@ export default function OpenCurrentAccountPage() {
                 icon={<DomainOutlinedIcon />}
               />
               <InputField
-               label={t("openCurrentAccountPage.address.apartment")}
+                label={t("openCurrentAccountPage.address.apartment")}
                 placeholder={t("openCurrentAccountPage.placeholders.apartment")}
                 icon={<MeetingRoomOutlinedIcon />}
               />
@@ -194,7 +205,9 @@ export default function OpenCurrentAccountPage() {
                 {/* Шапка карточки */}
                 <Box className={styles.advantagesHeader}>
                   <ShieldOutlinedIcon className={styles.iconBlueBig} />
-                  <h4 className={styles.advantagesTitle}>{t("openCurrentAccountPage.sidebarTitle")}</h4>
+                  <h4 className={styles.advantagesTitle}>
+                    {t("openCurrentAccountPage.sidebarTitle")}
+                  </h4>
                   <p className={styles.advantagesDesc}>
                     {t("openCurrentAccountPage.sidebarDesc")}
                   </p>
