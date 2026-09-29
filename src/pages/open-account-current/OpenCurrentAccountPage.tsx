@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { Box, IconButton, useMediaQuery } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
@@ -23,15 +24,18 @@ import layoutStyles from "@/shared/styles/pageLayout.module.css";
 
 const advantages = [
   {
-    description: "Данные передаются по защищенному каналу",
+    title: "advantages.reliable.title",
+    description: "advantages.reliable.description",
     icon: <LockOutlinedIcon className={styles.iconBlue} />,
   },
   {
-    description: "Соответствуем требованиям банковского законодательства",
+    title: "advantages.fast.title",
+    description: "advantages.fast.description",
     icon: <ShieldOutlinedIcon className={styles.iconBlue} />,
   },
   {
-    description: "Используем современные методы шифрования",
+    title: "advantages.convenient.title",
+    description: "advantages.convenient.description",
     icon: <CheckCircleOutlineIcon className={styles.iconBlue} />,
   },
 ];
@@ -39,24 +43,22 @@ const advantages = [
 export default function OpenCurrentAccountPage() {
   const navigate = useNavigate();
   const theme = useTheme();
+  const { t } = useTranslation();
   const isDesktop = useMediaQuery(theme.breakpoints.up("md"));
 
   const [gender, setGender] = useState<"male" | "female">("male");
 
   return (
     <div className={styles.pageContainer}>
-      <Box className={layoutStyles.stack || ""}>
-        {/* Шапка страницы */}
+      <Box className={layoutStyles.stack}>
         <Box className={styles.pageHeader}>
           <IconButton onClick={() => navigate(-1)} className={styles.backButton}>
             <ArrowBackIcon className={styles.arrowBackIcon} />
           </IconButton>
           <Box className={styles.titleBlock}>
-            <h1 className={styles.pageTitle}>Открыть текущий счет</h1>
+            <h1 className={styles.pageTitle}>{t("openCurrentAccountPage.title")}</h1>
             <p className={styles.pageSubtitle}>
-              Заполните личные данные для открытия текущего счета.
-              <br />
-              Это займет не более 5 минут.
+             {t("openCurrentAccountPage.subtitle")}
             </p>
           </Box>
         </Box>
@@ -66,18 +68,18 @@ export default function OpenCurrentAccountPage() {
           <div className={styles.step}>
             <div className={`${styles.stepCircle} ${styles.activeStep}`}>1</div>
             <span className={`${styles.stepLabel} ${styles.activeLabel}`}>
-              Личные данные
+              {t("openCurrentAccountPage.steps.personalData")}
             </span>
           </div>
           <div className={styles.stepLine}></div>
           <div className={styles.step}>
             <div className={styles.stepCircle}>2</div>
-            <span className={styles.stepLabel}>Паспортные данные</span>
+            <span className={styles.stepLabel}>{t("openCurrentAccountPage.steps.passportData")}</span>
           </div>
           <div className={styles.stepLine}></div>
           <div className={styles.step}>
             <div className={styles.stepCircle}>3</div>
-            <span className={styles.stepLabel}>Подтверждение</span>
+            <span className={styles.stepLabel}>{t("openCurrentAccountPage.steps.confirmation")}</span>
           </div>
         </Box>
 
@@ -85,48 +87,48 @@ export default function OpenCurrentAccountPage() {
           {/* Левая часть: Форма */}
           <Box className={styles.formSection}>
             <Box className={styles.formHeader}>
-              <h2 className={styles.formTitle}>Личные данные</h2>
-              <span className={styles.stepBadge}>Шаг 1 из 3</span>
+              <h2 className={styles.formTitle}>{t("openCurrentAccountPage.formTitle")}</h2>
+              <span className={styles.stepBadge}> {t("openCurrentAccountPage.stepBadge")}</span>
             </Box>
 
             <Box className={styles.inputGrid3}>
               <InputField
-                label="Фамилия"
-                placeholder="Введите фамилию"
+               label={t("openCurrentAccountPage.fields.lastName")}
+                placeholder={t("openCurrentAccountPage.placeholders.lastName")}
                 icon={<PersonOutlineIcon />}
               />
               <InputField
-                label="Имя"
-                placeholder="Введите имя"
+                label={t("openCurrentAccountPage.fields.firstName")}
+                placeholder={t("openCurrentAccountPage.placeholders.firstName")}
                 icon={<PersonOutlineIcon />}
               />
               <InputField
-                label="Отчество"
-                placeholder="Введите отчество"
+                label={t("openCurrentAccountPage.fields.middleName")}
+                placeholder={t("openCurrentAccountPage.placeholders.middleName")}
                 icon={<PersonOutlineIcon />}
               />
             </Box>
 
             <Box className={styles.inputGrid2}>
               <InputField
-                label="Дата рождения"
+               label={t("openCurrentAccountPage.fields.birthDate")}
                 placeholder="ДД.ММ.ГГГГ"
                 icon={<CalendarTodayIcon />}
               />
               <Box className={styles.inputGroup}>
-                <label className={styles.label}>Пол</label>
+                <label className={styles.label}>{t("openCurrentAccountPage.fields.gender")}</label>
                 <Box className={styles.genderToggle}>
                   <button
                     className={`${styles.genderBtn} ${gender === "male" ? styles.activeGender : ""}`}
                     onClick={() => setGender("male")}
                   >
-                    Мужской
+                    {t("openCurrentAccountPage.gender.male")}
                   </button>
                   <button
                     className={`${styles.genderBtn} ${gender === "female" ? styles.activeGender : ""}`}
                     onClick={() => setGender("female")}
                   >
-                    Женский
+                    {t("openCurrentAccountPage.gender.female")}
                   </button>
                 </Box>
               </Box>
@@ -134,48 +136,48 @@ export default function OpenCurrentAccountPage() {
 
             <Box className={styles.inputGrid2}>
               <InputField
-                label="Мобильный телефон"
+                label={t("openCurrentAccountPage.fields.phone")}
                 placeholder="+7 (___) ___-__-__"
                 icon={<PhoneOutlinedIcon />}
               />
               <InputField
-                label="Email"
+                label={t("openCurrentAccountPage.fields.email")}
                 placeholder="example@mail.ru"
                 icon={<MailOutlineIcon />}
               />
             </Box>
 
             <Box className={styles.addressHeader}>
-              <h3 className={styles.addressTitle}>Адрес регистрации</h3>
+              <h3 className={styles.addressTitle}>{t("openCurrentAccountPage.address.title")}</h3>
             </Box>
 
             <Box className={styles.inputGrid2}>
               <InputField
-                label="Город"
-                placeholder="Введите город"
+                label={t("openCurrentAccountPage.address.city")}
+                placeholder={t("openCurrentAccountPage.placeholders.city")}
                 icon={<LocationOnOutlinedIcon />}
               />
               <InputField
-                label="Улица"
-                placeholder="Введите улицу"
+                label={t("openCurrentAccountPage.address.street")}
+                placeholder={t("openCurrentAccountPage.placeholders.street")}
                 icon={<SignpostOutlinedIcon />}
               />
             </Box>
 
             <Box className={styles.inputGrid3}>
               <InputField
-                label="Дом"
-                placeholder="Введите дом"
+               label={t("openCurrentAccountPage.address.house")}
+                placeholder={t("openCurrentAccountPage.placeholders.house")}
                 icon={<HomeOutlinedIcon />}
               />
               <InputField
-                label="Корпус"
-                placeholder="Введите корпус"
+                label={t("openCurrentAccountPage.address.building")}
+                placeholder={t("openCurrentAccountQuery?.placeholders.building")}
                 icon={<DomainOutlinedIcon />}
               />
               <InputField
-                label="Квартира"
-                placeholder="Введите квартиру"
+               label={t("openCurrentAccountPage.address.apartment")}
+                placeholder={t("openCurrentAccountPage.placeholders.apartment")}
                 icon={<MeetingRoomOutlinedIcon />}
               />
             </Box>
@@ -192,10 +194,9 @@ export default function OpenCurrentAccountPage() {
                 {/* Шапка карточки */}
                 <Box className={styles.advantagesHeader}>
                   <ShieldOutlinedIcon className={styles.iconBlueBig} />
-                  <h4 className={styles.advantagesTitle}>Ваши данные под защитой</h4>
+                  <h4 className={styles.advantagesTitle}>{t("openCurrentAccountPage.sidebarTitle")}</h4>
                   <p className={styles.advantagesDesc}>
-                    Мы гарантируем полную конфиденциальность и безопасность вашей
-                    информации.
+                    {t("openCurrentAccountPage.sidebarDesc")}
                   </p>
                 </Box>
 
@@ -204,7 +205,7 @@ export default function OpenCurrentAccountPage() {
                   {advantages.map((adv, idx) => (
                     <Box key={idx} className={styles.advantageItem}>
                       <Box className={styles.advantagesIconWrapper}>{adv.icon}</Box>
-                      <p className={styles.advantagesItemText}>{adv.description}</p>
+                      <p className={styles.advantagesItemText}> {t(adv.description)}</p>
                     </Box>
                   ))}
                 </Box>
