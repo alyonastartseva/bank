@@ -140,7 +140,7 @@
   color: var(--color-text-secondary, rgba(255, 255, 255, 0.6));
 }
 
-/* Сетки для инпутов */
+
 .inputGrid3 {
   display: grid;
   grid-template-columns: 1fr;
@@ -153,7 +153,7 @@
   gap: 16px;
 }
 
-/* Элементы формы (Инпуты) */
+
 .inputGroup {
   display: flex;
   flex-direction: column;
@@ -207,7 +207,7 @@
   color: rgba(0, 0, 0, 0.3);
 }
 
-/* Переключатель пола */
+
 .genderToggle {
   display: flex;
   background-color: #f9f9fa;
@@ -235,7 +235,7 @@
   font-weight: 500;
 }
 
-/* Раздел адреса */
+
 .addressHeader {
   margin-top: 8px;
 }
@@ -247,7 +247,7 @@
   margin: 0;
 }
 
-/* Кнопка сабмита */
+
 .submitButton {
   background-color: #2b5bf4;
   color: #fff;
@@ -344,7 +344,7 @@
   margin-top: 6px;
 }
 
-/* Десктопные стили (Медиазапросы) */
+
 @media (min-width: 900px) {
   .pageContainer {
     padding: 32px 40px;
@@ -354,7 +354,7 @@
 
   .layoutGrid {
     display: grid;
-    grid-template-columns: 1fr 340px; /* 1 колонка под форму, 340px под сайдбар */
+    grid-template-columns: 1fr 340px;
     align-items: start;
   }
 
@@ -366,8 +366,14 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
-  /* На десктопе степпер выравнивается без текста в маленьких кругах, если нужно, но по дизайну он просто шире */
   .stepperContainer {
     max-width: 600px;
+  }
+
+  .desktopOnly {
+    display: block;
+  }
+  .infoSidebar {
+    display: block;
   }
 }

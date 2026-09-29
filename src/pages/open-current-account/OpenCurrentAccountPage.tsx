@@ -1,6 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { Box, IconButton, useMediaQuery } from "@mui/material";
-import { useTheme } from "@mui/material/styles";
+import { Box, IconButton } from "@mui/material";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -42,9 +41,7 @@ const advantages = [
 
 export default function OpenCurrentAccountPage() {
   const navigate = useNavigate();
-  const theme = useTheme();
   const { t } = useTranslation();
-  const isDesktop = useMediaQuery(theme.breakpoints.up("md"));
 
   const [gender, setGender] = useState<"male" | "female">("male");
 
@@ -61,7 +58,7 @@ export default function OpenCurrentAccountPage() {
           </Box>
         </Box>
 
-        {/* Это шаги */}
+
         <Box className={styles.stepperContainer}>
           <div className={styles.step}>
             <div className={`${styles.stepCircle} ${styles.activeStep}`}>1</div>
@@ -192,35 +189,32 @@ export default function OpenCurrentAccountPage() {
             </Box>
 
             <button className={styles.submitButton}>
-              Далее <ArrowForwardIcon fontSize="small" />
+              {t("openCurrentAccountPage.submitButton")} <ArrowForwardIcon fontSize="small" />
             </button>
           </Box>
 
-          {/* Сайдбар */}
-          {isDesktop && (
-            <Box className={styles.infoSidebar}>
-              <Box className={styles.advantagesCard}>
-                <Box className={styles.advantagesHeader}>
-                  <ShieldOutlinedIcon className={styles.iconBlueBig} />
-                  <h4 className={styles.advantagesTitle}>
-                    {t("openCurrentAccountPage.sidebarTitle")}
-                  </h4>
-                  <p className={styles.advantagesDesc}>
-                    {t("openCurrentAccountPage.sidebarDesc")}
-                  </p>
-                </Box>
+          <Box className={styles.infoSidebar}>
+            <Box className={styles.advantagesCard}>
+              <Box className={styles.advantagesHeader}>
+                <ShieldOutlinedIcon className={styles.iconBlueBig} />
+                <h4 className={styles.advantagesTitle}>
+                  {t("openCurrentAccountPage.sidebarTitle")}
+                </h4>
+                <p className={styles.advantagesDesc}>
+                  {t("openCurrentAccountPage.sidebarDesc")}
+                </p>
+              </Box>
 
-                <Box className={styles.advantagesList}>
-                  {advantages.map((adv, idx) => (
-                    <Box key={idx} className={styles.advantageItem}>
-                      <Box className={styles.advantagesIconWrapper}>{adv.icon}</Box>
-                      <p className={styles.advantagesItemText}> {t(adv.description)}</p>
-                    </Box>
-                  ))}
-                </Box>
+              <Box className={styles.advantagesList}>
+                {advantages.map((adv, idx) => (
+                  <Box key={idx} className={styles.advantageItem}>
+                    <Box className={styles.advantagesIconWrapper}>{adv.icon}</Box>
+                    <p className={styles.advantagesItemText}> {t(adv.description)}</p>
+                  </Box>
+                ))}
               </Box>
             </Box>
-          )}
+          </Box>
         </Box>
       </Box>
     </div>
