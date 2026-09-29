@@ -58,7 +58,6 @@ export default function OpenCurrentAccountPage() {
           </Box>
         </Box>
 
-
         <Box className={styles.stepperContainer}>
           <div className={styles.step}>
             <div className={`${styles.stepCircle} ${styles.activeStep}`}>1</div>
@@ -189,7 +188,8 @@ export default function OpenCurrentAccountPage() {
             </Box>
 
             <button className={styles.submitButton}>
-              {t("openCurrentAccountPage.submitButton")} <ArrowForwardIcon fontSize="small" />
+              {t("openCurrentAccountPage.submitButton")}{" "}
+              <ArrowForwardIcon fontSize="small" />
             </button>
           </Box>
 
