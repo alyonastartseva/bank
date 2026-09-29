@@ -61,7 +61,7 @@ export default function OpenCurrentAccountPage() {
           </Box>
         </Box>
 
-{/* Это шаги */}
+        {/* Это шаги */}
         <Box className={styles.stepperContainer}>
           <div className={styles.step}>
             <div className={`${styles.stepCircle} ${styles.activeStep}`}>1</div>
@@ -86,13 +86,10 @@ export default function OpenCurrentAccountPage() {
           </div>
         </Box>
 
-
         <Box className={styles.layoutGrid}>
           <Box className={styles.formSection}>
             <Box className={styles.formHeader}>
-              <h2 className={styles.formTitle}>
-                {t("openCurrentAccountPage.title")}
-              </h2>
+              <h2 className={styles.formTitle}>{t("openCurrentAccountPage.title")}</h2>
               <span className={styles.stepBadge}>
                 {" "}
                 {t("openCurrentAccountPage.stepBadge")}
@@ -212,7 +209,6 @@ export default function OpenCurrentAccountPage() {
                     {t("openCurrentAccountPage.sidebarDesc")}
                   </p>
                 </Box>
-
 
                 <Box className={styles.advantagesList}>
                   {advantages.map((adv, idx) => (
