@@ -61,7 +61,7 @@ export default function OpenCurrentAccountPage() {
           </Box>
         </Box>
 
-        {/* Прогресс-бар (Stepper) */}
+{/* Это шаги */}
         <Box className={styles.stepperContainer}>
           <div className={styles.step}>
             <div className={`${styles.stepCircle} ${styles.activeStep}`}>1</div>
@@ -69,6 +69,7 @@ export default function OpenCurrentAccountPage() {
               {t("openCurrentAccountPage.steps.personalData")}
             </span>
           </div>
+
           <div className={styles.stepLine}></div>
           <div className={styles.step}>
             <div className={styles.stepCircle}>2</div>
@@ -85,12 +86,12 @@ export default function OpenCurrentAccountPage() {
           </div>
         </Box>
 
+
         <Box className={styles.layoutGrid}>
-          {/* Левая часть: Форма */}
           <Box className={styles.formSection}>
             <Box className={styles.formHeader}>
               <h2 className={styles.formTitle}>
-                {t("openCurrentAccountPage.formTitle")}
+                {t("openCurrentAccountPage.title")}
               </h2>
               <span className={styles.stepBadge}>
                 {" "}
@@ -119,7 +120,7 @@ export default function OpenCurrentAccountPage() {
             <Box className={styles.inputGrid2}>
               <InputField
                 label={t("openCurrentAccountPage.fields.birthDate")}
-                placeholder="ДД.ММ.ГГГГ"
+                placeholder={t("openCurrentAccountPage.placeholders.birthDate")}
                 icon={<CalendarTodayIcon />}
               />
               <Box className={styles.inputGroup}>
@@ -146,7 +147,7 @@ export default function OpenCurrentAccountPage() {
             <Box className={styles.inputGrid2}>
               <InputField
                 label={t("openCurrentAccountPage.fields.phone")}
-                placeholder="+7 (___) ___-__-__"
+                placeholder={t("openCurrentAccountPage.placeholders.phone")}
                 icon={<PhoneOutlinedIcon />}
               />
               <InputField
@@ -183,7 +184,7 @@ export default function OpenCurrentAccountPage() {
               />
               <InputField
                 label={t("openCurrentAccountPage.address.building")}
-                placeholder={t("openCurrentAccountQuery?.placeholders.building")}
+                placeholder={t("openCurrentAccountPage.placeholders.building")}
                 icon={<DomainOutlinedIcon />}
               />
               <InputField
@@ -198,11 +199,10 @@ export default function OpenCurrentAccountPage() {
             </button>
           </Box>
 
-          {/* Правая часть: Сайдбар (Точно по твоим CSS классам) */}
+          {/* Сайдбар */}
           {isDesktop && (
             <Box className={styles.infoSidebar}>
               <Box className={styles.advantagesCard}>
-                {/* Шапка карточки */}
                 <Box className={styles.advantagesHeader}>
                   <ShieldOutlinedIcon className={styles.iconBlueBig} />
                   <h4 className={styles.advantagesTitle}>
@@ -213,7 +213,7 @@ export default function OpenCurrentAccountPage() {
                   </p>
                 </Box>
 
-                {/* Список: Иконка слева, аккуратный текст справа */}
+
                 <Box className={styles.advantagesList}>
                   {advantages.map((adv, idx) => (
                     <Box key={idx} className={styles.advantageItem}>

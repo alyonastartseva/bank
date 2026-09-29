@@ -32,7 +32,7 @@ import AccountsManagementPage from "@/pages/accounts-management/AccountsManageme
 import CardTransferPage from "@/pages/card-transfer";
 import BankTransferPage from "@/pages/bank-transfer";
 import NotificationsPage from "@/pages/notifications/NotificationsPage";
-import OpenCurrentAccountPage from "@/pages/open-account/OpenCurrentAccountPage";
+import OpenCurrentAccountPage from "@/pages/open-current-account/OpenCurrentAccountPage";
 
 const router = createBrowserRouter([
   // ========== ПУБЛИЧНЫЕ РОУТЫ (без layout) ==========

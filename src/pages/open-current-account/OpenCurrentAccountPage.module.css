@@ -93,7 +93,7 @@
 .stepLine {
   flex-grow: 1;
   height: 1px;
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: #c0bfbf;
   min-width: 20px;
 }
 
