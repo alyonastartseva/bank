@@ -4,7 +4,7 @@ import InputBase from "@mui/material/InputBase";
 import IconButton from "@mui/material/IconButton";
 
 import styles from "./SearchPage.module.css";
-import layoutStyles from "@/shared/styles/pageLayout.module.css"
+import layoutStyles from "@/shared/styles/pageLayout.module.css";
 import searchIcon from "@/shared/icons/loupe_grey.svg";
 import closeIcon from "@/shared/icons/close_grey.svg";
 import { transactions } from "@/entities/transaction";

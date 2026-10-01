@@ -2,7 +2,6 @@ import { useNavigate } from "react-router-dom";
 import { Box, IconButton } from "@mui/material";
 import { useTranslation } from "react-i18next";
 
-
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import CheckIcon from "@mui/icons-material/Check";
@@ -24,24 +23,20 @@ export default function PassportDataPage() {
   return (
     <div className={styles.pageContainer}>
       <Box className={layoutStyles.stack}>
-
         <Box className={styles.pageHeader}>
           <IconButton onClick={() => navigate(-1)} className={styles.backButton}>
             <ArrowBackIcon className={styles.arrowBackIcon} />
           </IconButton>
           <Box className={styles.titleBlock}>
             <h1 className={styles.pageTitle}>{t("passportDataPage.title")}</h1>
-            <p className={styles.pageSubtitle}>
-              {t("passportDataPage.subtitle")}
-            </p>
+            <p className={styles.pageSubtitle}>{t("passportDataPage.subtitle")}</p>
           </Box>
         </Box>
-
 
         <Box className={styles.stepperContainer}>
           <div className={styles.step}>
             <div className={`${styles.stepCircle} ${styles.completedStep}`}>
-              <CheckIcon fontSize="small" sx={{ color: '#fff' }} />
+              <CheckIcon fontSize="small" sx={{ color: "#fff" }} />
             </div>
             <span className={`${styles.stepLabel} ${styles.completedLabel}`}>
               {t("openCurrentAccountPage.steps.personalData", "Личные данные")}
@@ -63,23 +58,18 @@ export default function PassportDataPage() {
           </div>
         </Box>
 
-
         <Box className={styles.layoutSingleColumn}>
           <Box className={styles.formSection}>
             <Box className={styles.formHeader}>
               <h2 className={styles.formTitle}>{t("passportDataPage.formTitle")}</h2>
-              <span className={styles.stepBadge}>
-                {t("passportDataPage.stepBadge")}
-              </span>
+              <span className={styles.stepBadge}>{t("passportDataPage.stepBadge")}</span>
             </Box>
-
 
             <Box className={styles.sectionHeader}>
               <h3 className={styles.sectionTitle}>
                 {t("passportDataPage.russianPassport")}
               </h3>
             </Box>
-
 
             <Box className={styles.inputGrid3}>
               <InputField
@@ -107,7 +97,10 @@ export default function PassportDataPage() {
                 icon={<NumbersOutlinedIcon />}
               />
               <InputField
-                label={t("passportDataPage.fields.expiryDate", "Дата окончания срока действия")}
+                label={t(
+                  "passportDataPage.fields.expiryDate",
+                  "Дата окончания срока действия"
+                )}
                 placeholder="ДД.ММ.ГГГГ"
                 icon={<CalendarTodayIcon />}
               />
@@ -123,7 +116,7 @@ export default function PassportDataPage() {
             </Box>
 
             {/* Заголовок для загрузки */}
-            <Box className={styles.sectionHeader} style={{ marginTop: '24px' }}>
+            <Box className={styles.sectionHeader} style={{ marginTop: "24px" }}>
               <h3 className={styles.sectionTitle}>
                 {t("passportDataPage.uploadTitle", "Паспорт (скан или фото)")}
               </h3>
@@ -131,7 +124,6 @@ export default function PassportDataPage() {
 
             {/* Блок загрузки и безопасности */}
             <Box className={styles.uploadSectionGrid}>
-
               {/* Зона Drag & Drop */}
               <Box className={styles.uploadZone}>
                 <Box className={styles.uploadIconWrapper}>
@@ -139,7 +131,9 @@ export default function PassportDataPage() {
                 </Box>
                 <Box className={styles.uploadTextWrapper}>
                   <p className={styles.uploadTitle}>Загрузите фото или скан паспорта</p>
-                  <p className={styles.uploadSubtitle}>Формат: JPG, PNG, PDF. Размер до 10 МБ</p>
+                  <p className={styles.uploadSubtitle}>
+                    Формат: JPG, PNG, PDF. Размер до 10 МБ
+                  </p>
                 </Box>
               </Box>
 
@@ -151,31 +145,26 @@ export default function PassportDataPage() {
                 <Box className={styles.securityTextWrapper}>
                   <p className={styles.securityTitle}>Безопасность ваших данных</p>
                   <p className={styles.securitySubtitle}>
-                    Мы используем современные технологии шифрования и надежно защищаем ваши персональные данные.
+                    Мы используем современные технологии шифрования и надежно защищаем
+                    ваши персональные данные.
                   </p>
                 </Box>
               </Box>
-
             </Box>
 
             {/* Кнопки навигации */}
             <Box className={styles.actionButtons}>
-              <button
-                className={styles.backBtnOutline}
-                onClick={() => navigate(-1)}
-              >
+              <button className={styles.backBtnOutline} onClick={() => navigate(-1)}>
                 <ArrowBackIcon fontSize="small" />
                 {t("common.back", "Назад")}
               </button>
               <button
                 className={styles.submitButton}
-                onClick={() => navigate('/step-3')} // Замени на нужный роут
+                onClick={() => navigate("/step-3")} // Замени на нужный роут
               >
-                {t("common.continue", "Продолжить")}{" "}
-                <ArrowForwardIcon fontSize="small" />
+                {t("common.continue", "Продолжить")} <ArrowForwardIcon fontSize="small" />
               </button>
             </Box>
-
           </Box>
         </Box>
       </Box>
