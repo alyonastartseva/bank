@@ -7,17 +7,17 @@ import {
   Alert,
   CircularProgress,
 } from "@mui/material";
-import { cardMock } from "@/widgets/card/cardMock";
 import { MonthlyLimit } from "@/widgets/monthly-limit";
 import { RecentTransactions } from "@/widgets/transaction-list/RecentTransactions";
 import { DecorativeEllipse } from "@/shared/ui/decorative-ellipse/DecorativeEllipse";
 import layoutStyles from "@/shared/styles/pageLayout.module.css";
 import styles from "./MyCardsPage.module.css";
-import { useGetMyAccountsQuery } from "@/entities/account/api/account-api";
+import { useGetMyCardsQuery } from "@/entities/card/api/card-api";
 import AddRoundedIcon from "@mui/icons-material/AddRounded";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { AppRoutes } from "@/shared/config/routes";
+import { mapCardToUi } from "@/entities/card/model/adapters";
 
 const MyCardsPage = () => {
   const { t } = useTranslation();
@@ -26,13 +26,9 @@ const MyCardsPage = () => {
 
   const navigate = useNavigate();
 
-  const {
-    data: accountsResponse,
-    isLoading: isAccountsLoading,
-    isError: isAccountsError,
-  } = useGetMyAccountsQuery();
+  const { data: cardsResponse, isLoading, isError } = useGetMyCardsQuery();
 
-  const accounts = accountsResponse?.content ?? [];
+  const cards = cardsResponse?.content ?? [];
 
   const handleAddCard = () => {
     navigate(AppRoutes.ADD_NEW_CARD);
@@ -45,17 +41,20 @@ const MyCardsPage = () => {
       <Box className={layoutStyles.container}>
         <div className={layoutStyles.stack}>
           <Box className={isDesktop ? styles.cardWrapperDesktop : styles.cardWrapper}>
-            {isAccountsLoading && <CircularProgress />}
-            {isAccountsError && <Alert severity="error">{t("accounts.loadError")}</Alert>}
-            {!isAccountsLoading && !isAccountsError && accounts.length === 0 && (
-              <Alert severity="info">{t("accounts.empty")}</Alert>
+            {isLoading && <CircularProgress />}
+            {isError && <Alert severity="error">{t("cards.loadError")}</Alert>}
+            {!isLoading && !isError && cards.length === 0 && (
+              <Alert severity="info">{t("cards.empty")}</Alert>
             )}
-            {!isAccountsLoading && !isAccountsError && accounts.length > 0 && (
-              <CardComponent
-                card={cardMock}
-                variant={isDesktop ? "desktop" : "default"}
-              />
-            )}
+            {!isLoading &&
+              !isError &&
+              cards.map((card) => (
+                <CardComponent
+                  key={card.cardId}
+                  card={mapCardToUi(card)}
+                  variant={isDesktop ? "desktop" : "default"}
+                />
+              ))}
 
             <button
               type="button"

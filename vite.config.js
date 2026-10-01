@@ -20,6 +20,13 @@ export default defineConfig({
           Origin: "http://185.238.171.179",
         },
       },
+      "/api/cards": {
+        target: "http://185.238.171.179",
+        changeOrigin: true,
+        headers: {
+          Origin: "http://185.238.171.179",
+        },
+      },
     },
   },
 });

@@ -106,4 +106,5 @@
 .card .brandName {
   margin-top: 8px;
   font-size: 13px;
+  text-transform: capitalize;
 }

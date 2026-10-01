@@ -3,6 +3,7 @@ enum API_BASE_URLS {
   TRANSACTIONS = "/transaction-service/api/v1",
   SETTINGS = "/user-settings-service/api",
   KYC = "/kyc-service/api",
+  CARD = "/api/cards",
 }
 
 export const API_ENDPOINTS = {
@@ -34,5 +35,9 @@ export const API_ENDPOINTS = {
   USER: {
     GET_BY_ID: (userId: number) => API_BASE_URLS.ACCOUNT + `/users/${userId}`,
     CHANGE_PASSWORD: API_BASE_URLS.ACCOUNT + "/users/password-change",
+  },
+  CARD: {
+    GET_MY_CARDS: API_BASE_URLS.CARD + "/me",
+    ISSUE_CARD: API_BASE_URLS.CARD,
   },
 } as const;

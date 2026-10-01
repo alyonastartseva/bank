@@ -12,6 +12,7 @@ type Props = {
   variant?: "default" | "desktop";
   className?: string;
   hideBg?: boolean;
+  showCvv?: boolean;
 };
 
 const formatCardNumber = (value: string) =>
@@ -25,6 +26,7 @@ const CardComponent = ({
   variant = "default",
   className,
   hideBg = false,
+  showCvv = false,
 }: Props) => {
   const [cvvVisibility, setCvvVisibility] = React.useState(false);
 
@@ -62,22 +64,20 @@ const CardComponent = ({
               onClick={toggleCvvVisibility}
               className={classNames(styles.detailValue, styles.cvv)}
             >
-              {cvvVisibility ? card.cvv : "***"}
+              {showCvv || cvvVisibility ? card.cvv : "***"}
             </Typography>
           </Box>
         </Box>
         {/* brand */}
-        {card.brand.toLowerCase() === "mastercard" && (
-          <Box className={styles.brand}>
-            <Box>
-              <AvatarGroup className={styles.avatarGroup}>
-                <Avatar sx={{ bgcolor: "#eb0a24" }}></Avatar>
-                <Avatar sx={{ bgcolor: "#F79F1A" }}></Avatar>
-              </AvatarGroup>
-            </Box>
-            <Typography className={styles.brandName}>Mastercard</Typography>
-          </Box>
-        )}
+        <Box className={styles.brand}>
+          {card.brand.toLowerCase() === "mastercard" && (
+            <AvatarGroup className={styles.avatarGroup}>
+              <Avatar sx={{ bgcolor: "#eb0a24" }}></Avatar>
+              <Avatar sx={{ bgcolor: "#F79F1A" }}></Avatar>
+            </AvatarGroup>
+          )}
+          <Typography className={styles.brandName}>{card.brand}</Typography>
+        </Box>
       </Box>
     </Box>
   );

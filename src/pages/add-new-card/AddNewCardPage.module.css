@@ -8,7 +8,7 @@
 @media (min-width: 1200px) {
   .stack {
     flex-direction: row;
-    align-items: flex-start;
+    align-items: center;
     gap: 150px;
     justify-content: center;
     padding: 100px 0;
@@ -57,4 +57,10 @@
 
 .submitButton:hover {
   background: var(--color-primary-hover);
+}
+
+.submitButton:disabled {
+  background: var(--color-primary);
+  opacity: 0.5;
+  cursor: not-allowed;
 }

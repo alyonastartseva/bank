@@ -1,0 +1,53 @@
+import { baseApi } from "@/shared/api/baseApi";
+import { API_ENDPOINTS } from "@/shared/config/endpoints";
+import type {
+  PageCardResponse,
+  IssueCardResponse,
+  IssueCardRequest,
+  GetMyCardsQueryParams,
+} from "../model/types";
+
+export const cardApi = baseApi.injectEndpoints({
+  endpoints: (build) => ({
+    getMyCards: build.query<PageCardResponse, GetMyCardsQueryParams | void>({
+      query: (arg) => ({
+        url: API_ENDPOINTS.CARD.GET_MY_CARDS,
+        method: "GET",
+        params: {
+          ...(arg?.accountId && { accountId: arg.accountId }),
+          ...(arg?.status && { status: arg.status }),
+          page: arg?.page ?? 0,
+          size: arg?.size ?? 20,
+          sort: arg?.sort ?? ["createdAt,DESC"],
+        },
+      }),
+      providesTags: (result) =>
+        result
+          ? [
+              ...result.content.map(({ cardId }) => ({
+                type: "Card" as const,
+                id: cardId,
+              })),
+              { type: "Card", id: "LIST" },
+            ]
+          : [{ type: "Card", id: "LIST" }],
+    }),
+
+    issueCard: build.mutation<
+      IssueCardResponse,
+      { body: IssueCardRequest; idempotencyKey: string }
+    >({
+      query: ({ body, idempotencyKey }) => ({
+        url: API_ENDPOINTS.CARD.ISSUE_CARD,
+        method: "POST",
+        body,
+        headers: {
+          "Idempotency-Key": idempotencyKey,
+        },
+      }),
+      invalidatesTags: [{ type: "Card", id: "LIST" }],
+    }),
+  }),
+});
+
+export const { useGetMyCardsQuery, useIssueCardMutation } = cardApi;

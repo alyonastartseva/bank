@@ -1,4 +1,4 @@
-export type CardBrand = "mastercard" | "visa";
+export type CardBrand = "mastercard" | "visa" | "mir" | string;
 
 export type cardType = {
   id: string;
