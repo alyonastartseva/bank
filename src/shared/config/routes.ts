@@ -14,6 +14,7 @@ export enum AppRoutes {
   CARD = "/card/:cardId",
   TRANSACTION_DETAILS = "/transaction-history/:id",
   OPEN_ACCOUNT = "/open-account",
+  PASSPORT_DATA = '/passport-data',
 
   // Приватные (только Header)
   PROFILE = "/profile",
