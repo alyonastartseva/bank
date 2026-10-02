@@ -86,8 +86,6 @@ const router = createBrowserRouter([
     children: [
       { path: AppRoutes.OPEN_ACCOUNT, element: <OpenAccountPage /> },
       { path: AppRoutes.PASSPORT_DATA, element: <PassportDataPage /> },
-
-
     ],
   },
 

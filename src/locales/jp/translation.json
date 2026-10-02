@@ -422,47 +422,46 @@
     },
 
     "passportDataPage": {
-  "title": "当座口座を開設する",
-  "subtitle": "パスポート情報を入力してください。情報が身分証明書と一致していることを確認してください。",
-  "formTitle": "パスポート情報",
-  "stepBadge": "ステップ 2 / 3",
-  "russianPassport": "ロシア連邦パスポート",
+      "title": "当座口座を開設する",
+      "subtitle": "パスポート情報を入力してください。情報が身分証明書と一致していることを確認してください。",
+      "formTitle": "パスポート情報",
+      "stepBadge": "ステップ 2 / 3",
+      "russianPassport": "ロシア連邦パスポート",
 
-  "fields": {
-    "series": "パスポートのシリーズと番号",
-    "issueDate": "発行日",
-    "issuedBy": "発行機関",
-    "departmentCode": "部署コード",
-    "expiryDate": "有効期限",
-    "birthPlace": "出生地",
-    "uploadTitle": "パスポート（スキャンまたは写真）"
-  },
+      "fields": {
+        "series": "パスポートのシリーズと番号",
+        "issueDate": "発行日",
+        "issuedBy": "発行機関",
+        "departmentCode": "部署コード",
+        "expiryDate": "有効期限",
+        "birthPlace": "出生地",
+        "uploadTitle": "パスポート（スキャンまたは写真）"
+      },
 
-  "placeholders": {
-    "series": "0000 000000",
-    "issueDate": "DD.MM.YYYY",
-    "issuedBy": "例: モスクワ市内務総局",
-    "departmentCode": "000-000",
-    "expiryDate": "DD.MM.YYYY",
-    "birthPlace": "例: モスクワ市"
-  },
+      "placeholders": {
+        "series": "0000 000000",
+        "issueDate": "DD.MM.YYYY",
+        "issuedBy": "例: モスクワ市内務総局",
+        "departmentCode": "000-000",
+        "expiryDate": "DD.MM.YYYY",
+        "birthPlace": "例: モスクワ市"
+      },
 
-  "upload": {
-    "title": "パスポートの写真またはスキャンをアップロード",
-    "subtitle": "形式: JPG, PNG, PDF。最大10MB"
-  },
+      "upload": {
+        "title": "パスポートの写真またはスキャンをアップロード",
+        "subtitle": "形式: JPG, PNG, PDF。最大10MB"
+      },
 
-  "security": {
-    "title": "データの安全性",
-    "subtitle": "当社は最新の暗号化技術を使用し、お客様の個人情報を安全に保護します。"
-  },
+      "security": {
+        "title": "データの安全性",
+        "subtitle": "当社は最新の暗号化技術を使用し、お客様の個人情報を安全に保護します。"
+      },
 
-  "button": {
-    "back": "戻る",
-    "continue": "続行"
-  }
-
-},
+      "button": {
+        "back": "戻る",
+        "continue": "続行"
+      }
+    },
 
     "security": {
       "title": "データの安全性",
