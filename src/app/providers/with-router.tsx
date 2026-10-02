@@ -68,13 +68,26 @@ const router = createBrowserRouter([
       { path: AppRoutes.STATISTICS, element: <StatisticsPage /> },
       { path: AppRoutes.MY_CARDS, element: <MyCardsPage /> },
       { path: AppRoutes.SETTINGS, element: <SettingsPage /> },
-      { path: AppRoutes.OPEN_ACCOUNT, element: <OpenAccountPage /> },
-      { path: AppRoutes.PASSPORT_DATA, element: <PassportDataPage /> },
+
       {
         path: AppRoutes.CARD,
         element: <CardPage />,
         children: [{ path: "card-management", element: <CardManagementPage /> }],
       },
+    ],
+  },
+
+  {
+    element: (
+      <ProtectedRoute>
+        <MainLayout />
+      </ProtectedRoute>
+    ),
+    children: [
+      { path: AppRoutes.OPEN_ACCOUNT, element: <OpenAccountPage /> },
+      { path: AppRoutes.PASSPORT_DATA, element: <PassportDataPage /> },
+
+
     ],
   },
 

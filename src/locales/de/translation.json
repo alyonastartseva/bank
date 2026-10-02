@@ -418,6 +418,54 @@
       "title": "Noch Fragen?",
       "description": "Unsere Spezialisten helfen Ihnen bei der Auswahl des passenden Kontos",
       "linkText": "Support kontaktieren"
+    },
+
+    "passportDataPage": {
+      "title": "Girokonto eröffnen",
+      "subtitle": "Geben Sie Ihre Passdaten ein. Stellen Sie sicher, dass die Angaben mit Ihrem Dokument übereinstimmen.",
+      "formTitle": "Passdaten",
+      "stepBadge": "Schritt 2 von 3",
+      "russianPassport": "Pass der Russischen Föderation",
+
+      "fields": {
+        "series": "Pass-Serie und -Nummer",
+        "issueDate": "Ausstellungsdatum",
+        "issuedBy": "Ausgestellt von",
+        "departmentCode": "Behördenkennzahl",
+        "expiryDate": "Gültigkeitsdatum",
+        "birthPlace": "Geburtsort",
+        "uploadTitle": "Pass (Scan oder Foto)"
+      },
+
+      "placeholders": {
+        "series": "0000 000000",
+        "issueDate": "TT.MM.JJJJ",
+        "issuedBy": "Beispiel: Innenministerium Russlands für die Stadt Moskau",
+        "departmentCode": "000-000",
+        "expiryDate": "TT.MM.JJJJ",
+        "birthPlace": "Beispiel: Moskau"
+      },
+
+      "upload": {
+        "title": "Laden Sie ein Foto oder einen Scan Ihres Passes hoch",
+        "subtitle": "Format: JPG, PNG, PDF. Größe bis zu 10 MB"
+      },
+
+      "security": {
+        "title": "Datensicherheit",
+        "subtitle": "Wir verwenden moderne Verschlüsselungstechnologien und schützen Ihre persönlichen Daten zuverlässig."
+      },
+
+      "button": {
+        "back": "Zurück",
+        "continue": "Weiter"
+      }
+    },
+
+    "steps": {
+      "personalData": "Persönliche Daten",
+      "passportData": "Passdaten",
+      "confirmation": "Bestätigung"
     }
   }
 }

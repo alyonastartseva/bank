@@ -36,24 +36,24 @@ export default function PassportDataPage() {
         <Box className={styles.stepperContainer}>
           <div className={styles.step}>
             <div className={`${styles.stepCircle} ${styles.completedStep}`}>
-              <CheckIcon fontSize="small" sx={{ color: "#fff" }} />
+              <CheckIcon className={styles.checkIcon} />
             </div>
             <span className={`${styles.stepLabel} ${styles.completedLabel}`}>
-              {t("openCurrentAccountPage.steps.personalData", "Личные данные")}
+              {t("passportDataPage.steps.personalData")}
             </span>
           </div>
           <div className={`${styles.stepLine} ${styles.completedLine}`}></div>
           <div className={styles.step}>
             <div className={`${styles.stepCircle} ${styles.activeStep}`}>2</div>
             <span className={`${styles.stepLabel} ${styles.activeLabel}`}>
-              {t("openCurrentAccountPage.steps.passportData", "Паспортные данные")}
+              {t("passportDataPage.steps.passportData")}
             </span>
           </div>
           <div className={styles.stepLine}></div>
           <div className={styles.step}>
             <div className={styles.stepCircle}>3</div>
             <span className={styles.stepLabel}>
-              {t("openCurrentAccountPage.steps.confirmation", "Подтверждение")}
+              {t("passportDataPage.steps.confirmation")}
             </span>
           </div>
         </Box>
@@ -74,95 +74,86 @@ export default function PassportDataPage() {
             <Box className={styles.inputGrid3}>
               <InputField
                 label={t("passportDataPage.fields.series")}
-                placeholder="0000 000000"
+                placeholder={t("passportDataPage.placeholders.series")}
                 icon={<BadgeOutlinedIcon />}
               />
               <InputField
-                label={t("passportDataPage.fields.issueDate", "Дата выдачи")}
-                placeholder="ДД.ММ.ГГГГ"
+                label={t("passportDataPage.fields.issueDate")}
+                placeholder={t("passportDataPage.placeholders.issueDate")}
                 icon={<CalendarTodayIcon />}
               />
               <InputField
-                label={t("passportDataPage.fields.issuedBy", "Кем выдан")}
-                placeholder="Например: УМВД России по г. Москве"
+                label={t("passportDataPage.fields.issuedBy")}
+                placeholder={t("passportDataPage.placeholders.issuedBy")}
                 icon={<ArticleOutlinedIcon />}
               />
             </Box>
 
-            {/* Сетка 2 колонки (Код, Дата окончания) */}
             <Box className={styles.inputGrid2}>
               <InputField
-                label={t("passportDataPage.fields.departmentCode", "Код подразделения")}
-                placeholder="000-000"
+                label={t("passportDataPage.fields.departmentCode")}
+                placeholder={t("passportDataPage.placeholders.departmentCode")}
                 icon={<NumbersOutlinedIcon />}
               />
               <InputField
-                label={t(
-                  "passportDataPage.fields.expiryDate",
-                  "Дата окончания срока действия"
-                )}
-                placeholder="ДД.ММ.ГГГГ"
+                label={t("passportDataPage.fields.expiryDate")}
+                placeholder={t("passportDataPage.placeholders.expiryDate")}
                 icon={<CalendarTodayIcon />}
               />
             </Box>
 
-            {/* Поле на всю ширину (Место рождения) */}
             <Box className={styles.inputGrid1}>
               <InputField
-                label={t("passportDataPage.fields.birthPlace", "Место рождения")}
-                placeholder="Например: г. Москва"
+                label={t("passportDataPage.fields.birthPlace")}
+                placeholder={t("passportDataPage.placeholders.birthPlace")}
                 icon={<OutputOutlinedIcon />}
               />
             </Box>
 
-            {/* Заголовок для загрузки */}
             <Box className={styles.sectionHeader} style={{ marginTop: "24px" }}>
               <h3 className={styles.sectionTitle}>
-                {t("passportDataPage.uploadTitle", "Паспорт (скан или фото)")}
+                {t("passportDataPage.upload.title")}
               </h3>
             </Box>
 
-            {/* Блок загрузки и безопасности */}
             <Box className={styles.uploadSectionGrid}>
-              {/* Зона Drag & Drop */}
               <Box className={styles.uploadZone}>
                 <Box className={styles.uploadIconWrapper}>
                   <CloudUploadOutlinedIcon className={styles.uploadIcon} />
                 </Box>
                 <Box className={styles.uploadTextWrapper}>
-                  <p className={styles.uploadTitle}>Загрузите фото или скан паспорта</p>
+                  <p className={styles.uploadTitle}>
+                    {t("passportDataPage.upload.title")}
+                  </p>
                   <p className={styles.uploadSubtitle}>
-                    Формат: JPG, PNG, PDF. Размер до 10 МБ
+                    {t("passportDataPage.upload.subtitle")}
                   </p>
                 </Box>
               </Box>
 
-              {/* Плашка безопасности */}
               <Box className={styles.securityBox}>
                 <Box className={styles.securityIconWrapper}>
                   <ShieldOutlinedIcon className={styles.securityIcon} />
                 </Box>
                 <Box className={styles.securityTextWrapper}>
-                  <p className={styles.securityTitle}>Безопасность ваших данных</p>
+                  <p className={styles.securityTitle}>
+                    {t("passportDataPage.security.title")}
+                  </p>
                   <p className={styles.securitySubtitle}>
-                    Мы используем современные технологии шифрования и надежно защищаем
-                    ваши персональные данные.
+                    {t("passportDataPage.security.subtitle")}
                   </p>
                 </Box>
               </Box>
             </Box>
 
-            {/* Кнопки навигации */}
             <Box className={styles.actionButtons}>
               <button className={styles.backBtnOutline} onClick={() => navigate(-1)}>
                 <ArrowBackIcon fontSize="small" />
-                {t("common.back", "Назад")}
+                {t("passportDataPage.button.back")}
               </button>
-              <button
-                className={styles.submitButton}
-                onClick={() => navigate("/step-3")} // Замени на нужный роут
-              >
-                {t("common.continue", "Продолжить")} <ArrowForwardIcon fontSize="small" />
+              <button className={styles.submitButton} onClick={() => navigate("/step-3")}>
+                {t("passportDataPage.button.continue")}{" "}
+                <ArrowForwardIcon fontSize="small" />
               </button>
             </Box>
           </Box>
@@ -172,7 +163,6 @@ export default function PassportDataPage() {
   );
 }
 
-// Компонент InputField оставляем таким же, как на предыдущей странице
 function InputField({
   label,
   placeholder,

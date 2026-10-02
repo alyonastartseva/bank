@@ -439,6 +439,54 @@
       "title": "Still have questions?",
       "description": "Our specialists will help you choose the right account",
       "linkText": "Contact Support"
+    },
+
+    "passportDataPage": {
+      "title": "Open a current account",
+      "subtitle": "Fill in your passport details. Make sure the information matches your document.",
+      "formTitle": "Passport Details",
+      "stepBadge": "Step 2 of 3",
+      "russianPassport": "Russian Federation Passport",
+
+      "fields": {
+        "series": "Passport Series and Number",
+        "issueDate": "Date of Issue",
+        "issuedBy": "Issued By",
+        "departmentCode": "Department Code",
+        "expiryDate": "Expiry Date",
+        "birthPlace": "Place of Birth",
+        "uploadTitle": "Passport (scan or photo)"
+      },
+
+      "placeholders": {
+        "series": "0000 000000",
+        "issueDate": "DD.MM.YYYY",
+        "issuedBy": "Example: Department of Internal Affairs of Russia for Moscow",
+        "departmentCode": "000-000",
+        "expiryDate": "DD.MM.YYYY",
+        "birthPlace": "Example: Moscow"
+      },
+
+      "upload": {
+        "title": "Upload a photo or scan of your passport",
+        "subtitle": "Format: JPG, PNG, PDF. Size up to 10 MB"
+      },
+
+      "security": {
+        "title": "Data Security",
+        "subtitle": "We use modern encryption technologies and securely protect your personal data."
+      },
+
+      "button": {
+        "back": "Back",
+        "continue": "Continue"
+      }
+    },
+
+    "steps": {
+      "personalData": "Personal data",
+      "passportData": "Passport data",
+      "confirmation": "Confirmation"
     }
   }
 }

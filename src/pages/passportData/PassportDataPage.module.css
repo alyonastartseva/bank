@@ -349,6 +349,11 @@
   background-color: #1e45c4;
 }
 
+.checkIcon {
+  color: #fff;
+  font-size: 1rem;
+}
+
 @media (min-width: 900px) {
   .pageContainer {
     padding: 32px 40px;
