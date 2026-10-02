@@ -34,7 +34,7 @@ import AccountsManagementPage from "@/pages/accounts-management/AccountsManageme
 import CardTransferPage from "@/pages/card-transfer";
 import BankTransferPage from "@/pages/bank-transfer";
 import NotificationsPage from "@/pages/notifications/NotificationsPage";
-import LoanApplicationPage from "@/pages/loan-application/loanApplicationPage";
+import LoanApplicationPage from "@/pages/loan-application";
 
 const router = createBrowserRouter([
   // ========== ПУБЛИЧНЫЕ РОУТЫ (без layout) ==========

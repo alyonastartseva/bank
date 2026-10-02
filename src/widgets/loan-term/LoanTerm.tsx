@@ -10,7 +10,9 @@ interface LoanTermProps {
 export const LoanTerm = ({ value, onChange }: LoanTermProps) => {
   const { t } = useTranslation();
   const handleLimitChange = (_event: Event, newValue: number | number[]) => {
-    onChange(newValue as number);
+    if (typeof newValue === "number") {
+      onChange(newValue);
+    }
   };
 
   return (
@@ -19,7 +21,10 @@ export const LoanTerm = ({ value, onChange }: LoanTermProps) => {
         <Box className={styles.info}>
           <p className={styles.label}>{t("loanApplication.term.title")}</p>
 
-          <p className={styles.currentAmount}> {t("loanApplication.term.months", { count: value })}</p>
+          <p className={styles.currentAmount}>
+            {" "}
+            {t("loanApplication.term.months", { count: value })}
+          </p>
         </Box>
 
         <Slider value={value} onChange={handleLimitChange} min={6} max={60} step={1} />

@@ -12,7 +12,9 @@ interface LoanAmountProps {
 export const LoanAmount = ({ value, currency, onChange }: LoanAmountProps) => {
   const { t, i18n } = useTranslation();
   const handleLimitChange = (_event: Event, newValue: number | number[]) => {
-    onChange(newValue as number);
+    if (typeof newValue === "number") {
+      onChange(newValue);
+    }
   };
   return (
     <Box className={styles.wrapper}>
@@ -27,10 +29,13 @@ export const LoanAmount = ({ value, currency, onChange }: LoanAmountProps) => {
           </Box>
 
           <Box className={styles.row}>
-            <p className={styles.currentAmount}>{formatCurrency(value, currency, i18n.language)}</p>
+            <p className={styles.currentAmount}>
+              {formatCurrency(value, currency, i18n.language)}
+            </p>
 
             <p className={styles.available}>
-              {t("loanApplication.amount.availableUpTo")} {formatCurrency(50000 , currency, i18n.language)}
+              {t("loanApplication.amount.availableUpTo")}{" "}
+              {formatCurrency(50000, currency, i18n.language)}
             </p>
           </Box>
         </Box>
