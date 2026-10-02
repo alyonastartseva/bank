@@ -28,6 +28,10 @@ export const headerConfig: Record<
     titleKey: "transactionHistory.title",
     rightIcon: historyIcon,
   },
+  "/transaction-history/:id": {
+    titleKey: "transactionDetails.title",
+    rightIcon: historyIcon,
+  },
   "/profile": {
     titleKey: "profile.title",
     rightIcon: editUserIcon,
@@ -48,6 +52,9 @@ export const headerConfig: Record<
   "/send-money": {
     titleKey: "sendMoney.title",
   },
+  "/transfer-between-accounts": {
+    titleKey: "transferBetweenAccounts.title",
+  },
   "/language": {
     titleKey: "language.title",
   },
@@ -62,6 +69,12 @@ export const headerConfig: Record<
   },
   "/accounts-management": {
     titleKey: "accountsManagement.title",
+  },
+  "/card-transfer": {
+    titleKey: "cardTransfer.title",
+  },
+  "/bank-transfer": {
+    titleKey: "bankTransfer.title",
   },
   "/notifications": {
     titleKey: "notifications.title",

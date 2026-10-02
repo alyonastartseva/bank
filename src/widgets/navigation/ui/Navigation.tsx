@@ -6,6 +6,7 @@ import myCardsIcon from "@/shared/icons/myCards.svg";
 import statisticsIcon from "@/shared/icons/statistics.svg";
 import settingsIcon from "@/shared/icons/settings.svg";
 import logoutIcon from "@/shared/icons/out.svg";
+import AddIcon from "@mui/icons-material/Add";
 
 import homeActiveIcon from "@/shared/icons/homeIsActive.svg";
 import myCardsActiveIcon from "@/shared/icons/myCardsIsActive.svg";
@@ -14,7 +15,9 @@ import settingsActiveIcon from "@/shared/icons/settingsIsActive.svg";
 import { AppRoutes } from "@/shared/config/routes";
 import { NavigationLink } from "@/widgets/navigation/ui/NavigationLink.tsx";
 import { useMediaQuery } from "@mui/material";
+import useAuth from "@/shared/hooks/useAuth";
 import { useTranslation } from "react-i18next";
+import { useLocation, useNavigate } from "react-router-dom";
 
 const useNavItems = () => {
   const { t } = useTranslation();
@@ -60,18 +63,28 @@ const useLogoutItem = () => {
   return logoutItem;
 };
 
-export function Navigation() {
+interface NavigationProps {
+  variant?: "default" | "drawer";
+}
+
+export function Navigation({ variant = "default" }: NavigationProps) {
   const isDesktop = useMediaQuery("(min-width: 720px)");
+  const navigate = useNavigate();
+  const { t } = useTranslation();
+  const { pathname } = useLocation();
+  const isOpenAccountActive = pathname === AppRoutes.OPEN_ACCOUNT;
+
+  const login = JSON.parse(String(localStorage.getItem("bank_user")));
+  const { signOut } = useAuth(login);
   const navItems = useNavItems();
   const logoutItem = useLogoutItem();
   return (
-    <nav className={styles.bottomNav}>
+    <nav
+      className={`${styles.bottomNav} ${variant === "drawer" ? styles.drawerNav : ""}`}
+    >
       <NfcIcon
         sx={{
-          fontSize: 50,
-          "@media (max-width: 720px)": {
-            display: "none",
-          },
+          fontSize: 50
         }}
         className={styles.logo}
       />
@@ -81,8 +94,21 @@ export function Navigation() {
             <NavigationLink item={item} />
           </li>
         ))}
+        {isDesktop && (
+          <li>
+            <button
+              className={`${styles.openAccountBtn} ${isOpenAccountActive ? styles.openAccountActive : ""}`}
+              onClick={() => navigate(AppRoutes.OPEN_ACCOUNT)}
+            >
+              <AddIcon sx={{ width: 28, height: 28 }} />
+              <span className={styles.label}>{t("openAccount.title")}</span>
+            </button>
+          </li>
+        )}
       </ul>
-      {isDesktop && <NavigationLink item={logoutItem} />}
+      {(isDesktop || variant === "drawer") && (
+        <NavigationLink item={logoutItem} onLogout={signOut} />
+      )}
     </nav>
   );
 }

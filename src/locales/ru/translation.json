@@ -80,10 +80,28 @@
     "jp": "Японский",
     "fr": "Французский"
   },
+  "country": {
+    "UnitedStates": "Соединённые Штаты",
+    "Russia": "Россия",
+    "Sweden": "Швеция",
+    "Kazakhstan": "Казахстан"
+  },
   "transaction": {
     "title": "Транзакции",
     "sellAll": "Продать всё",
     "empty": "Список транзакций пуст"
+  },
+  "transactionItem": {
+    "name": {
+      "Money Transfer": "Денежный перевод",
+      "Grocery": "Продукты"
+    },
+    "category": {
+      "Entertainment": "Развлечения",
+      "Music": "Музыка",
+      "Shopping": "Покупки",
+      "Transaction": "Переводы"
+    }
   },
   "transaction-table": {
     "recepient": "Получатель",
@@ -97,10 +115,43 @@
     "today": "Сегодня",
     "empty": "Поле транзакций пусто"
   },
+  "transactionLatest": {
+    "title": "Последние операции",
+    "seeAll": "Показать все",
+    "loading": "Загрузка...",
+    "errorMessage": "Ошибка загрузки",
+    "empty": "Список операций пуст"
+  },
+  "transactionDetails": {
+    "title": "Детали операции",
+    "status": {
+      "COMPLETED": "Успешно",
+      "FAILED": "Отклонено",
+      "PENDING": "В обработке"
+    },
+    "category": {
+      "Entertainment": "Развлечения",
+      "Shopping": "Покупки",
+      "Transaction": "Переводы",
+      "Music": "Музыка"
+    },
+    "labels": {
+      "amount": "Сумма",
+      "dateTime": "Дата и время",
+      "category": "Категория",
+      "status": "Статус",
+      "sourceAccount": "Счёт списания",
+      "commission": "Комиссия",
+      "authCode": "Код авторизации",
+      "merchantLocation": "Место проведения",
+      "countryLabel": "Страна",
+      "transactionId": "id Транзакции",
+      "downloadReceipt": "Скачать чек"
+    }
+  },
   "search": {
     "title": "Поиск"
   },
-
   "accountsManagement": {
     "title": "Управление счетами",
     "createAccount": "Создать счет",
@@ -117,7 +168,6 @@
     "statusBlocked": "Заблокирован",
     "load": "Загрузить",
     "accountCreated": "Счет успешно создан!",
-
     "terms": {
       "title": "Условия и положения",
       "firstRule": "L15.1 Благодарим вас за посещение нашего приложения Doctor 24×7 и регистрацию в качестве участника.",
@@ -129,6 +179,11 @@
   "myCards": {
     "title": "Мои карты"
   },
+
+  "openAccount": {
+    "title": "Открыть счет"
+  },
+
   "recentTransactions": {
     "title": "Последние транзакции",
     "viewAll": "Смотреть все"
@@ -168,7 +223,9 @@
     "monthlyDueBy": "Срок возврата до",
     "enterAmount": "Введите сумму",
     "changeCurrency": "Сменить валюту?",
-    "sendMoney": "Отправить запрос"
+    "sendMoney": "Отправить запрос",
+    "fillAllFields": "Пожалуйста, заполните все обязательные поля",
+    "requestError": "Ошибка отправки данных"
   },
   "sendMoney": {
     "title": "Отправить деньги",
@@ -177,6 +234,59 @@
     "enterAmount": "Введите сумму",
     "changeCurrency": "Изменить валюту?",
     "sendMoney": "Отправить деньги"
+  },
+  "transferBetweenAccounts": {
+    "title": "Между своими счетами",
+    "history": "История переводов",
+    "source": "Откуда",
+    "available": "Доступно",
+    "swapAccounts": "Поменять счета местами",
+    "destination": "Куда",
+    "afterTransfer": "После перевода",
+    "exchangeRate": "Курс обмена",
+    "updated": "Обновлено 15 секунд назад",
+    "commission": "Комиссия",
+    "free": "Бесплатно",
+    "recipientGets": "Получатель получит",
+    "processingTime": "Срок зачисления",
+    "instantly": "Моментально",
+    "transferButton": "Перевести деньги",
+    "requestError": "Ошибка отправки данных"
+  },
+  "cardTransfer": {
+    "title": "На карту",
+    "fromCard": "С карты",
+    "available": "Доступно",
+    "cardNumber": "Номер карты получателя",
+    "recipient": "Получатель",
+    "recipientPlaceholder": "Имя отобразится автоматически",
+    "commission": "Комиссия",
+    "free": "Бесплатно",
+    "term": "Срок зачисления",
+    "instantly": "Моментально",
+    "transferMoney": "Перевести деньги",
+    "requestError": "Ошибка отправки данных"
+  },
+  "bankTransfer": {
+    "title": "На счёт",
+    "subtitle": "По реквизитам",
+    "fromCard": "Спишется с",
+    "enterAmount": "Введите сумму",
+    "changeCurrency": "Изменить валюту",
+    "recipientDetails": "Реквизиты получателя",
+    "saveDetails": "Сохранить реквизиты",
+    "bankCountry": "Страна банка",
+    "recipient": "Получатель",
+    "accountNumber": "Номер счёта",
+    "bank": "Банк получателя",
+    "swift": "SWIFT / BIC",
+    "commission": "Комиссия",
+    "recipientReceives": "Получатель получит",
+    "withCommission": "С учётом комиссии",
+    "term": "Срок зачисления",
+    "termValue": "1–3 рабочих дня",
+    "transferMoney": "Перевести деньги",
+    "transferError": "Не удалось совершить перевод"
   },
   "selectCurrency": {
     "title": "Выберите валюту",
@@ -191,7 +301,6 @@
     "jpy": "Японская иена",
     "cny": "Китайский юань"
   },
-
   "home": {
     "title": "Главная"
   },
@@ -206,5 +315,113 @@
   },
   "notifications": {
     "title": "Уведомления"
+  },
+  "infoCard": {
+    "title": "Информация о карте",
+    "showDetails": "Показать реквизиты",
+    "noShowDetails": "Скрыть реквизиты",
+    "typeCard": "Тип карты",
+    "currency": "Валюта",
+    "status": "Статус",
+    "available": "Доступно",
+    "ownFunds": "Собственные средства"
+  },
+  "cardSettings": {
+    "title": "Настройки карты",
+    "cardManagement": {
+      "primary": "Управление картой",
+      "secondary": "Блокировка карты, перевыпуск и другое"
+    }
+  },
+  "openAccountPage": {
+    "title": "Открыть счет",
+    "subtitle": "Выберите подходящий тип счета и начните пользоваться\nвсеми возможностями нашего банка"
+  },
+  "accountOptions": {
+    "current": {
+      "title": "Текущий счет",
+      "description": "Для повседневных операций: платежи, переводы, покупки"
+    },
+    "cumulative": {
+      "title": "Накопительный счет",
+      "description": "Копите с выгодной ставкой и получайте доход"
+    },
+    "deposit": {
+      "title": "Вклад",
+      "description": "Разместите средства на выгодных условиях"
+    },
+    "currency": {
+      "title": "Валютный счет",
+      "description": "Для операций в иностранной валюте и хранения средств"
+    },
+    "business": {
+      "title": "Счет для бизнеса",
+      "description": "Удобное управление финансами вашего бизнеса"
+    }
+  },
+  "topUp": {
+    "title": "Пополнить",
+    "subtitle": "Выберите способ пополнения карты и укажите сумму",
+    "selectCard": "Выберите карту для пополнения",
+    "continue": "Продолжить",
+
+    "methods": {
+      "title": "Способ пополнения",
+      "fromCard": {
+        "primary": "С другой карты",
+        "secondary": "Моментальное зачисление"
+      },
+      "fromBankAccount": {
+        "primary": "С банковского счёта",
+        "secondary": "1–2 рабочих дня"
+      },
+      "cashAtAtm": {
+        "primary": "Наличными в банкомате",
+        "secondary": "Моментальное зачисление"
+      },
+      "fromAnotherBank": {
+        "primary": "Переводом из другого банка",
+        "secondary": "1–3 рабочих дня"
+      }
+    },
+    "amount": {
+      "title": "Сумма пополнения",
+      "enterAmount": "Введите сумму",
+      "changeCurrency": "Сменить валюту?",
+      "minimumAmount": "Минимальная сумма пополнения"
+    },
+    "cardSwiper": {
+      "ariaLabel": {
+        "left": "Предыдущая карта",
+        "right": "Следующая карта"
+      }
+    },
+    "cardLimits": {
+      "title": "Лимиты по карте",
+      "dailySpending": "Траты в день",
+      "dailyCashWithdrawal": "Снятие наличных в день",
+      "monthlySpending": "Траты в месяц",
+      "remaining": "Осталось",
+      "limit": "Лимит"
+    },
+    "advantages": {
+      "reliable": {
+        "title": "Надежно",
+        "description": "Современные технологии защиты ваших средств"
+      },
+      "fast": {
+        "title": "Быстро",
+        "description": "Открытие счета — всего несколько минут"
+      },
+      "convenient": {
+        "title": "Удобно",
+        "description": "Управляйте счетами в приложении и веб-версии"
+      }
+    },
+    "supportCard": {
+      "title": "Остались вопросы?",
+      "description": "Наши специалисты помогут вам выбрать подходящий счет",
+      "linkText": "Связаться с поддержкой"
+    }
   }
 }
