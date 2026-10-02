@@ -279,7 +279,7 @@
     "retry": "再試行"
   },
 
-    "openCurrentAccountPage": {
+  "openCurrentAccountPage": {
     "title": "当座口座を開設",
     "subtitle": "当座口座を開設するため、個人情報を入力してください。\n5分程度で完了します。",
     "steps": {

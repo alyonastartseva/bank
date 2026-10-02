@@ -329,7 +329,7 @@
     "retry": "Retry"
   },
 
-    "openCurrentAccountPage": {
+  "openCurrentAccountPage": {
     "title": "Open a current account",
     "subtitle": "Please fill in your personal data to open a current account.\nThis will take no more than 5 minutes.",
     "steps": {

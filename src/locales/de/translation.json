@@ -279,7 +279,7 @@
     "retry": "Wiederholen"
   },
 
-    "openCurrentAccountPage": {
+  "openCurrentAccountPage": {
     "title": "Girokonto eröffnen",
     "subtitle": "Bitte geben Sie Ihre persönlichen Daten ein, um ein Girokonto zu eröffnen.\nDies dauert nicht länger als 5 Minuten.",
     "steps": {

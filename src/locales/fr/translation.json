@@ -279,7 +279,7 @@
     "retry": "Réessayer"
   },
 
-    "openCurrentAccountPage": {
+  "openCurrentAccountPage": {
     "title": "Ouvrir un compte courant",
     "subtitle": "Veuillez remplir vos données personnelles pour ouvrir un compte courant.\nCela ne prendra pas plus de 5 minutes.",
     "steps": {
