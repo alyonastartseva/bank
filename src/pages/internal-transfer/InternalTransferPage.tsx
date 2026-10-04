@@ -35,10 +35,8 @@ const InternalTransferPage = () => {
     refetch: transactionsRefetch,
   } = useGetTransactionsQuery({ page: 0, size: 3 });
 
-  const [
-    transferBetweenAccounts,
-    { isError: transferError, isLoading: transferLoading, isSuccess: transferSuccess },
-  ] = useTransferBetweenAccountsMutation();
+  const [transferBetweenAccounts, { isLoading: transferLoading }] =
+    useTransferBetweenAccountsMutation();
 
   const transferCallback = async (obj: AccountTransferRequest) => {
     try {
