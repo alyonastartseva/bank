@@ -340,5 +340,39 @@
   "show": "Afficher",
   "hide": "Masquer",
   "billingAddress": "Adresse de facturation",
-  "noBillingAddress": "Non spécifiée"
+  "noBillingAddress": "Non spécifiée",
+  "a2a": {
+    "title": "Virement entre comptes",
+    "subtitle": "Effectuez des virements entre vos comptes rapidement et sans frais",
+    "toasts": {
+      "success": "Les fonds ont bien été transférés !",
+      "error": "Une erreur est survenue lors du virement !"
+    },
+    "internalTransfer": {
+      "from": "De",
+      "to": "Vers",
+      "amount": "Montant du virement",
+      "message": "Commentaire",
+      "messageSub": "(facultatif)",
+      "messagePlaceholder": "Par exemple : pour l'épargne"
+    },
+    "available": "Disponible",
+    "transactionSubmit": "Virer",
+    "transactionSubmitting": "Virement en cours...",
+    "fastTransfers": {
+      "title": "Virements rapides",
+      "subtitle": "Vous pouvez effectuer des virements entre vos comptes sans frais, à tout moment."
+    },
+    "account": "Compte",
+    "currentAccount": "Compte courant",
+    "myAccounts": "Mes comptes",
+    "allAccounts": "Tous les comptes",
+    "lastTransactions": "Derniers virements",
+    "all": "Tous",
+    "onAccount": "Sur le compte",
+    "fetchErrors": {
+      "accounts": "Impossible de charger les comptes, veuillez réessayer plus tard",
+      "transactions": "Impossible de charger les virements, veuillez réessayer plus tard"
+    }
+  }
 }

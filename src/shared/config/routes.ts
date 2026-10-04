@@ -12,6 +12,7 @@ export enum AppRoutes {
   TRANSACTION_HISTORY = "/transaction-history",
   CARD = "/card/:cardId",
   TRANSACTION_DETAILS = "/transaction-history/:id",
+  INTERNAL_TRANSFER = "/internal-transfer",
 
   // Приватные (только Header)
   PROFILE = "/profile",

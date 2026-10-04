@@ -16,6 +16,7 @@ export const API_ENDPOINTS = {
     DEBIT: API_BASE_URLS.ACCOUNT + "/accounts/debit",
     CREDIT: API_BASE_URLS.ACCOUNT + "/accounts/credit",
     COMPENSATE: API_BASE_URLS.ACCOUNT + "/accounts/compensate",
+    TRANSFERS: API_BASE_URLS.ACCOUNT + "/accounts/transfers",
   },
   CARD: {
     POST: API_BASE_URLS.CARDS, // выпуск карты
