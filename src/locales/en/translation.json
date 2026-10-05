@@ -376,6 +376,44 @@
       "description": "Conveniently manage your business finances"
     }
   },
+  "copy": "Copy",
+  "copied": "Copied!",
+  "show": "Show",
+  "hide": "Hide",
+  "billingAddress": "Billing address",
+  "noBillingAddress": "Not specified",
+  "a2a": {
+    "title": "Transfer between accounts",
+    "subtitle": "Transfer money between your own accounts quickly and with no fees",
+    "toasts": {
+      "success": "Funds transferred successfully!",
+      "error": "Transfer failed!"
+    },
+    "internalTransfer": {
+      "from": "From",
+      "to": "To",
+      "amount": "Transfer amount",
+      "message": "Comment",
+      "messageSub": "(optional)",
+      "messagePlaceholder": "E.g.: for savings"
+    },
+    "available": "Available",
+    "transactionSubmit": "Transfer",
+    "transactionSubmitting": "Transferring...",
+    "fastTransfers": {
+      "title": "Quick transfers",
+      "subtitle": "You can transfer money between your own accounts for free at any time."
+    },
+    "account": "Account",
+    "currentAccount": "Current account",
+    "myAccounts": "My accounts",
+    "allAccounts": "All accounts",
+    "lastTransactions": "Recent transfers",
+    "all": "All",
+    "onAccount": "To account",
+    "fetchErrors": {
+      "accounts": "Failed to load accounts, please try again later",
+      "transactions": "Failed to load transfers, please try again later"
   "topUp": {
     "title": "Top up",
     "subtitle": "Choose a card top-up method and enter the amount",

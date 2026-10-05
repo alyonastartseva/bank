@@ -393,6 +393,45 @@
         "right": "次のカード"
       }
     },
+    "copy": "コピー",
+    "copied": "コピーしました！",
+    "show": "表示",
+    "hide": "非表示",
+    "billingAddress": "請求先住所",
+    "noBillingAddress": "未指定",
+    "a2a": {
+      "title": "口座間送金",
+      "subtitle": "ご自身の口座間で、手数料無料ですばやく送金できます",
+      "toasts": {
+        "success": "送金が完了しました！",
+        "error": "送金中にエラーが発生しました！"
+      },
+      "internalTransfer": {
+        "from": "送金元",
+        "to": "送金先",
+        "amount": "送金額",
+        "message": "メモ",
+        "messageSub": "（任意）",
+        "messagePlaceholder": "例：貯金用"
+      },
+      "available": "利用可能残高",
+      "transactionSubmit": "送金する",
+      "transactionSubmitting": "送金中...",
+      "fastTransfers": {
+        "title": "クイック送金",
+        "subtitle": "ご自身の口座間であれば、いつでも手数料無料で送金できます。"
+      },
+      "account": "口座",
+      "currentAccount": "普通口座",
+      "myAccounts": "マイ口座",
+      "allAccounts": "すべての口座",
+      "lastTransactions": "最近の送金",
+      "all": "すべて",
+      "onAccount": "送金先口座",
+      "fetchErrors": {
+        "accounts": "口座の読み込みに失敗しました。しばらくしてからもう一度お試しください。",
+        "transactions": "送金履歴の読み込みに失敗しました。しばらくしてからもう一度お試しください。"
+      }
     "cardLimits": {
       "title": "カード利用限度額",
       "dailySpending": "1日の利用額",

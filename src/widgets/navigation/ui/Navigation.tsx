@@ -47,6 +47,12 @@ const useNavItems = () => {
       icon: settingsIcon,
       activeIcon: settingsActiveIcon,
     },
+    {
+      path: AppRoutes.INTERNAL_TRANSFER,
+      label: t("a2a.title"),
+      icon: myCardsIcon,
+      activeIcon: myCardsActiveIcon,
+    },
   ];
 };
 

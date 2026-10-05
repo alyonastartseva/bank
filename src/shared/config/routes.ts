@@ -13,6 +13,7 @@ export enum AppRoutes {
   TOP_UP= "/topup",
   CARD = "/card/:cardId",
   TRANSACTION_DETAILS = "/transaction-history/:id",
+  INTERNAL_TRANSFER = "/internal-transfer",
   OPEN_ACCOUNT = "/open-account",
 
   // Приватные (только Header)

@@ -355,6 +355,44 @@
       "description": "Verwalten Sie die Finanzen Ihres Unternehmens bequem"
     }
   },
+  "copy": "Kopieren",
+  "copied": "Kopiert!",
+  "show": "Anzeigen",
+  "hide": "Ausblenden",
+  "billingAddress": "Rechnungsadresse",
+  "noBillingAddress": "Nicht angegeben",
+  "a2a": {
+    "title": "Überweisung zwischen Konten",
+    "subtitle": "Überweisen Sie Geld schnell und ohne Gebühren zwischen Ihren eigenen Konten",
+    "toasts": {
+      "success": "Das Geld wurde erfolgreich überwiesen!",
+      "error": "Bei der Überweisung ist ein Fehler aufgetreten!"
+    },
+    "internalTransfer": {
+      "from": "Von",
+      "to": "An",
+      "amount": "Überweisungsbetrag",
+      "message": "Verwendungszweck",
+      "messageSub": "(optional)",
+      "messagePlaceholder": "Zum Beispiel: für Ersparnisse"
+    },
+    "available": "Verfügbar",
+    "transactionSubmit": "Überweisen",
+    "transactionSubmitting": "Wird überwiesen...",
+    "fastTransfers": {
+      "title": "Schnelle Überweisungen",
+      "subtitle": "Sie können jederzeit gebührenfrei Geld zwischen Ihren eigenen Konten überweisen."
+    },
+    "account": "Konto",
+    "currentAccount": "Girokonto",
+    "myAccounts": "Meine Konten",
+    "allAccounts": "Alle Konten",
+    "lastTransactions": "Letzte Überweisungen",
+    "all": "Alle",
+    "onAccount": "Auf Konto",
+    "fetchErrors": {
+      "accounts": "Konten konnten nicht geladen werden. Bitte versuchen Sie es später erneut.",
+      "transactions": "Überweisungen konnten nicht geladen werden. Bitte versuchen Sie es später erneut."
   "topUp": {
     "title": "Aufladen",
     "subtitle": "Wählen Sie eine Auflademethode für die Karte und geben Sie den Betrag ein",

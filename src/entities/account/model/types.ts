@@ -73,3 +73,12 @@ export interface CompensateRequest {
   currency: string;
   idempotencyKey: string;
 }
+
+export interface AccountTransferRequest {
+  sourceAccountId: string;
+  targetAccountId: string;
+  amount: number;
+  currency: string;
+  idempotencyKey: string;
+  message: string;
+}
