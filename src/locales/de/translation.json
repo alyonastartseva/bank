@@ -393,12 +393,13 @@
     "fetchErrors": {
       "accounts": "Konten konnten nicht geladen werden. Bitte versuchen Sie es später erneut.",
       "transactions": "Überweisungen konnten nicht geladen werden. Bitte versuchen Sie es später erneut."
+    },
   "topUp": {
     "title": "Aufladen",
     "subtitle": "Wählen Sie eine Auflademethode für die Karte und geben Sie den Betrag ein",
     "selectCard": "Wählen Sie eine Karte zum Aufladen",
-    "continue": "Weiter",
-
+    "continue": "Weiter"
+  },
     "methods": {
       "title": "Auflademethode",
       "fromCard": {
