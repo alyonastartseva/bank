@@ -313,26 +313,47 @@
     "loading": "Chargement...",
     "retry": "Réessayer"
   },
-  "CardManagementSwitches": {
-    "contactless": {
-      "primary": "Paiements sans contact",
-      "secondary": "Paiements en magasin et dans les applications"
+  "infoCard": {
+    "title": "Informations sur la carte",
+    "showDetails": "Afficher les détails",
+    "noShowDetails": "Masquer les détails",
+    "typeCard": "Type de carte",
+    "currency": "Devise",
+    "status": "Statut",
+    "available": "Disponible",
+    "ownFunds": "Fonds propres"
+  },
+  "cardSettings": {
+    "title": "Paramètres de la carte",
+    "cardManagement": {
+      "primary": "Gestion de la carte",
+      "secondary": "Blocage, réémission de la carte et plus"
+    }
+  },
+  "openAccountPage": {
+    "title": "Ouvrir un compte",
+    "subtitle": "Choisissez le type de compte adapté et commencez à utiliser\ntoutes les fonctionnalités de notre banque"
+  },
+  "accountOptions": {
+    "current": {
+      "title": "Compte Courant",
+      "description": "Pour les opérations quotidiennes : paiements, virements, achats"
     },
-    "internetShopping": {
-      "primary": "Achats en ligne",
-      "secondary": "Paiements sur des sites étrangers"
+    "cumulative": {
+      "title": "Compte d'Épargne",
+      "description": "Économisez avec un taux avantageux et gagnez des revenus"
     },
-    "atm": {
-      "primary": "Retrait d'espèces",
-      "secondary": "Retrait d'argent aux distributeurs"
+    "deposit": {
+      "title": "Dépôt",
+      "description": "Placez vos fonds à des conditions avantageuses"
     },
-    "secure": {
-      "primary": "3D Secure",
-      "secondary": "Confirmation des paiements en ligne"
+    "currency": {
+      "title": "Compte en Devises",
+      "description": "Pour les transactions en devises étrangères et le stockage de fonds"
     },
-    "notification": {
-      "primary": "Notifications de carte",
-      "secondary": "Notifications SMS et push relatives aux transactions"
+    "business": {
+      "title": "Compte pour Entreprises",
+      "description": "Gérez facilement les finances de votre entreprise"
     }
   },
   "copy": "Copier",
@@ -373,6 +394,69 @@
     "fetchErrors": {
       "accounts": "Impossible de charger les comptes, veuillez réessayer plus tard",
       "transactions": "Impossible de charger les virements, veuillez réessayer plus tard"
+  "topUp": {
+    "title": "Recharger",
+    "subtitle": "Choisissez un mode de rechargement de la carte et saisissez le montant",
+    "selectCard": "Sélectionnez une carte à recharger",
+    "continue": "Continuer",
+
+    "methods": {
+      "title": "Mode de rechargement",
+      "fromCard": {
+        "primary": "Depuis une autre carte",
+        "secondary": "Crédit instantané"
+      },
+      "fromBankAccount": {
+        "primary": "Depuis un compte bancaire",
+        "secondary": "1 à 2 jours ouvrés"
+      },
+      "cashAtAtm": {
+        "primary": "En espèces au distributeur",
+        "secondary": "Crédit instantané"
+      },
+      "fromAnotherBank": {
+        "primary": "Virement depuis une autre banque",
+        "secondary": "1 à 3 jours ouvrés"
+      }
+    },
+    "amount": {
+      "title": "Montant du rechargement",
+      "enterAmount": "Saisissez le montant",
+      "changeCurrency": "Changer de devise ?",
+      "minimumAmount": "Montant minimum de rechargement"
+    },
+    "cardSwiper": {
+      "ariaLabel": {
+        "left": "Carte précédente",
+        "right": "Carte suivante"
+      }
+    },
+    "cardLimits": {
+      "title": "Limites de la carte",
+      "dailySpending": "Dépenses quotidiennes",
+      "dailyCashWithdrawal": "Retrait d'espèces quotidien",
+      "monthlySpending": "Dépenses mensuelles",
+      "remaining": "Restant",
+      "limit": "Limite"
+    },
+    "advantages": {
+      "reliable": {
+        "title": "Fiable",
+        "description": "Technologies modernes pour protéger vos fonds"
+      },
+      "fast": {
+        "title": "Rapide",
+        "description": "Ouverture de compte - en quelques minutes seulement"
+      },
+      "convenient": {
+        "title": "Pratique",
+        "description": "Gérez vos comptes dans l'application et la version web"
+      }
+    },
+    "supportCard": {
+      "title": "Encore des questions ?",
+      "description": "Nos spécialistes vous aideront à choisir le compte adapté",
+      "linkText": "Contacter le support"
     }
   }
 }

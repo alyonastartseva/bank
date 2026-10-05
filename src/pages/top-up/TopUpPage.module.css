@@ -1,0 +1,67 @@
+.pageContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+.swiperContainer {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 15px;
+  background-color: var(--color-bg-secondary);
+}
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.topUpSettings {
+  display: flex;
+  gap: 16px;
+}
+
+.topUpSettings > :first-child {
+  flex: 3;
+}
+
+.topUpSettings > :last-child {
+  flex: 2;
+}
+
+.text {
+  color: var(--color-text-secondary);
+  font-size: var(--font-sm);
+}
+
+.continueBtn {
+  padding: 10px 0;
+  border-radius: var(--radius-xs);
+  background-color: var(--color-primary);
+  border: none;
+  color: var(--color-text-primary);
+  margin: 20px 0;
+  cursor: pointer;
+}
+
+@media (max-width: 1024px) {
+  .topUpSettings {
+    flex-direction: column;
+  }
+
+  .topUpSettings > :first-child,
+  .topUpSettings > :last-child {
+    width: 100%;
+  }
+}

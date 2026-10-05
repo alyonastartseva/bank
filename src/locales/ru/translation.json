@@ -179,6 +179,11 @@
   "myCards": {
     "title": "Мои карты"
   },
+
+  "openAccount": {
+    "title": "Открыть счет"
+  },
+
   "recentTransactions": {
     "title": "Последние транзакции",
     "viewAll": "Смотреть все"
@@ -311,26 +316,47 @@
   "notifications": {
     "title": "Уведомления"
   },
-  "CardManagementSwitches": {
-    "contactless": {
-      "primary": "Бесконтактные платежи",
-      "secondary": "Оплата в магазинах и приложениях"
+  "infoCard": {
+    "title": "Информация о карте",
+    "showDetails": "Показать реквизиты",
+    "noShowDetails": "Скрыть реквизиты",
+    "typeCard": "Тип карты",
+    "currency": "Валюта",
+    "status": "Статус",
+    "available": "Доступно",
+    "ownFunds": "Собственные средства"
+  },
+  "cardSettings": {
+    "title": "Настройки карты",
+    "cardManagement": {
+      "primary": "Управление картой",
+      "secondary": "Блокировка карты, перевыпуск и другое"
+    }
+  },
+  "openAccountPage": {
+    "title": "Открыть счет",
+    "subtitle": "Выберите подходящий тип счета и начните пользоваться\nвсеми возможностями нашего банка"
+  },
+  "accountOptions": {
+    "current": {
+      "title": "Текущий счет",
+      "description": "Для повседневных операций: платежи, переводы, покупки"
     },
-    "internetShopping": {
-      "primary": "Покупки в интернете",
-      "secondary": "Оплата в зарубежных интернет-магазинах"
+    "cumulative": {
+      "title": "Накопительный счет",
+      "description": "Копите с выгодной ставкой и получайте доход"
     },
-    "atm": {
-      "primary": "Снятие наличных",
-      "secondary": "Снятие денег в банкоматах"
+    "deposit": {
+      "title": "Вклад",
+      "description": "Разместите средства на выгодных условиях"
     },
-    "secure": {
-      "primary": "3D Secure",
-      "secondary": "Подтверждение онлайн-платежей"
+    "currency": {
+      "title": "Валютный счет",
+      "description": "Для операций в иностранной валюте и хранения средств"
     },
-    "notification": {
-      "primary": "Уведомления по карте",
-      "secondary": "SMS и push-уведомления об операциях"
+    "business": {
+      "title": "Счет для бизнеса",
+      "description": "Удобное управление финансами вашего бизнеса"
     }
   },
   "copy": "Скопировать",
@@ -371,6 +397,69 @@
     "fetchErrors": {
       "accounts": "Ошибка загрузки счетов, попробуйте позже",
       "transactions": "Ошибка загрузки переводов, попробуйте позже"
+  "topUp": {
+    "title": "Пополнить",
+    "subtitle": "Выберите способ пополнения карты и укажите сумму",
+    "selectCard": "Выберите карту для пополнения",
+    "continue": "Продолжить",
+
+    "methods": {
+      "title": "Способ пополнения",
+      "fromCard": {
+        "primary": "С другой карты",
+        "secondary": "Моментальное зачисление"
+      },
+      "fromBankAccount": {
+        "primary": "С банковского счёта",
+        "secondary": "1–2 рабочих дня"
+      },
+      "cashAtAtm": {
+        "primary": "Наличными в банкомате",
+        "secondary": "Моментальное зачисление"
+      },
+      "fromAnotherBank": {
+        "primary": "Переводом из другого банка",
+        "secondary": "1–3 рабочих дня"
+      }
+    },
+    "amount": {
+      "title": "Сумма пополнения",
+      "enterAmount": "Введите сумму",
+      "changeCurrency": "Сменить валюту?",
+      "minimumAmount": "Минимальная сумма пополнения"
+    },
+    "cardSwiper": {
+      "ariaLabel": {
+        "left": "Предыдущая карта",
+        "right": "Следующая карта"
+      }
+    },
+    "cardLimits": {
+      "title": "Лимиты по карте",
+      "dailySpending": "Траты в день",
+      "dailyCashWithdrawal": "Снятие наличных в день",
+      "monthlySpending": "Траты в месяц",
+      "remaining": "Осталось",
+      "limit": "Лимит"
+    },
+    "advantages": {
+      "reliable": {
+        "title": "Надежно",
+        "description": "Современные технологии защиты ваших средств"
+      },
+      "fast": {
+        "title": "Быстро",
+        "description": "Открытие счета — всего несколько минут"
+      },
+      "convenient": {
+        "title": "Удобно",
+        "description": "Управляйте счетами в приложении и веб-версии"
+      }
+    },
+    "supportCard": {
+      "title": "Остались вопросы?",
+      "description": "Наши специалисты помогут вам выбрать подходящий счет",
+      "linkText": "Связаться с поддержкой"
     }
   }
 }

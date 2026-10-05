@@ -333,26 +333,47 @@
     "loading": "Loading...",
     "retry": "Retry"
   },
-  "CardManagementSwitches": {
-    "contactless": {
-      "primary": "Contactless Payments",
-      "secondary": "Payments in stores and apps"
+  "infoCard": {
+    "title": "Information about card",
+    "showDetails": "show details",
+    "noShowDetails": "Hide details",
+    "typeCard": "Type card",
+    "currency": "Currency",
+    "status": "Status",
+    "available": "Available",
+    "ownFunds": "Own funds"
+  },
+  "cardSettings": {
+    "title": "Card Settings",
+    "cardManagement": {
+      "primary": "Card Management",
+      "secondary": "Card blocking, reissue and more"
+    }
+  },
+  "openAccountPage": {
+    "title": "Open an Account",
+    "subtitle": "Choose the right account type and start using\nall the possibilities of our bank"
+  },
+  "accountOptions": {
+    "current": {
+      "title": "Current Account",
+      "description": "For everyday operations: payments, transfers, purchases"
     },
-    "internetShopping": {
-      "primary": "Online Shopping",
-      "secondary": "Payments in foreign online stores"
+    "cumulative": {
+      "title": "Savings Account",
+      "description": "Save with a favorable rate and earn income"
     },
-    "atm": {
-      "primary": "Cash Withdrawal",
-      "secondary": "Withdrawing cash at ATMs"
+    "deposit": {
+      "title": "Deposit",
+      "description": "Place your funds on favorable terms"
     },
-    "secure": {
-      "primary": "3D Secure",
-      "secondary": "Confirmation of online payments"
+    "currency": {
+      "title": "Foreign Currency Account",
+      "description": "For transactions in foreign currency and storing funds"
     },
-    "notification": {
-      "primary": "Card notifications",
-      "secondary": "SMS and push notifications about transactions"
+    "business": {
+      "title": "Business Account",
+      "description": "Conveniently manage your business finances"
     }
   },
   "copy": "Copy",
@@ -393,6 +414,69 @@
     "fetchErrors": {
       "accounts": "Failed to load accounts, please try again later",
       "transactions": "Failed to load transfers, please try again later"
+  "topUp": {
+    "title": "Top up",
+    "subtitle": "Choose a card top-up method and enter the amount",
+    "selectCard": "Select a card to top up",
+    "continue": "Continue",
+
+    "methods": {
+      "title": "Top-up method",
+      "fromCard": {
+        "primary": "From another card",
+        "secondary": "Instant deposit"
+      },
+      "fromBankAccount": {
+        "primary": "From a bank account",
+        "secondary": "1–2 business days"
+      },
+      "cashAtAtm": {
+        "primary": "Cash at an ATM",
+        "secondary": "Instant deposit"
+      },
+      "fromAnotherBank": {
+        "primary": "Transfer from another bank",
+        "secondary": "1–3 business days"
+      }
+    },
+    "amount": {
+      "title": "Top-up amount",
+      "enterAmount": "Enter amount",
+      "changeCurrency": "Change currency?",
+      "minimumAmount": "Minimum top-up amount"
+    },
+    "cardSwiper": {
+      "ariaLabel": {
+        "left": "Previous card",
+        "right": "Next card"
+      }
+    },
+    "cardLimits": {
+      "title": "Card limits",
+      "dailySpending": "Daily spending",
+      "dailyCashWithdrawal": "Daily cash withdrawal",
+      "monthlySpending": "Monthly spending",
+      "remaining": "Remaining",
+      "limit": "Limit"
+    },
+    "advantages": {
+      "reliable": {
+        "title": "Reliable",
+        "description": "Modern technologies to protect your funds"
+      },
+      "fast": {
+        "title": "Fast",
+        "description": "Opening an account - in just a few minutes"
+      },
+      "convenient": {
+        "title": "Convenient",
+        "description": "Manage accounts in the app and web version"
+      }
+    },
+    "supportCard": {
+      "title": "Still have questions?",
+      "description": "Our specialists will help you choose the right account",
+      "linkText": "Contact Support"
     }
   }
 }
