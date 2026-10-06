@@ -431,34 +431,34 @@
       "fetchErrors": {
         "accounts": "口座の読み込みに失敗しました。しばらくしてからもう一度お試しください。",
         "transactions": "送金履歴の読み込みに失敗しました。しばらくしてからもう一度お試しください。"
-      },
-      "cardLimits": {
-        "title": "カード利用限度額",
-        "dailySpending": "1日の利用額",
-        "dailyCashWithdrawal": "1日の現金引き出し額",
-        "monthlySpending": "1か月の利用額",
-        "remaining": "残り",
-        "limit": "限度額"
-      },
-      "advantages": {
-        "reliable": {
-          "title": "信頼性",
-          "description": "あなたの資金を保護する最新のセキュリティ技術"
-        },
-        "fast": {
-          "title": "迅速",
-          "description": "口座開設はわずか数分"
-        },
-        "convenient": {
-          "title": "便利",
-          "description": "アプリとWeb版で口座を管理"
-        }
-      },
-      "supportCard": {
-        "title": "まだご不明な点はありますか？",
-        "description": "専門家が適切な口座選びをお手伝いします",
-        "linkText": "サポートに連絡"
       }
+    },
+    "cardLimits": {
+      "title": "カード利用限度額",
+      "dailySpending": "1日の利用額",
+      "dailyCashWithdrawal": "1日の現金引き出し額",
+      "monthlySpending": "1か月の利用額",
+      "remaining": "残り",
+      "limit": "限度額"
+    },
+    "advantages": {
+      "reliable": {
+        "title": "信頼性",
+        "description": "あなたの資金を保護する最新のセキュリティ技術"
+      },
+      "fast": {
+        "title": "迅速",
+        "description": "口座開設はわずか数分"
+      },
+      "convenient": {
+        "title": "便利",
+        "description": "アプリとWeb版で口座を管理"
+      }
+    },
+    "supportCard": {
+      "title": "まだご不明な点はありますか？",
+      "description": "専門家が適切な口座選びをお手伝いします",
+      "linkText": "サポートに連絡"
     }
   }
 }
