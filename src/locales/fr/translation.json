@@ -394,6 +394,8 @@
     "fetchErrors": {
       "accounts": "Impossible de charger les comptes, veuillez réessayer plus tard",
       "transactions": "Impossible de charger les virements, veuillez réessayer plus tard"
+    }
+  },
   "topUp": {
     "title": "Recharger",
     "subtitle": "Choisissez un mode de rechargement de la carte et saisissez le montant",

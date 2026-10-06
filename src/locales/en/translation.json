@@ -414,6 +414,8 @@
     "fetchErrors": {
       "accounts": "Failed to load accounts, please try again later",
       "transactions": "Failed to load transfers, please try again later"
+    }
+  },
   "topUp": {
     "title": "Top up",
     "subtitle": "Choose a card top-up method and enter the amount",
