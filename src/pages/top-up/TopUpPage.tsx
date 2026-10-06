@@ -18,11 +18,9 @@ const TopUpPage = () => {
 
   return (
     <Container className={styles.pageContainer}>
-      <ProfileHeader />
 
       <Box className={styles.content}>
         <Box className={styles.heading}>
-          <h2 className={styles.topupTitle}>{t("topUp.title")}</h2>
           <p className={styles.text}>{t("topUp.subtitle")}</p>
         </Box>
         <Box className={styles.swiperContainer}>

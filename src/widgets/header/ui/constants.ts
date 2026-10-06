@@ -79,4 +79,7 @@ export const headerConfig: Record<
   "/notifications": {
     titleKey: "notifications.title",
   },
+  "/topup": {
+    titleKey: "topUp.title",
+  },
 };
