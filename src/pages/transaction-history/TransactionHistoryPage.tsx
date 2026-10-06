@@ -7,8 +7,8 @@ import styles from "./TransactionHistoryPage.module.css"
 
 const TransactionHistoryPage = () => {
   return (
-    <Box className={clsx(layoutStyles.page, styles.page)}>
-      <Box className={layoutStyles.container}>
+    <Box className={layoutStyles.page}>
+      <Box className={clsx(layoutStyles.container, styles.container)}>
         <TransactionHistoryList />
         <Outlet></Outlet>
       </Box>
