@@ -1,4 +1,3 @@
-import { ProfileHeader } from "@/widgets/profile-header/ui/ProfileHeader";
 import { Container, Box } from "@mui/material";
 import styles from "./TopUpPage.module.css";
 import { TopUpCardSwiper } from "@/widgets/top-up-card-swiper/TopUpCardSwiper";
