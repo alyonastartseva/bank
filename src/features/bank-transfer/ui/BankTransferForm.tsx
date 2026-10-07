@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { Avatar, AvatarGroup, Box, IconButton } from "@mui/material";
+import { Avatar, AvatarGroup, Box, Button, IconButton } from "@mui/material";
 import PercentOutlinedIcon from "@mui/icons-material/PercentOutlined";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import ScheduleOutlinedIcon from "@mui/icons-material/ScheduleOutlined";
@@ -10,6 +10,9 @@ import styles from "./BankTransferForm.module.css";
 import { cardMock } from "@/widgets/card/cardMock";
 import type { cardType } from "@/shared/types/cardType";
 import { formatAmount, parseAmount } from "@/shared/ui/Input/masks";
+import { useDebitMutation } from "@/entities/account/api/account-api";
+import { CurrencySelectModal } from "@/features/select-currency";
+import type { CurrencyCode } from "@/entities/currency";
 
 const cards: (cardType & { balance: string })[] = [
   { ...cardMock, balance: "2 458,65" },
@@ -42,10 +45,14 @@ const iconSx = { fill: "var(--color-text-secondary)", width: 24 };
 
 export const BankTransferForm = () => {
   const { t } = useTranslation();
+  const [bankTransfer, { isLoading }] = useDebitMutation();
 
+  const [transferError, setTransferError] = useState<string>("");
   const [selectedCard, setSelectedCard] = useState(cards[0]);
   const [showCardSelector, setShowCardSelector] = useState(false);
   const [amount, setAmount] = useState("36.00");
+  const [isModal, setIsModal] = useState(false);
+  const [currency, setCurrency] = useState<CurrencyCode>("USD");
 
   const [bankCountry, setBankCountry] = useState("США");
   const [recipient, setRecipient] = useState("John Smith");
@@ -66,8 +73,37 @@ export const BankTransferForm = () => {
     setAmount(parsed);
   };
 
+  const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    try {
+      const idempotencyKey = crypto.randomUUID();
+      await bankTransfer({
+        sourceAccountId: selectedCard.id,
+        targetAccountId: accountNumber,
+        amount: Number(amount),
+        currency: "USD",
+        idempotencyKey,
+      }).unwrap();
+
+      setTransferError("");
+      setAccountNumber("");
+      setAmount("");
+      setBank("");
+      setBankCountry("");
+      setRecipient("");
+      setSwift("");
+    } catch {
+      setTransferError(t(`bankTransfer.transferError`));
+    }
+  };
+  const handleAddCurrency = (currency: CurrencyCode) => {
+    setCurrency(currency);
+    setIsModal(false);
+  };
+
   return (
-    <>
+    <form onSubmit={handleSubmit}>
       <div className={styles.contentWrapper}>
         {/* Спишется с */}
         <Box
@@ -136,12 +172,16 @@ export const BankTransferForm = () => {
         <Box className={styles.cardBlock}>
           <div className={styles.amountHeader}>
             <span className={styles.blockLabel}>{t("bankTransfer.enterAmount")}</span>
-            <span className={styles.changeCurrencyLink}>
+            <Button
+              sx={{ fontSize: "inherit", textTransform: "none" }}
+              onClick={() => setIsModal(true)}
+              className={styles.changeCurrencyLink}
+            >
               {t("bankTransfer.changeCurrency")}?
-            </span>
+            </Button>
           </div>
           <div className={styles.amountRow}>
-            <span className={styles.currencyLabel}>USD</span>
+            <span className={styles.currencyLabel}>{currency}</span>
             <input
               type="text"
               className={styles.amountInput}
@@ -151,6 +191,15 @@ export const BankTransferForm = () => {
             />
           </div>
         </Box>
+
+        {isModal && (
+          <CurrencySelectModal
+            open={isModal}
+            onClose={() => setIsModal(false)}
+            onConfirm={handleAddCurrency}
+            selectedCode={currency}
+          />
+        )}
 
         {/* Реквизиты получателя */}
         <Box className={styles.cardBlock}>
@@ -279,7 +328,11 @@ export const BankTransferForm = () => {
         </Box>
       </div>
 
-      <button className={styles.sendButton}>{t("bankTransfer.transferMoney")}</button>
-    </>
+      {transferError && <p className={styles.errorMessage}>{transferError}</p>}
+
+      <button disabled={isLoading} type="submit" className={styles.sendButton}>
+        {t("bankTransfer.transferMoney")}
+      </button>
+    </form>
   );
 };

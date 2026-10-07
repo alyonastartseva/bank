@@ -8,7 +8,7 @@ import { PreliminaryCalculation } from "@/widgets/loan-preliminary-calculation/P
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { LoanInfo } from "@/widgets/loan-info/LoanInfo";
-import { cardMock } from "@/widgets/card/cardMock";
+
 
 const LoanApplicationPage = () => {
   const { t } = useTranslation();
@@ -25,7 +25,7 @@ const LoanApplicationPage = () => {
           <p className={styles.text}>{t("loanApplication.description")}</p>
         </Box>
         <LoanAmount
-          currency={cardMock.currency ?? "USD"}
+          currency="USD"
           value={loanAmount}
           onChange={setLoanAmount}
         />
@@ -37,7 +37,7 @@ const LoanApplicationPage = () => {
           loanAmount={loanAmount}
           months={months}
           paymentType={paymentType}
-          currency={cardMock.currency ?? "USD"}
+          currency="USD"
         />
         <LoanInfo />
       </Box>

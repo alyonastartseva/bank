@@ -1,13 +1,13 @@
-import { useNavigate } from "react-router-dom";
 import { useState } from "react";
-import { Drawer } from "@mui/material";
-import { Navigation } from "@/widgets/navigation/ui/Navigation";
+import { useNavigate } from "react-router-dom";
 import { useUser } from "@/shared/hooks/useUser";
 import searchIcon from "@/shared/icons/search.svg";
 import defaultAvatar from "@/shared/icons/avatar.svg";
 import styles from "./ProfileHeader.module.css";
 import { useTranslation } from "react-i18next";
 import MenuIcon from "@mui/icons-material/Menu";
+import { Navigation } from "@/widgets/navigation/ui/Navigation";
+import { Drawer } from "@mui/material";
 
 export const ProfileHeader = () => {
   const navigate = useNavigate();
@@ -23,7 +23,7 @@ export const ProfileHeader = () => {
         </button>
 
         <Drawer anchor="left" open={isMenuOpen} onClose={() => setIsMenuOpen(false)}>
-          <Navigation variant="drawer" />
+          <Navigation  variant="drawer"/>
         </Drawer>
 
         <img src={avatar} alt="Avatar" className={styles.avatar} />

@@ -13,7 +13,7 @@ export function mapGenericError(err: SerializedError): ToastMessage {
   }
 
   return {
-    type: ToastTypeEnum.Error,
+    type: ToastTypeEnum .Error,
     message: "Что-то пошло не так. Попробуйте ещё раз.",
   };
 }

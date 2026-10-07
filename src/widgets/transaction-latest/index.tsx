@@ -1,1 +1,1 @@
-export { TransactionLatest } from "./ui/TransactionLatest";
+export { TransactionLatest } from "./TransactionLatest";

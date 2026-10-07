@@ -52,9 +52,13 @@
     gap: 12px;
     padding: 4px 0;
   }
-  .fieldDate{
+  .fieldDate {
+    gap: 0;
+
+    &Date {
       gap: 0;
     }
+  }
 
   .fieldIcon {
     color: var(--color-text-secondary);

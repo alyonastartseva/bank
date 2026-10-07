@@ -1,4 +1,5 @@
 import { ToastTypeEnum } from "@/shared/types/enums";
+
 export interface ToastMessage {
   type: ToastTypeEnum;
   message: string;
