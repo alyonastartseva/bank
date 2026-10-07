@@ -47,12 +47,14 @@ export const formatTime = (value: string, language: string): string => {
 export const formatCurrency = (
   amount: number,
   currency: string,
-  lang: string
+  language: string,
 ): string => {
   if (amount === undefined || amount === null) return "";
 
-  return new Intl.NumberFormat(lang, {
+  return new Intl.NumberFormat(language, {
     style: "currency",
     currency,
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
   }).format(amount);
 };

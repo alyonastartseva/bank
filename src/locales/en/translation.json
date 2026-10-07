@@ -480,5 +480,39 @@
       "description": "Our specialists will help you choose the right account",
       "linkText": "Contact Support"
     }
+  },
+  "loanApplication": {
+    "title": "Apply for a Loan",
+    "description": "Enter the information needed to calculate and apply for a loan",
+    "continue": "Continue",
+    "calculateAnother": "Calculate Another Option",
+    "amount": {
+      "title": "Loan Amount",
+      "changeCurrency": "Change Currency",
+      "availableUpTo": "Available up to"
+    },
+    "paymentType": {
+      "title": "Payment Type",
+      "annuity": "Annuity",
+      "annuityDescription": "Equal monthly payments",
+      "differentiated": "Differentiated",
+      "differentiatedDescription": "Decreasing monthly payments"
+    },
+    "calculation": {
+      "title": "Preliminary Calculation",
+      "monthlyPayment": "Monthly Payment",
+      "interestRate": "Interest Rate",
+      "perYear": "per year",
+      "overpayment": "Total Interest",
+      "totalAmount": "Total Repayment"
+    },
+    "term": {
+      "title": "Loan Term",
+      "months_one": "{{count}} month",
+      "months_other": "{{count}} months"
+    },
+    "info": {
+      "notice": "The final terms will be provided after the bank reviews your application"
+    }
   }
 }

@@ -463,5 +463,40 @@
       "description": "Наши специалисты помогут вам выбрать подходящий счет",
       "linkText": "Связаться с поддержкой"
     }
+  },
+  "loanApplication": {
+    "title": "Оформление кредита",
+    "description": "Заполните информацию для расчета и оформления кредита",
+    "continue": "Продолжить",
+    "calculateAnother": "Рассчитать другой вариант",
+    "amount": {
+      "title": "Сумма кредита",
+      "changeCurrency": "Изменить валюту",
+      "availableUpTo": "Доступно до"
+    },
+    "paymentType": {
+      "title": "Тип платежа",
+      "annuity": "Аннуитетный",
+      "annuityDescription": "Равные ежемесячные платежи",
+      "differentiated": "Дифференцированный",
+      "differentiatedDescription": "Уменьшающиеся платежи"
+    },
+    "calculation": {
+      "title": "Предварительный расчет",
+      "monthlyPayment": "Ежемесячный платеж",
+      "interestRate": "Процентная ставка",
+      "perYear": "годовых",
+      "overpayment": "Сумма переплаты",
+      "totalAmount": "Общая сумма к выплате"
+    },
+    "term": {
+      "title": "Срок кредита",
+      "months_one": "{{count}} месяц",
+      "months_few": "{{count}} месяца",
+      "months_many": "{{count}} месяцев"
+    },
+    "info": {
+      "notice": "Точные условия будут предоставлены после рассмотрения вашей заявки банком"
+    }
   }
 }
