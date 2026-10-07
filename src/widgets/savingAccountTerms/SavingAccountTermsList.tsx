@@ -1,11 +1,11 @@
 import React from "react";
-import { 
-  Accordion, 
-  AccordionSummary, 
-  AccordionDetails, 
-  Stack, 
-  Badge, 
-  Typography 
+import {
+  Accordion,
+  AccordionSummary,
+  AccordionDetails,
+  Stack,
+  Badge,
+  Typography,
 } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
@@ -22,25 +22,56 @@ import styles from "./SavingAccountTermsList.module.css";
 interface SavingAccountTermsListProps {
   isDesktop: boolean;
   expanded: string | false;
-  onAccordionChange: (panel: string) => (_: React.SyntheticEvent, isExpanded: boolean) => void;
+  onAccordionChange: (
+    panel: string
+  ) => (_: React.SyntheticEvent, isExpanded: boolean) => void;
 }
 
 const iconMap: Record<string, React.ReactNode> = {
-  "rate": <PercentOutlinedIcon sx={{ width: "25px", height: "25px", color: "var(--color-text-primary)" }} aria-hidden="true" />,
-  "min-amount": <AccountBalanceWalletOutlinedIcon sx={{ width: "25px", height: "25px", color: "var(--color-text-primary)" }} aria-hidden="true" />,
-  "deposit": <CreditCardOutlinedIcon sx={{ width: "25px", height: "25px", color: "var(--color-text-primary)" }} aria-hidden="true" />,
-  "withdrawal": <SyncAltOutlinedIcon sx={{ width: "25px", height: "25px", color: "var(--color-text-primary)" }} aria-hidden="true" />,
-  "insurance": <SecurityOutlinedIcon sx={{ width: "25px", height: "25px", color: "var(--color-text-primary)" }} aria-hidden="true" />,
+  rate: (
+    <PercentOutlinedIcon
+      sx={{ width: "25px", height: "25px", color: "var(--color-text-primary)" }}
+      aria-hidden="true"
+    />
+  ),
+  "min-amount": (
+    <AccountBalanceWalletOutlinedIcon
+      sx={{ width: "25px", height: "25px", color: "var(--color-text-primary)" }}
+      aria-hidden="true"
+    />
+  ),
+  deposit: (
+    <CreditCardOutlinedIcon
+      sx={{ width: "25px", height: "25px", color: "var(--color-text-primary)" }}
+      aria-hidden="true"
+    />
+  ),
+  withdrawal: (
+    <SyncAltOutlinedIcon
+      sx={{ width: "25px", height: "25px", color: "var(--color-text-primary)" }}
+      aria-hidden="true"
+    />
+  ),
+  insurance: (
+    <SecurityOutlinedIcon
+      sx={{ width: "25px", height: "25px", color: "var(--color-text-primary)" }}
+      aria-hidden="true"
+    />
+  ),
 };
 
-const SavingAccountTermsList = ({ isDesktop, expanded, onAccordionChange }: SavingAccountTermsListProps) => {
+const SavingAccountTermsList = ({
+  isDesktop,
+  expanded,
+  onAccordionChange,
+}: SavingAccountTermsListProps) => {
   const { t } = useTranslation();
   const detailsItems = getSavingsDetailsItems(t);
 
   return (
     <div className={styles.accordionContainer}>
       {detailsItems.map((item: SavingsConditionItem) => (
-        <Accordion 
+        <Accordion
           key={item.id}
           expanded={isDesktop ? true : expanded === item.id}
           onChange={onAccordionChange(item.id)}
@@ -53,7 +84,12 @@ const SavingAccountTermsList = ({ isDesktop, expanded, onAccordionChange }: Savi
             className={styles.accordionSummary}
             style={{ cursor: isDesktop ? "default" : "pointer" }}
           >
-            <Stack direction="row" alignItems="center" spacing="16px" sx={{ flexGrow: 1 }}>
+            <Stack
+              direction="row"
+              alignItems="center"
+              spacing="16px"
+              sx={{ flexGrow: 1 }}
+            >
               <Badge
                 sx={{
                   width: "54px",
@@ -93,10 +129,10 @@ const SavingAccountTermsList = ({ isDesktop, expanded, onAccordionChange }: Savi
                 )}
               </Stack>
             </Stack>
-            
+
             {isDesktop && (
-              <button 
-                type="button" 
+              <button
+                type="button"
                 className={styles.moreButtonLink}
                 onClick={(e) => e.stopPropagation()}
               >
@@ -109,11 +145,14 @@ const SavingAccountTermsList = ({ isDesktop, expanded, onAccordionChange }: Savi
                 >
                   {t("savingsConditions.details.more")}
                 </Typography>
-                <ChevronRightIcon fontSize="small" sx={{ color: "var(--color-primary)" }} />
+                <ChevronRightIcon
+                  fontSize="small"
+                  sx={{ color: "var(--color-primary)" }}
+                />
               </button>
             )}
           </AccordionSummary>
-          
+
           {!isDesktop && (
             <AccordionDetails className={styles.accordionDetails}>
               <Typography

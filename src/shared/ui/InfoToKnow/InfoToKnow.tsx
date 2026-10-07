@@ -9,10 +9,10 @@ interface InfoToKnowProps {
 
 const InfoToKnow = ({ title, description }: InfoToKnowProps) => {
   return (
-    <Stack 
-      direction="row" 
-      spacing="16px" 
-      alignItems="center" 
+    <Stack
+      direction="row"
+      spacing="16px"
+      alignItems="center"
       sx={{
         width: "100%",
         backgroundColor: "var(--color-item-bg)",
@@ -34,13 +34,13 @@ const InfoToKnow = ({ title, description }: InfoToKnowProps) => {
           flexShrink: 0,
         }}
       >
-        <InfoOutlinedIcon 
-          sx={{ 
-            width: "25px", 
-            height: "25px", 
-            color: "#ffffff" 
-          }} 
-          aria-hidden="true" 
+        <InfoOutlinedIcon
+          sx={{
+            width: "25px",
+            height: "25px",
+            color: "#ffffff",
+          }}
+          aria-hidden="true"
         />
       </Badge>
 

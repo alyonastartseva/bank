@@ -9,47 +9,66 @@ interface SavingAccountTermsTabsProps {
   onTabChange: (_: React.SyntheticEvent, newValue: number) => void;
 }
 
-const SavingAccountTermsTabs = ({ activeTab, isDesktop, onTabChange }: SavingAccountTermsTabsProps) => {
+const SavingAccountTermsTabs = ({
+  activeTab,
+  isDesktop,
+  onTabChange,
+}: SavingAccountTermsTabsProps) => {
   const { t } = useTranslation();
 
   return (
     <Stack direction="row" className={styles.tabsContainer}>
-      <Tabs 
-        value={activeTab} 
+      <Tabs
+        value={activeTab}
         onChange={onTabChange}
         variant={isDesktop ? "standard" : "fullWidth"}
         scrollButtons={false}
         className={styles.tabs}
       >
-        <Tab 
+        <Tab
           component={Typography}
-          sx={{ fontSize: "var(--font-md)", color: "var(--color-text-primary) !important" }} 
-          label={t("savingsConditions.tabs.conditions")} 
-          className={styles.tabItem} 
+          sx={{
+            fontSize: "var(--font-md)",
+            color: "var(--color-text-primary) !important",
+          }}
+          label={t("savingsConditions.tabs.conditions")}
+          className={styles.tabItem}
         />
-        <Tab 
+        <Tab
           component={Typography}
-          sx={{ fontSize: "var(--font-md)", color: "var(--color-text-primary) !important" }} 
-          label={t("savingsConditions.tabs.rates")} 
-          className={styles.tabItem} 
+          sx={{
+            fontSize: "var(--font-md)",
+            color: "var(--color-text-primary) !important",
+          }}
+          label={t("savingsConditions.tabs.rates")}
+          className={styles.tabItem}
         />
-        <Tab 
+        <Tab
           component={Typography}
-          sx={{ fontSize: "var(--font-md)", color: "var(--color-text-primary) !important" }} 
-          label={t("savingsConditions.tabs.deposit")} 
-          className={styles.tabItem} 
+          sx={{
+            fontSize: "var(--font-md)",
+            color: "var(--color-text-primary) !important",
+          }}
+          label={t("savingsConditions.tabs.deposit")}
+          className={styles.tabItem}
         />
-        <Tab 
+        <Tab
           component={Typography}
-          sx={{ fontSize: "var(--font-md)", color: "var(--color-text-primary) !important" }} 
-          label="Снятие" 
-          className={styles.tabItem} 
+          sx={{
+            fontSize: "var(--font-md)",
+            color: "var(--color-text-primary) !important",
+          }}
+          label="Снятие"
+          className={styles.tabItem}
         />
-        <Tab 
+        <Tab
           component={Typography}
-          sx={{ fontSize: "var(--font-md)", color: "var(--color-text-primary) !important" }} 
-          label="Частые вопросы" 
-          className={styles.tabItem} 
+          sx={{
+            fontSize: "var(--font-md)",
+            color: "var(--color-text-primary) !important",
+          }}
+          label="Частые вопросы"
+          className={styles.tabItem}
         />
       </Tabs>
     </Stack>

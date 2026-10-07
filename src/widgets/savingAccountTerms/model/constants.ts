@@ -1,6 +1,8 @@
 import type { SavingsConditionItem } from "./types";
 
-export const getSavingsDetailsItems = (t: (key: string) => string): SavingsConditionItem[] => [
+export const getSavingsDetailsItems = (
+  t: (key: string) => string
+): SavingsConditionItem[] => [
   {
     id: "rate",
     title: t("savingsConditions.details.rateTitle"),

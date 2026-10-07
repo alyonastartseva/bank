@@ -90,7 +90,7 @@ export function Navigation({ variant = "default" }: NavigationProps) {
     >
       <NfcIcon
         sx={{
-          fontSize: 50
+          fontSize: 50,
         }}
         className={styles.logo}
       />

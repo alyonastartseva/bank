@@ -9,11 +9,7 @@ const SavingAccountTermsSummary = () => {
   const { t } = useTranslation();
 
   return (
-    <Stack 
-      direction={{ xs: "column", sm: "row" }} 
-      className={styles.summaryBlock}
-    >
-
+    <Stack direction={{ xs: "column", sm: "row" }} className={styles.summaryBlock}>
       <Stack direction="row" alignItems="center" className={styles.summarySection}>
         <Badge
           sx={{
@@ -28,7 +24,10 @@ const SavingAccountTermsSummary = () => {
             flexShrink: 0,
           }}
         >
-          <PercentOutlinedIcon sx={{ width: "38px", height: "38px" }} aria-hidden="true" />
+          <PercentOutlinedIcon
+            sx={{ width: "38px", height: "38px" }}
+            aria-hidden="true"
+          />
         </Badge>
         <Stack spacing={0.25} alignItems="flex-start">
           <Typography
@@ -61,16 +60,16 @@ const SavingAccountTermsSummary = () => {
         </Stack>
       </Stack>
 
-      <Divider 
-        orientation="vertical" 
-        flexItem 
+      <Divider
+        orientation="vertical"
+        flexItem
         className={styles.summaryDivider}
-        sx={{ 
+        sx={{
           borderColor: "var(--color-border-primary)",
           borderWidth: "1px",
           mx: "64px",
-        }} 
-        aria-hidden="true" 
+        }}
+        aria-hidden="true"
       />
 
       <Stack direction="row" alignItems="center" className={styles.summarySection}>
@@ -86,13 +85,13 @@ const SavingAccountTermsSummary = () => {
             flexShrink: 0,
           }}
         >
-          <CalendarTodayOutlinedIcon 
-            sx={{ 
-              width: "25px", 
-              height: "25px", 
-              color: "var(--color-text-primary)" 
-            }} 
-            aria-hidden="true" 
+          <CalendarTodayOutlinedIcon
+            sx={{
+              width: "25px",
+              height: "25px",
+              color: "var(--color-text-primary)",
+            }}
+            aria-hidden="true"
           />
         </Badge>
         <Stack spacing={0.25} alignItems="flex-start">

@@ -14,9 +14,9 @@ import styles from "./TermsSavingsPage.module.css";
 const TermsSavingsPage = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  
+
   const isDesktop = useMediaQuery("(min-width: 720px)");
-  
+
   const [activeTab, setActiveTab] = useState(0);
   const [expanded, setExpanded] = useState<string | false>(false);
 
@@ -24,23 +24,27 @@ const TermsSavingsPage = () => {
     setActiveTab(newValue);
   };
 
-  const handleAccordionChange = (panel: string) => (_: React.SyntheticEvent, isExpanded: boolean) => {
-    if (!isDesktop) {
-      setExpanded(isExpanded ? panel : false);
-    }
-  };
+  const handleAccordionChange =
+    (panel: string) => (_: React.SyntheticEvent, isExpanded: boolean) => {
+      if (!isDesktop) {
+        setExpanded(isExpanded ? panel : false);
+      }
+    };
 
   return (
     <div className={classNames(styles.page, !isDesktop && styles.mobilePage)}>
-
       <Stack spacing={2} alignItems="flex-start" className={styles.topSectionWrapper}>
-
-        <Stack direction="row" spacing={2} alignItems="center" className={styles.headerWrapper}>
+        <Stack
+          direction="row"
+          spacing={2}
+          alignItems="center"
+          className={styles.headerWrapper}
+        >
           {isDesktop && (
-            <button 
-              type="button" 
-              className={styles.backButton} 
-              onClick={() => navigate(-1)} 
+            <button
+              type="button"
+              className={styles.backButton}
+              onClick={() => navigate(-1)}
               aria-label="Назад"
             >
               <ArrowBackIcon fontSize="small" />
@@ -62,9 +66,9 @@ const TermsSavingsPage = () => {
           >
             {t("savingsConditions.title")}
           </Typography>
-          <Typography 
-            sx={{ 
-              fontSize: "var(--font-md)", 
+          <Typography
+            sx={{
+              fontSize: "var(--font-md)",
               color: "var(--color-text-muted)",
               lineHeight: 1.4,
               textAlign: "left",
@@ -75,25 +79,24 @@ const TermsSavingsPage = () => {
         </Stack>
       </Stack>
 
-      <SavingAccountTermsTabs 
-        activeTab={activeTab} 
-        isDesktop={isDesktop} 
-        onTabChange={handleTabChange} 
+      <SavingAccountTermsTabs
+        activeTab={activeTab}
+        isDesktop={isDesktop}
+        onTabChange={handleTabChange}
       />
 
       <SavingAccountTermsSummary />
 
-      <SavingAccountTermsList 
-        isDesktop={isDesktop} 
-        expanded={expanded} 
-        onAccordionChange={handleAccordionChange} 
+      <SavingAccountTermsList
+        isDesktop={isDesktop}
+        expanded={expanded}
+        onAccordionChange={handleAccordionChange}
       />
 
-      <InfoToKnow 
-        title={t("savingsConditions.alert.title")} 
-        description={t("savingsConditions.alert.desc")} 
+      <InfoToKnow
+        title={t("savingsConditions.alert.title")}
+        description={t("savingsConditions.alert.desc")}
       />
-
     </div>
   );
 };

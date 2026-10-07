@@ -462,36 +462,36 @@
     }
   },
   "savingsConditions": {
-  "title": "普通預金口座の規定",
-  "subtitle": "手数料なしで、普通預金口座の利用条件をすばやく確認・管理できます",
-  "tabs": {
-    "conditions": "規定",
-    "rates": "金利",
-    "deposit": "入金"
-  },
-  "summary": {
-    "rateLabel": "金利",
-    "rateValue": "最大 6.5%",
-    "ratePeriod": "年利",
-    "periodLabel": "預入期間",
-    "periodValue": "無期限"
-  },
-  "details": {
-    "more": "詳細",
-    "rateTitle": "金利の計算方法",
-    "rateDesc": "利息は毎日の最終残高に対して日割りで計算され、月に一度支払われます。",
-    "minAmountTitle": "最低残高制限",
-    "minAmountDesc": "最低残高の制限はありません。口座には任意の金額を維持することができます。",
-    "depositTitle": "口座への入金",
-    "depositDesc": "モバイルアプリ、オンラインバンキング、またはATMから、いつでも手数料無料で口座に入金できます。",
-    "withdrawalTitle": "一部出金",
-    "withdrawalDesc": "必要なときにいつでも出金できます。それまで適用されていた金利はそのまま維持されます。",
-    "insuranceTitle": "預金保険制度",
-    "insuranceDesc": "140万ルーブルまでのすべての資金は、預金保険機構によって完全に保護されています。"
-  },
-  "alert": {
-    "title": "重要事項",
-    "desc": "当行は、公募の規定に従って金利および口座条件を変更する権利を留保します。変更の際は事前にお客様に通知されます。"
+    "title": "普通預金口座の規定",
+    "subtitle": "手数料なしで、普通預金口座の利用条件をすばやく確認・管理できます",
+    "tabs": {
+      "conditions": "規定",
+      "rates": "金利",
+      "deposit": "入金"
+    },
+    "summary": {
+      "rateLabel": "金利",
+      "rateValue": "最大 6.5%",
+      "ratePeriod": "年利",
+      "periodLabel": "預入期間",
+      "periodValue": "無期限"
+    },
+    "details": {
+      "more": "詳細",
+      "rateTitle": "金利の計算方法",
+      "rateDesc": "利息は毎日の最終残高に対して日割りで計算され、月に一度支払われます。",
+      "minAmountTitle": "最低残高制限",
+      "minAmountDesc": "最低残高の制限はありません。口座には任意の金額を維持することができます。",
+      "depositTitle": "口座への入金",
+      "depositDesc": "モバイルアプリ、オンラインバンキング、またはATMから、いつでも手数料無料で口座に入金できます。",
+      "withdrawalTitle": "一部出金",
+      "withdrawalDesc": "必要なときにいつでも出金できます。それまで適用されていた金利はそのまま維持されます。",
+      "insuranceTitle": "預金保険制度",
+      "insuranceDesc": "140万ルーブルまでのすべての資金は、預金保険機構によって完全に保護されています。"
+    },
+    "alert": {
+      "title": "重要事項",
+      "desc": "当行は、公募の規定に従って金利および口座条件を変更する権利を留保します。変更の際は事前にお客様に通知されます。"
     }
   }
 }
