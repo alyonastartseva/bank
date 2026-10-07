@@ -46,18 +46,16 @@ export default function OpenCurrentAccountPage() {
 
   const [isLoading, setIsLoading] = useState(false);
 
-
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsLoading(true);
-
 
     try {
       const requestBody = {
         userId: "1",
         initialBalance: 0,
         currency: "RUB",
-        accountType: "CHECKING"
+        accountType: "CHECKING",
       };
 
       const response = await fetch("/api/accounts", {
@@ -74,8 +72,8 @@ export default function OpenCurrentAccountPage() {
         alert("Ошибка валидации входных данных");
       } else if (response.status === 404) {
         alert("Пользователь не найден");
-      } else if(response.status === 409) {
-        alert("Конфликт: превышен лимит счетов")
+      } else if (response.status === 409) {
+        alert("Конфликт: превышен лимит счетов");
       }
     } catch (error) {
       console.error("Сетевая ошибка:", error);
@@ -231,16 +229,13 @@ export default function OpenCurrentAccountPage() {
             </Box>
 
             {/* 4. ДОБАВЛЕНО: Кнопка теперь типа submit, реагирует на загрузку */}
-            <button
-              type="submit"
-              className={styles.submitButton}
-              disabled={isLoading}
-            >
+            <button type="submit" className={styles.submitButton} disabled={isLoading}>
               {isLoading ? (
                 <CircularProgress size={20} color="inherit" />
               ) : (
                 <>
-                  {t("openCurrentAccountPage.submitButton")} <ArrowForwardIcon fontSize="small" />
+                  {t("openCurrentAccountPage.submitButton")}{" "}
+                  <ArrowForwardIcon fontSize="small" />
                 </>
               )}
             </button>
