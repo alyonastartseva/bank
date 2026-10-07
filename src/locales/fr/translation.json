@@ -460,5 +460,38 @@
       "description": "Nos spécialistes vous aideront à choisir le compte adapté",
       "linkText": "Contacter le support"
     }
+  },
+  "savingsConditions": {
+    "title": "Conditions du compte d'épargne",
+    "subtitle": "Suivez les conditions de votre compte d'épargne rapidement et sans commissions",
+    "tabs": {
+      "conditions": "Conditions",
+      "rates": "Taux d'intérêt",
+      "deposit": "Dépôt"
+    },
+    "summary": {
+      "rateLabel": "Taux d'intérêt",
+      "rateValue": "jusqu'à 6,5%",
+      "ratePeriod": "par an",
+      "periodLabel": "Période du compte",
+      "periodValue": "Indéfinie"
+    },
+    "details": {
+      "more": "Plus",
+      "rateTitle": "Calcul du taux d'intérêt",
+      "rateDesc": "Les intérêts sont calculés quotidiennement sur le solde réel à la fin de la journée et versés une fois par mois.",
+      "minAmountTitle": "Solde minimum",
+      "minAmountDesc": "Il n'y a pas d'exigence de solde minimum. Vous pouvez garder n'importe quel montant sur le compte.",
+      "depositTitle": "Alimentation du compte",
+      "depositDesc": "Alimentez votre compte à tout moment via l'application mobile, la banque en ligne ou les distributeurs automatiques sans frais.",
+      "withdrawalTitle": "Retraits partiels",
+      "withdrawalDesc": "Retirez de l'argent quand vous en avez besoin. Le taux d'intérêt historique est entièrement préservé.",
+      "insuranceTitle": "Assurance des dépôts",
+      "insuranceDesc": "Tous les fonds jusqu'à 1,4 million de roubles sont entièrement assurés par l'Agence d'assurance des dépôts."
+    },
+    "alert": {
+      "title": "Important à savoir",
+      "desc": "La banque se réserve le droit de modifier les taux d'intérêt et les conditions du compte conformément au contrat d'offre publique. Les clients seront informés à l'avance."
+    }
   }
 }

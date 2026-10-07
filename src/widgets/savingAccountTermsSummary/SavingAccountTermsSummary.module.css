@@ -1,0 +1,45 @@
+.summaryBlock {
+  width: 100%;
+  background: var(--color-item-bg);
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.summarySection {
+  gap: 20px;
+  flex: none; 
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; 
+}
+
+.summaryDivider {
+  height: 70px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .summaryBlock {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+    gap: 16px;
+  }
+  
+  .summaryDivider {
+    width: 100%;
+    height: 1px;
+    margin: 8px 0;
+  }
+  
+  .summarySection {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}

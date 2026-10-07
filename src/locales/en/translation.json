@@ -480,5 +480,38 @@
       "description": "Our specialists will help you choose the right account",
       "linkText": "Contact Support"
     }
+  },
+  "savingsConditions": {
+    "title": "Savings Account Terms",
+    "subtitle": "Keep track of your savings account conditions quickly and without commissions",
+    "tabs": {
+      "conditions": "Terms",
+      "rates": "Interest Rates",
+      "deposit": "Top-Up"
+    },
+    "summary": {
+      "rateLabel": "Interest rate",
+      "rateValue": "up to 6.5%",
+      "ratePeriod": "per annum",
+      "periodLabel": "Account period",
+      "periodValue": "Indefinite"
+    },
+    "details": {
+      "more": "More",
+      "rateTitle": "Interest Rate Calculation",
+      "rateDesc": "Interest is accrued daily on the actual balance at the end of the day and paid once a month.",
+      "minAmountTitle": "Minimum Balance",
+      "minAmountDesc": "There are no minimum balance requirements. You can keep any amount on the account.",
+      "depositTitle": "Account Replenishment",
+      "depositDesc": "Top up your account at any time via mobile app, online banking, or ATMs without fees.",
+      "withdrawalTitle": "Partial Withdrawals",
+      "withdrawalDesc": "Withdraw money whenever you need it. The historical interest rate is fully preserved.",
+      "insuranceTitle": "Deposit Insurance",
+      "insuranceDesc": "All funds up to 1.4 million rubles are fully insured by the Deposit Insurance Agency."
+    },
+    "alert": {
+      "title": "Important to Know",
+      "desc": "The bank reserves the right to change interest rates and account terms in accordance with the public offer agreement. Clients will be notified in advance."
+    }
   }
 }
