@@ -14,11 +14,13 @@
   height: 100%;
   border: 1px solid var(--color-border);
 }
+
 .info {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
+
 .changeCurrencyBtn {
   color: var(--color-primary);
   cursor: pointer;
@@ -32,14 +34,17 @@
     background-color: var(--color-paper-bg);
   }
 }
+
 .row {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
+
 .label {
   font-size: var(--font-sm);
 }
+
 .currentAmount {
   font-size: var(--font-lg);
   font-weight: 500;

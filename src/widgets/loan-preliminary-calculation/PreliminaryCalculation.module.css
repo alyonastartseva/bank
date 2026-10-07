@@ -37,16 +37,18 @@
 }
 
 @media (max-width: 719px) {
+  
   .row {
     flex-direction: column;
   }
+  
   .column {
     width: 100%;
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-   
   }
+
   .columnAmount {
      font-size: var(--font-sm);
   }
