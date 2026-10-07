@@ -492,6 +492,40 @@
     "alert": {
       "title": "重要事項",
       "desc": "当行は、公募の規定に従って金利および口座条件を変更する権利を留保します。変更の際は事前にお客様に通知されます。"
+}
+  },
+  "loanApplication": {
+    "title": "ローンのお申し込み",
+    "description": "ローンの試算とお申し込みに必要な情報を入力してください",
+    "continue": "次へ",
+    "calculateAnother": "別の条件で試算する",
+    "amount": {
+      "title": "借入金額",
+      "changeCurrency": "通貨を変更",
+      "availableUpTo": "借入可能額の上限"
+    },
+    "paymentType": {
+      "title": "返済方法",
+      "annuity": "元利均等返済",
+      "annuityDescription": "毎月の返済額が一定",
+      "differentiated": "元金均等返済",
+      "differentiatedDescription": "毎月の返済額が徐々に減少"
+    },
+    "calculation": {
+      "title": "概算シミュレーション",
+      "monthlyPayment": "毎月の返済額",
+      "interestRate": "金利",
+      "perYear": "年率",
+      "overpayment": "利息総額",
+      "totalAmount": "総返済額"
+    },
+    "term": {
+      "title": "借入期間",
+      "months_one": "{{count}}か月",
+      "months_other": "{{count}}か月"
+    },
+    "info": {
+      "notice": "正式な融資条件は、銀行によるお申し込みの審査後にご案内いたします"
     }
   }
 }

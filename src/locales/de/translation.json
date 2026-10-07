@@ -491,6 +491,40 @@
     "alert": {
       "title": "Wichtig zu wissen",
       "desc": "Die Bank behält sich das Recht vor, Zinssätze und Kontobedingungen gemäß dem öffentlichen Angebot zu ändern. Kunden werden vorab benachrichtigt."
+}
+  },
+  "loanApplication": {
+    "title": "Kredit beantragen",
+    "description": "Geben Sie die erforderlichen Informationen ein, um Ihren Kredit zu berechnen und zu beantragen",
+    "continue": "Weiter",
+    "calculateAnother": "Andere Option berechnen",
+    "amount": {
+      "title": "Kreditbetrag",
+      "changeCurrency": "Währung ändern",
+      "availableUpTo": "Verfügbar bis zu"
+    },
+    "paymentType": {
+      "title": "Rückzahlungsart",
+      "annuity": "Annuitätendarlehen",
+      "annuityDescription": "Gleichbleibende monatliche Raten",
+      "differentiated": "Ratentilgung",
+      "differentiatedDescription": "Sinkende monatliche Raten"
+    },
+    "calculation": {
+      "title": "Vorläufige Berechnung",
+      "monthlyPayment": "Monatliche Rate",
+      "interestRate": "Zinssatz",
+      "perYear": "pro Jahr",
+      "overpayment": "Gesamte Zinskosten",
+      "totalAmount": "Gesamtrückzahlung"
+    },
+    "term": {
+      "title": "Kreditlaufzeit",
+      "months_one": "{{count}} Monat",
+      "months_other": "{{count}} Monate"
+    },
+    "info": {
+      "notice": "Die endgültigen Konditionen werden Ihnen nach Prüfung Ihres Antrags durch die Bank mitgeteilt"
     }
   }
 }
