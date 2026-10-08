@@ -3,12 +3,9 @@ import { Box, IconButton } from "@mui/material";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { InputField } from "@/shared/ui/InputField/InputField";
+import { PersonalDataSection } from "./components/PersonalDataSection/PersonalDataSection";
 
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
-import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
-import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
-import PhoneOutlinedIcon from "@mui/icons-material/PhoneOutlined";
-import MailOutlineIcon from "@mui/icons-material/MailOutline";
 import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
 import SignpostOutlinedIcon from "@mui/icons-material/SignpostOutlined";
 import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
@@ -80,77 +77,6 @@ function AccountStepper() {
         </span>
       </div>
     </Box>
-  );
-}
-
-function PersonalDataSection({
-  gender,
-  setGender,
-}: {
-  gender: string;
-  setGender: (value: "male" | "female") => void;
-}) {
-  const { t } = useTranslation();
-  return (
-    <>
-      <Box className={styles.inputGrid3}>
-        <InputField
-          label={t("openCurrentAccountPage.fields.lastName")}
-          placeholder={t("openCurrentAccountPage.placeholders.lastName")}
-          icon={<PersonOutlineIcon />}
-        />
-        <InputField
-          label={t("openCurrentAccountPage.fields.firstName")}
-          placeholder={t("openCurrentAccountPage.placeholders.firstName")}
-          icon={<PersonOutlineIcon />}
-        />
-        <InputField
-          label={t("openCurrentAccountPage.fields.middleName")}
-          placeholder={t("openCurrentAccountPage.placeholders.middleName")}
-          icon={<PersonOutlineIcon />}
-        />
-      </Box>
-
-      <Box className={styles.inputGrid2}>
-        <InputField
-          label={t("openCurrentAccountPage.fields.birthDate")}
-          placeholder={t("openCurrentAccountPage.placeholders.birthDate")}
-          icon={<CalendarTodayIcon />}
-        />
-        <Box className={styles.inputGroup}>
-          <label className={styles.label}>
-            {t("openCurrentAccountPage.fields.gender")}
-          </label>
-          <Box className={styles.genderToggle}>
-            <button
-              className={`${styles.genderBtn} ${gender === "male" ? styles.activeGender : ""}`}
-              onClick={() => setGender("male")}
-            >
-              {t("openCurrentAccountPage.gender.male")}
-            </button>
-            <button
-              className={`${styles.genderBtn} ${gender === "female" ? styles.activeGender : ""}`}
-              onClick={() => setGender("female")}
-            >
-              {t("openCurrentAccountPage.gender.female")}
-            </button>
-          </Box>
-        </Box>
-      </Box>
-
-      <Box className={styles.inputGrid2}>
-        <InputField
-          label={t("openCurrentAccountPage.fields.phone")}
-          placeholder={t("openCurrentAccountPage.placeholders.phone")}
-          icon={<PhoneOutlinedIcon />}
-        />
-        <InputField
-          label={t("openCurrentAccountPage.fields.email")}
-          placeholder="example@mail.ru"
-          icon={<MailOutlineIcon />}
-        />
-      </Box>
-    </>
   );
 }
 

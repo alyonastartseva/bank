@@ -152,32 +152,6 @@
   gap: 16px;
 }
 
-.genderToggle {
-  display: flex;
-  background-color: #f9f9fa;
-  border: 1px solid #dcdcdc;
-  border-radius: 12px;
-  height: 48px;
-  overflow: hidden;
-  padding: 4px;
-}
-
-.genderBtn {
-  flex: 1;
-  background: transparent;
-  border: none;
-  color: rgba(0, 0, 0, 0.6);
-  font-size: 14px;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.activeGender {
-  background-color: #2b5bf4;
-  color: #fff;
-  font-weight: 500;
-}
 
 .addressHeader {
   margin-top: 8px;
