@@ -470,7 +470,9 @@
     "tabs": {
       "conditions": "Условия",
       "rates": "Проценты",
-      "deposit": "Пополнение"
+      "deposit": "Пополнение",
+      "withdrawal": "Снятие",
+      "faq": "Частые вопросы"
     },
     "summary": {
       "rateLabel": "Процентная ставка",

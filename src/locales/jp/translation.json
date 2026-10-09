@@ -467,7 +467,9 @@
     "tabs": {
       "conditions": "規定",
       "rates": "金利",
-      "deposit": "入金"
+      "deposit": "入金",
+      "withdrawal": "出金",
+      "faq": "よくある質問"
     },
     "summary": {
       "rateLabel": "金利",
@@ -492,7 +494,7 @@
     "alert": {
       "title": "重要事項",
       "desc": "当行は、公募の規定に従って金利および口座条件を変更する権利を留保します。変更の際は事前にお客様に通知されます。"
-}
+    }
   },
   "loanApplication": {
     "title": "ローンのお申し込み",

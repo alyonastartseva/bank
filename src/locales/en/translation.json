@@ -487,7 +487,9 @@
     "tabs": {
       "conditions": "Terms",
       "rates": "Interest Rates",
-      "deposit": "Top-Up"
+      "deposit": "Top-Up",
+      "withdrawal": "Withdrawal",
+      "faq": "FAQ"
     },
     "summary": {
       "rateLabel": "Interest rate",
@@ -512,7 +514,7 @@
     "alert": {
       "title": "Important to Know",
       "desc": "The bank reserves the right to change interest rates and account terms in accordance with the public offer agreement. Clients will be notified in advance."
-}
+    }
   },
   "loanApplication": {
     "title": "Apply for a Loan",

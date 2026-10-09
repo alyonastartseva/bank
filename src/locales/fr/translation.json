@@ -467,7 +467,9 @@
     "tabs": {
       "conditions": "Conditions",
       "rates": "Taux d'intérêt",
-      "deposit": "Dépôt"
+      "deposit": "Dépôt",
+      "withdrawal": "Retrait",
+      "faq": "FAQ"
     },
     "summary": {
       "rateLabel": "Taux d'intérêt",
@@ -492,7 +494,7 @@
     "alert": {
       "title": "Important à savoir",
       "desc": "La banque se réserve le droit de modifier les taux d'intérêt et les conditions du compte conformément au contrat d'offre publique. Les clients seront informés à l'avance."
-}
+    }
   },
   "loanApplication": {
     "title": "Demande de prêt",

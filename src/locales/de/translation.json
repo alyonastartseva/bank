@@ -466,7 +466,9 @@
     "tabs": {
       "conditions": "Bedingungen",
       "rates": "Zinssätze",
-      "deposit": "Einzahlung"
+      "deposit": "Einzahlung",
+      "withdrawal": "Auszahlung",
+      "faq": "FAQ"
     },
     "summary": {
       "rateLabel": "Zinssatz",
@@ -491,7 +493,7 @@
     "alert": {
       "title": "Wichtig zu wissen",
       "desc": "Die Bank behält sich das Recht vor, Zinssätze und Kontobedingungen gemäß dem öffentlichen Angebot zu ändern. Kunden werden vorab benachrichtigt."
-}
+    }
   },
   "loanApplication": {
     "title": "Kredit beantragen",

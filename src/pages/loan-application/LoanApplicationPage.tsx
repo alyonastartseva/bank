@@ -9,7 +9,6 @@ import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { LoanInfo } from "@/widgets/loan-info/LoanInfo";
 
-
 const LoanApplicationPage = () => {
   const { t } = useTranslation();
   const [loanAmount, setLoanAmount] = useState(10000);
@@ -24,11 +23,7 @@ const LoanApplicationPage = () => {
           <h2 className={styles.topupTitle}> {t("loanApplication.title")}</h2>
           <p className={styles.text}>{t("loanApplication.description")}</p>
         </Box>
-        <LoanAmount
-          currency="USD"
-          value={loanAmount}
-          onChange={setLoanAmount}
-        />
+        <LoanAmount currency="USD" value={loanAmount} onChange={setLoanAmount} />
         <Box className={styles.loanSettings}>
           <LoanTerm value={months} onChange={setMonths} />
           <LoanPaymentType value={paymentType} onChange={setPaymentType} />

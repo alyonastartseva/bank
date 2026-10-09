@@ -49,6 +49,22 @@
   opacity: 0.8;
 }
 
+.moreButtonLink::after {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-left: 8px;
+  -webkit-mask-image: url("@/shared/icons/go-through.svg");
+  mask-image: url("@/shared/icons/go-through.svg");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  mask-size: contain;
+  background-color: var(--color-primary); 
+}
+
 .expandIcon {
   color: var(--color-text-secondary);
 }

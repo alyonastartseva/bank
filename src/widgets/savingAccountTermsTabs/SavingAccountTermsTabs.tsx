@@ -58,7 +58,7 @@ const SavingAccountTermsTabs = ({
             fontSize: "var(--font-md)",
             color: "var(--color-text-primary) !important",
           }}
-          label="Снятие"
+          label={t("savingsConditions.tabs.withdrawal")}
           className={styles.tabItem}
         />
         <Tab
@@ -67,7 +67,7 @@ const SavingAccountTermsTabs = ({
             fontSize: "var(--font-md)",
             color: "var(--color-text-primary) !important",
           }}
-          label="Частые вопросы"
+          label={t("savingsConditions.tabs.faq")}
           className={styles.tabItem}
         />
       </Tabs>

@@ -67,7 +67,6 @@ const SavingAccountTermsSummary = () => {
         sx={{
           borderColor: "var(--color-border-primary)",
           borderWidth: "1px",
-          mx: "64px",
         }}
         aria-hidden="true"
       />

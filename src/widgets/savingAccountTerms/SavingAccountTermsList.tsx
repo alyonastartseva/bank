@@ -8,7 +8,6 @@ import {
   Typography,
 } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import PercentOutlinedIcon from "@mui/icons-material/PercentOutlined";
 import AccountBalanceWalletOutlinedIcon from "@mui/icons-material/AccountBalanceWalletOutlined";
 import CreditCardOutlinedIcon from "@mui/icons-material/CreditCardOutlined";
@@ -145,10 +144,7 @@ const SavingAccountTermsList = ({
                 >
                   {t("savingsConditions.details.more")}
                 </Typography>
-                <ChevronRightIcon
-                  fontSize="small"
-                  sx={{ color: "var(--color-primary)" }}
-                />
+                
               </button>
             )}
           </AccordionSummary>
