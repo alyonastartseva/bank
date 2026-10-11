@@ -16,8 +16,7 @@ import ShieldOutlinedIcon from "@mui/icons-material/ShieldOutlined";
 
 import styles from "./PassportDataPage.module.css";
 import layoutStyles from "@/shared/styles/pageLayout.module.css";
-import {ProfileHeader} from "@/widgets/profile-header/ui/ProfileHeader";
-
+import { ProfileHeader } from "@/widgets/profile-header/ui/ProfileHeader";
 
 interface PassportFormData {
   series: string;
@@ -28,12 +27,11 @@ interface PassportFormData {
   birthPlace: string;
 }
 
-
 export default function PassportDataPage() {
   const navigate = useNavigate();
   const { t } = useTranslation();
 
-    const [formData, setFormData] = useState<PassportFormData>({
+  const [formData, setFormData] = useState<PassportFormData>({
     series: "",
     issueDate: "",
     issuedBy: "",
@@ -54,7 +52,6 @@ export default function PassportDataPage() {
   return (
     <div className={styles.pageContainer}>
       <Box className={layoutStyles.stack}>
-
         <Box className={styles.pageHeader}>
           <IconButton onClick={() => navigate(-1)} className={styles.backButton}>
             <ArrowBackIcon className={styles.arrowBackIcon} />
@@ -111,7 +108,7 @@ export default function PassportDataPage() {
                 icon={<BadgeOutlinedIcon />}
                 maxLength={10}
                 allowOnlyNumbers={true}
-                  value={formData.series}
+                value={formData.series}
                 onChange={handleFieldChange("series")}
               />
               <InputField
@@ -128,7 +125,7 @@ export default function PassportDataPage() {
                 placeholder={t("passportDataPage.placeholders.issuedBy")}
                 icon={<ArticleOutlinedIcon />}
                 maxLength={250}
-                 value={formData.issuedBy}
+                value={formData.issuedBy}
                 onChange={handleFieldChange("issuedBy")}
               />
             </Box>
@@ -149,7 +146,7 @@ export default function PassportDataPage() {
                 icon={<CalendarTodayIcon />}
                 maxLength={10}
                 allowOnlyNumbers={true}
-                  value={formData.expiryDate}
+                value={formData.expiryDate}
                 onChange={handleFieldChange("expiryDate")}
               />
             </Box>
@@ -206,7 +203,7 @@ export default function PassportDataPage() {
                 <ArrowBackIcon fontSize="small" />
                 {t("passportDataPage.button.back")}
               </button>
-             <button className={styles.submitButton} onClick={handleSubmit}>
+              <button className={styles.submitButton} onClick={handleSubmit}>
                 {t("passportDataPage.button.continue")}{" "}
                 <ArrowForwardIcon fontSize="small" />
               </button>
@@ -224,7 +221,7 @@ function InputField({
   icon,
   maxLength,
   allowOnlyNumbers,
-   value,
+  value,
   onChange,
 }: {
   label: string;
@@ -232,10 +229,9 @@ function InputField({
   icon: React.ReactNode;
   maxLength?: number;
   allowOnlyNumbers?: boolean;
-    value: string;
+  value: string;
   onChange: (value: string) => void;
-})
-  {
+}) {
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     let inputValue = e.target.value;
 
@@ -259,7 +255,7 @@ function InputField({
         <Box className={styles.inputIcon}>{icon}</Box>
         <input
           type="text"
-        className={styles.inputElement}
+          className={styles.inputElement}
           placeholder={placeholder}
           maxLength={maxLength}
           value={value}
