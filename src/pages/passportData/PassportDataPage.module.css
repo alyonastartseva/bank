@@ -1,3 +1,47 @@
+:root {
+  --color-text-primary: #000000;
+  --color-text-secondary: rgba(0, 0, 0, 0.6);
+  --color-text-tertiary: rgba(0, 0, 0, 0.5);
+  --color-text-placeholder: rgba(0, 0, 0, 0.3);
+  --color-text-input-icon: rgba(0, 0, 0, 0.4);
+
+  --color-background-page: #f0f2f5;
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f9f9fa;
+  --color-background-item: rgba(0, 0, 0, 0.05);
+
+  --color-border-primary: #c7c6c6;
+  --color-border-secondary: #e0e0e0;
+  --color-border-tertiary: #dcdcdc;
+  --color-border-stepper-line: #c0bfbf;
+
+  --color-accent-primary: #2b5bf4;
+  --color-accent-hover: #1e45c4;
+  --color-accent-light: rgba(43, 91, 244, 0.03);
+  --color-accent-light-hover: rgba(43, 91, 244, 0.08);
+  --color-accent-icon-bg: rgba(43, 91, 244, 0.1);
+
+  --color-white: #fff;
+}
+
+body.dark-theme {
+  --color-text-primary: #e0e0e0;
+  --color-text-secondary: rgba(224, 224, 224, 0.6);
+  --color-text-tertiary: rgba(224, 224, 224, 0.5);
+  --color-text-placeholder: rgba(224, 224, 224, 0.3);
+  --color-text-input-icon: rgba(224, 224, 224, 0.4);
+
+  --color-background-page: #10192a;
+  --color-background-primary: #19273c;
+  --color-background-secondary: #1f304a;
+  --color-background-item: rgba(224, 224, 224, 0.08);
+
+  --color-border-primary: #2f4568;
+  --color-border-secondary: #2f4568;
+  --color-border-tertiary: #2f4568;
+  --color-border-stepper-line: #4a5c7a;
+}
+
 .pageContainer {
   padding: 0;
   display: flex;
@@ -5,6 +49,7 @@
   align-items: flex-start;
   flex: 1;
   width: 100%;
+  background-color: var(--color-background-page);
 }
 
 .pageHeader {
@@ -17,11 +62,11 @@
 .backButton {
   width: 42px;
   height: 42px;
-  background-color: var(--color-item-bg, rgba(0, 0, 0, 0.05));
+  background-color: var(--color-background-item);
 }
 
 .arrowBackIcon {
-  color: var(--color-text-primary, #000000);
+  color: var(--color-text-primary);
   width: 20px;
   height: 20px;
 }
@@ -36,12 +81,12 @@
   font-size: 24px;
   font-weight: 600;
   margin: 0;
-  color: var(--color-text-primary, #000000);
+  color: var(--color-text-primary);
 }
 
 .pageSubtitle {
   font-size: 16px;
-  color: var(--color-text-secondary, rgba(0, 0, 0, 0.6));
+  color: var(--color-text-secondary);
   margin: 0;
   line-height: 1.4;
 }
@@ -59,15 +104,15 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  color: var(--color-text-secondary, rgba(0, 0, 0, 0.6));
+  color: var(--color-text-secondary);
 }
 
 .stepCircle {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background-color: var(--color-item-bg, rgba(0, 0, 0, 0.05));
-  color: var(--color-text-secondary, rgba(0, 0, 0, 0.5));
+  background-color: var(--color-background-item);
+  color: var(--color-text-tertiary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -77,30 +122,30 @@
 
 .activeStep,
 .completedStep {
-  background-color: #2b5bf4;
-  color: #fff;
+  background-color: var(--color-accent-primary);
+  color: var(--color-white);
 }
 
 .stepLabel {
   font-size: 14px;
-  color: var(--color-text-secondary, rgba(0, 0, 0, 0.5));
+  color: var(--color-text-tertiary);
 }
 
 .activeLabel,
 .completedLabel {
-  color: var(--color-text-primary, #000000);
+  color: var(--color-text-primary);
   font-weight: 500;
 }
 
 .stepLine {
   flex-grow: 1;
   height: 1px;
-  background-color: #c0bfbf;
+  background-color: var(--color-border-stepper-line);
   min-width: 20px;
 }
 
 .completedLine {
-  background-color: #2b5bf4;
+  background-color: var(--color-accent-primary);
 }
 
 .layoutSingleColumn {
@@ -110,9 +155,9 @@
 }
 
 .formSection {
-  background-color: #ffffff;
+  background-color: var(--color-background-primary);
   border-radius: 20px;
-  border: 1px solid #c7c6c6;
+  border: 1px solid var(--color-border-primary);
   padding: 32px;
   display: flex;
   flex-direction: column;
@@ -124,7 +169,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #e0e0e0;
+  border-bottom: 1px solid var(--color-border-secondary);
   padding-bottom: 16px;
   margin-bottom: 8px;
 }
@@ -132,16 +177,16 @@
 .formTitle {
   font-size: 18px;
   font-weight: 600;
-  color: var(--color-text-primary, #000000);
+  color: var(--color-text-primary);
   margin: 0;
 }
 
 .stepBadge {
   font-size: 12px;
   padding: 4px 12px;
-  background-color: rgba(0, 0, 0, 0.05);
+  background-color: var(--color-background-item);
   border-radius: 12px;
-  color: var(--color-text-secondary, rgba(0, 0, 0, 0.6));
+  color: var(--color-text-secondary);
 }
 
 .sectionHeader {
@@ -152,7 +197,7 @@
 .sectionTitle {
   font-size: 16px;
   font-weight: 600;
-  color: var(--color-text-primary, #000);
+  color: var(--color-text-primary);
   margin: 0;
 }
 
@@ -172,15 +217,15 @@
 
 .label {
   font-size: 13px;
-  color: var(--color-text-secondary, rgba(104, 98, 98, 0.9));
+  color: var(--color-text-secondary);
   margin-left: 4px;
 }
 
 .inputWrapper {
   display: flex;
   align-items: center;
-  background-color: #f9f9fa;
-  border: 1px solid #dcdcdc;
+  background-color: var(--color-background-secondary);
+  border: 1px solid var(--color-border-tertiary);
   border-radius: 12px;
   padding: 0 16px;
   height: 48px;
@@ -188,11 +233,11 @@
 }
 
 .inputWrapper:focus-within {
-  border-color: #2b5bf4;
+  border-color: var(--color-accent-primary);
 }
 
 .inputIcon {
-  color: rgba(0, 0, 0, 0.4) !important;
+  color: var(--color-text-input-icon) !important;
   margin-right: 12px;
   display: flex;
   align-items: center;
@@ -207,14 +252,14 @@
   flex-grow: 1;
   background: transparent;
   border: none;
-  color: #000000;
+  color: var(--color-text-primary);
   font-size: 14px;
   outline: none;
   width: 100%;
 }
 
 .inputElement::placeholder {
-  color: rgba(0, 0, 0, 0.3);
+  color: var(--color-text-placeholder);
 }
 
 .uploadSectionGrid {
@@ -224,8 +269,8 @@
 }
 
 .uploadZone {
-  border: 1px dashed #2b5bf4;
-  background-color: rgba(43, 91, 244, 0.03);
+  border: 1px dashed var(--color-accent-primary);
+  background-color: var(--color-accent-light);
   border-radius: 12px;
   padding: 24px;
   display: flex;
@@ -236,14 +281,14 @@
 }
 
 .uploadZone:hover {
-  background-color: rgba(43, 91, 244, 0.08);
+  background-color: var(--color-accent-light-hover);
 }
 
 .uploadIconWrapper {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: rgba(43, 91, 244, 0.1);
+  background: var(--color-accent-icon-bg);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -251,25 +296,26 @@
 }
 
 .uploadIcon {
-  color: #2b5bf4;
+  color: var(--color-accent-primary);
 }
 
 .uploadTitle {
   margin: 0 0 4px 0;
   font-size: 14px;
-  color: #000000;
+  color: var(--color-text-primary);
   font-weight: 500;
 }
 
 .uploadSubtitle {
   margin: 0;
   font-size: 12px;
-  color: rgba(0, 0, 0, 0.6);
+  color: var(--color-text-secondary);
+  line-height: 1.4;
 }
 
 .securityBox {
-  background: #f9f9fa;
-  border: 1px solid #c7c6c6;
+  background: var(--color-background-secondary);
+  border: 1px solid var(--color-border-primary);
   border-radius: 12px;
   padding: 20px;
   display: flex;
@@ -278,7 +324,7 @@
 }
 
 .securityIconWrapper {
-  color: #2b5bf4;
+  color: var(--color-accent-primary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -288,14 +334,14 @@
 .securityTitle {
   margin: 0 0 4px 0;
   font-size: 14px;
-  color: #000000;
+  color: var(--color-text-primary);
   font-weight: 600;
 }
 
 .securitySubtitle {
   margin: 0;
   font-size: 12px;
-  color: rgba(0, 0, 0, 0.6);
+  color: var(--color-text-secondary);
   line-height: 1.4;
 }
 
@@ -309,8 +355,8 @@
 
 .backBtnOutline {
   background-color: transparent;
-  color: #000000;
-  border: 1px solid #c7c6c6;
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-primary);
   border-radius: 12px;
   height: 52px;
   font-size: 16px;
@@ -325,12 +371,12 @@
 }
 
 .backBtnOutline:hover {
-  background-color: rgba(0, 0, 0, 0.05);
+  background-color: var(--color-background-item);
 }
 
 .submitButton {
-  background-color: #2b5bf4;
-  color: #fff;
+  background-color: var(--color-accent-primary);
+  color: var(--color-white);
   border: none;
   border-radius: 12px;
   height: 52px;
@@ -346,11 +392,11 @@
 }
 
 .submitButton:hover {
-  background-color: #1e45c4;
+  background-color: var(--color-accent-hover);
 }
 
 .checkIcon {
-  color: #fff;
+  color: var(--color-white);
   font-size: 1rem;
 }
 
