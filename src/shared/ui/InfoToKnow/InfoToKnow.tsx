@@ -1,6 +1,7 @@
 import React from "react";
 import { Stack, Badge, Typography } from "@mui/material";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
+import styles from "./InfoToKnow.module.css";
 
 interface InfoToKnowProps {
   title: string;
@@ -13,55 +14,20 @@ const InfoToKnow = ({ title, description }: InfoToKnowProps) => {
       direction="row"
       spacing="16px"
       alignItems="center"
-      sx={{
-        width: "100%",
-        backgroundColor: "var(--color-item-bg)",
-        border: "1px solid var(--color-border-primary)",
-        borderRadius: "var(--radius-md)",
-        padding: { xs: "16px", md: "24px 32px" },
-        boxSizing: "border-box",
-      }}
+      className={styles.infoContainer}
     >
-      <Badge
-        sx={{
-          width: "54px",
-          height: "54px",
-          backgroundColor: "var(--color-primary)",
-          borderRadius: "50%",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          flexShrink: 0,
-        }}
-      >
+      <Badge className={styles.iconBadge}>
         <InfoOutlinedIcon
-          sx={{
-            width: "25px",
-            height: "25px",
-            color: "#ffffff",
-          }}
+          className={styles.infoIcon}
           aria-hidden="true"
         />
       </Badge>
 
-      <Stack spacing="4px" alignItems="flex-start">
-        <Typography
-          sx={{
-            fontSize: "var(--font-sm)",
-            fontWeight: "600",
-            color: "var(--color-text-primary)",
-          }}
-        >
+      <Stack spacing="4px" alignItems="flex-start" className={styles.textBlock}>
+        <Typography className={styles.infoTitle}>
           {title}
         </Typography>
-        <Typography
-          sx={{
-            color: "var(--color-text-muted)",
-            fontSize: "var(--font-sm)",
-            lineHeight: 1.4,
-            textAlign: "left",
-          }}
-        >
+        <Typography className={styles.infoDescription}>
           {description}
         </Typography>
       </Stack>

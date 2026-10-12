@@ -50,30 +50,16 @@ const TermsSavingsPage = () => {
               <ArrowBackIcon fontSize="small" />
             </button>
           )}
-          <Box sx={{ flexGrow: 1 }}>
+          <Box className={styles.profileHeaderContainer}>
             <ProfileHeader />
           </Box>
         </Stack>
 
         <Stack spacing={0.5} alignItems="flex-start" className={styles.heroBanner}>
-          <Typography
-            sx={{
-              fontSize: "var(--font-lg)",
-              color: "var(--color-text-primary)",
-              fontWeight: "700",
-              textAlign: "left",
-            }}
-          >
+          <Typography className={styles.pageTitle}>
             {t("savingsConditions.title")}
           </Typography>
-          <Typography
-            sx={{
-              fontSize: "var(--font-md)",
-              color: "var(--color-text-muted)",
-              lineHeight: 1.4,
-              textAlign: "left",
-            }}
-          >
+          <Typography className={styles.pageSubtitle}>
             {t("savingsConditions.subtitle")}
           </Typography>
         </Stack>

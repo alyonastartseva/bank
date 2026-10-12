@@ -32,6 +32,8 @@
   border: 1px solid transparent !important;
   transition: all 0.2s ease !important;
   box-sizing: border-box;
+  font-size: var(--font-md) !important;
+  color: var(--color-text-primary) !important;
 }
 
 .tabItem:global(.Mui-selected) {

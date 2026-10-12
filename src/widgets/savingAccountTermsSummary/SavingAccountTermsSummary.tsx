@@ -11,50 +11,20 @@ const SavingAccountTermsSummary = () => {
   return (
     <Stack direction={{ xs: "column", sm: "row" }} className={styles.summaryBlock}>
       <Stack direction="row" alignItems="center" className={styles.summarySection}>
-        <Badge
-          sx={{
-            width: "66px",
-            height: "66px",
-            backgroundColor: "var(--color-primary)",
-            color: "#ffffff",
-            borderRadius: "50%",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            flexShrink: 0,
-          }}
-        >
+        <Badge className={styles.percentBadge}>
           <PercentOutlinedIcon
-            sx={{ width: "38px", height: "38px" }}
+            className={styles.percentIcon}
             aria-hidden="true"
           />
         </Badge>
-        <Stack spacing={0.25} alignItems="flex-start">
-          <Typography
-            sx={{
-              fontSize: "var(--font-md)",
-              fontWeight: "500",
-              color: "var(--color-text-primary)",
-            }}
-          >
+        <Stack spacing={0.25} alignItems="flex-start" className={styles.textBlock}>
+          <Typography className={styles.rateLabel}>
             {t("savingsConditions.summary.rateLabel")}
           </Typography>
-          <Typography
-            sx={{
-              fontSize: "var(--font-lg)",
-              fontWeight: "800",
-              lineHeight: 1.1,
-              color: "var(--color-text-primary)",
-            }}
-          >
+          <Typography className={styles.rateValue}>
             {t("savingsConditions.summary.rateValue")}
           </Typography>
-          <Typography
-            sx={{
-              fontSize: "var(--font-md)",
-              color: "var(--color-text-primary)",
-            }}
-          >
+          <Typography className={styles.ratePeriod}>
             {t("savingsConditions.summary.ratePeriod")}
           </Typography>
         </Stack>
@@ -64,53 +34,21 @@ const SavingAccountTermsSummary = () => {
         orientation="vertical"
         flexItem
         className={styles.summaryDivider}
-        sx={{
-          borderColor: "var(--color-border-primary)",
-          borderWidth: "1px",
-        }}
         aria-hidden="true"
       />
 
       <Stack direction="row" alignItems="center" className={styles.summarySection}>
-        <Badge
-          sx={{
-            width: "54px",
-            height: "54px",
-            backgroundColor: "var(--color-paper-bg)",
-            borderRadius: "50%",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            flexShrink: 0,
-          }}
-        >
+        <Badge className={styles.calendarBadge}>
           <CalendarTodayOutlinedIcon
-            sx={{
-              width: "25px",
-              height: "25px",
-              color: "var(--color-text-primary)",
-            }}
+            className={styles.calendarIcon}
             aria-hidden="true"
           />
         </Badge>
-        <Stack spacing={0.25} alignItems="flex-start">
-          <Typography
-            sx={{
-              fontSize: "var(--font-md)",
-              fontWeight: "400",
-              color: "var(--color-text-primary)",
-            }}
-          >
+        <Stack spacing={0.25} alignItems="flex-start" className={styles.textBlock}>
+          <Typography className={styles.periodLabel}>
             {t("savingsConditions.summary.periodLabel")}
           </Typography>
-          <Typography
-            sx={{
-              fontSize: "var(--font-md)",
-              fontWeight: "800",
-              lineHeight: 1.1,
-              color: "var(--color-text-primary)",
-            }}
-          >
+          <Typography className={styles.periodValue}>
             {t("savingsConditions.summary.periodValue")}
           </Typography>
         </Stack>

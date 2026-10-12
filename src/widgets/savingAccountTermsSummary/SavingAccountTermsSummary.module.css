@@ -28,6 +28,8 @@
   height: 70px;
   flex-shrink: 0;
   margin: 0 auto !important; 
+  border-color: var(--color-border-primary) !important;
+  border-width: 1px !important;
 }
 
 @media (max-width: 600px) {
@@ -48,4 +50,78 @@
     width: 100%;
     justify-content: flex-start;
   }
+}
+
+.summarySection .percentBadge {
+  width: 66px;
+  height: 66px;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.percentBadge .percentIcon {
+  width: 38px;
+  height: 38px;
+}
+
+.summarySection .calendarBadge {
+  width: 54px;
+  height: 54px;
+  background-color: var(--color-paper-bg);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.calendarBadge .calendarIcon {
+  width: 25px;
+  height: 25px;
+  color: var(--color-text-primary);
+}
+
+.textBlock {
+  width: 100%;
+}
+
+.textBlock .rateLabel {
+  font-size: var(--font-md);
+  font-weight: 500;
+  color: var(--color-text-primary);
+  text-align: left;
+}
+
+.textBlock .rateValue {
+  font-size: var(--font-lg);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--color-text-primary);
+  text-align: left;
+}
+
+.textBlock .ratePeriod {
+  font-size: var(--font-md);
+  color: var(--color-text-primary);
+  text-align: left;
+}
+
+.textBlock .periodLabel {
+  font-size: var(--font-md);
+  font-weight: 400;
+  color: var(--color-text-primary);
+  text-align: left;
+}
+
+.textBlock .periodValue {
+  font-size: var(--font-md);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--color-text-primary);
+  text-align: left;
 }

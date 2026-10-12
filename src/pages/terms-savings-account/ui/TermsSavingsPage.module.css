@@ -30,6 +30,21 @@
   background: transparent;
 }
 
+.heroBanner .pageTitle {
+  font-size: var(--font-lg);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  text-align: left;
+}
+
+.heroBanner .pageSubtitle {
+  font-size: var(--font-md);
+  font-weight: 400;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+  text-align: left;
+}
+
 .backButton {
   background: transparent;
   border: none;
@@ -44,4 +59,8 @@
   width: 40px;
   height: 40px;
   flex-shrink: 0;
+}
+
+.profileHeaderContainer {
+  flex-grow: 1;
 }

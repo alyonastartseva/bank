@@ -29,31 +29,31 @@ interface SavingAccountTermsListProps {
 const iconMap: Record<string, React.ReactNode> = {
   rate: (
     <PercentOutlinedIcon
-      sx={{ width: "25px", height: "25px", color: "var(--color-text-primary)" }}
+      className={styles.termIcon}
       aria-hidden="true"
     />
   ),
   "min-amount": (
     <AccountBalanceWalletOutlinedIcon
-      sx={{ width: "25px", height: "25px", color: "var(--color-text-primary)" }}
+      className={styles.termIcon}
       aria-hidden="true"
     />
   ),
   deposit: (
     <CreditCardOutlinedIcon
-      sx={{ width: "25px", height: "25px", color: "var(--color-text-primary)" }}
+      className={styles.termIcon}
       aria-hidden="true"
     />
   ),
   withdrawal: (
     <SyncAltOutlinedIcon
-      sx={{ width: "25px", height: "25px", color: "var(--color-text-primary)" }}
+      className={styles.termIcon}
       aria-hidden="true"
     />
   ),
   insurance: (
     <SecurityOutlinedIcon
-      sx={{ width: "25px", height: "25px", color: "var(--color-text-primary)" }}
+      className={styles.termIcon}
       aria-hidden="true"
     />
   ),
@@ -87,42 +87,21 @@ const SavingAccountTermsList = ({
               direction="row"
               alignItems="center"
               spacing="16px"
-              sx={{ flexGrow: 1 }}
+              className={styles.summaryStack}
             >
-              <Badge
-                sx={{
-                  width: "54px",
-                  height: "54px",
-                  backgroundColor: "var(--color-paper-bg)",
-                  borderRadius: "50%",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  flexShrink: 0,
-                }}
-              >
+              <Badge className={styles.iconBadge}>
                 {iconMap[item.id] || null}
               </Badge>
 
-              <Stack spacing="4px" alignItems="flex-start">
+              <Stack spacing="4px" alignItems="flex-start" className={styles.textBlock}>
                 <Typography
-                  sx={{
-                    fontSize: "var(--font-sm)",
-                    fontWeight: isDesktop ? "600" : "500",
-                    color: "var(--color-text-primary)",
-                  }}
+                  className={styles.termTitle}
+                  style={{ fontWeight: isDesktop ? "600" : "500" }}
                 >
                   {item.title}
                 </Typography>
                 {isDesktop && (
-                  <Typography
-                    sx={{
-                      color: "var(--color-text-muted)",
-                      fontSize: "var(--font-sm)",
-                      lineHeight: 1.4,
-                      textAlign: "left",
-                    }}
-                  >
+                  <Typography className={styles.termDesc}>
                     {item.desc}
                   </Typography>
                 )}
@@ -135,13 +114,7 @@ const SavingAccountTermsList = ({
                 className={styles.moreButtonLink}
                 onClick={(e) => e.stopPropagation()}
               >
-                <Typography
-                  sx={{
-                    fontSize: "var(--font-sm)",
-                    fontWeight: "500",
-                    color: "var(--color-primary)",
-                  }}
-                >
+                <Typography className={styles.moreButtonText}>
                   {t("savingsConditions.details.more")}
                 </Typography>
                 
@@ -151,14 +124,7 @@ const SavingAccountTermsList = ({
 
           {!isDesktop && (
             <AccordionDetails className={styles.accordionDetails}>
-              <Typography
-                sx={{
-                  color: "var(--color-text-muted)",
-                  fontSize: "var(--font-xs)",
-                  lineHeight: 1.45,
-                  textAlign: "left",
-                }}
-              >
+              <Typography className={styles.termDescMobile}>
                 {item.desc}
               </Typography>
             </AccordionDetails>

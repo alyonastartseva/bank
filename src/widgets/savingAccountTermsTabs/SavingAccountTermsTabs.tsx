@@ -27,46 +27,26 @@ const SavingAccountTermsTabs = ({
       >
         <Tab
           component={Typography}
-          sx={{
-            fontSize: "var(--font-md)",
-            color: "var(--color-text-primary) !important",
-          }}
           label={t("savingsConditions.tabs.conditions")}
           className={styles.tabItem}
         />
         <Tab
           component={Typography}
-          sx={{
-            fontSize: "var(--font-md)",
-            color: "var(--color-text-primary) !important",
-          }}
           label={t("savingsConditions.tabs.rates")}
           className={styles.tabItem}
         />
         <Tab
           component={Typography}
-          sx={{
-            fontSize: "var(--font-md)",
-            color: "var(--color-text-primary) !important",
-          }}
           label={t("savingsConditions.tabs.deposit")}
           className={styles.tabItem}
         />
         <Tab
           component={Typography}
-          sx={{
-            fontSize: "var(--font-md)",
-            color: "var(--color-text-primary) !important",
-          }}
           label={t("savingsConditions.tabs.withdrawal")}
           className={styles.tabItem}
         />
         <Tab
           component={Typography}
-          sx={{
-            fontSize: "var(--font-md)",
-            color: "var(--color-text-primary) !important",
-          }}
           label={t("savingsConditions.tabs.faq")}
           className={styles.tabItem}
         />

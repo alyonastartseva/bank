@@ -78,3 +78,54 @@
     padding: 20px 32px !important;
   }
 }
+
+.termIcon {
+  width: 25px !important;
+  height: 25px !important;
+  color: var(--color-text-primary);
+}
+
+.summaryStack {
+  flex-grow: 1 !important;
+}
+
+.summaryStack .iconBadge {
+  width: 54px;
+  height: 54px;
+  background-color: var(--color-paper-bg);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.textBlock {
+  width: 100%;
+}
+
+.textBlock .termTitle {
+  font-size: var(--font-sm);
+  color: var(--color-text-primary);
+  text-align: left;
+}
+
+.textBlock .termDesc {
+  font-size: var(--font-sm);
+  color: var(--color-text-muted);
+  text-align: left;
+  line-height: 1.4;
+}
+
+.accordionDetails .termDescMobile {
+  font-size: var(--font-xs);
+  color: var(--color-text-muted);
+  text-align: left;
+  line-height: 1.45;
+}
+
+.moreButtonLink .moreButtonText {
+  font-size: var(--font-sm);
+  font-weight: 500;
+  color: var(--color-primary);
+}
