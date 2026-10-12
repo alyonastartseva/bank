@@ -16,15 +16,16 @@ interface PassportDataSectionProps {
   onFieldChange: (field: keyof PassportFormData) => (value: string) => void;
 }
 
-export function PassportDataSection({ formData, onFieldChange }: PassportDataSectionProps) {
+export function PassportDataSection({
+  formData,
+  onFieldChange,
+}: PassportDataSectionProps) {
   const { t } = useTranslation();
 
   return (
     <>
       <Box className={styles.sectionHeader}>
-        <h3 className={styles.sectionTitle}>
-          {t("passportDataPage.russianPassport")}
-        </h3>
+        <h3 className={styles.sectionTitle}>{t("passportDataPage.russianPassport")}</h3>
       </Box>
 
       <Box className={styles.inputGrid3}>
@@ -90,7 +91,6 @@ export function PassportDataSection({ formData, onFieldChange }: PassportDataSec
     </>
   );
 }
-
 
 function InputField({
   label,

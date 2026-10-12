@@ -11,9 +11,7 @@ export function UploadSection() {
   return (
     <>
       <Box className={styles.sectionHeader}>
-        <h3 className={styles.sectionTitle}>
-          {t("passportDataPage.upload.title")}
-        </h3>
+        <h3 className={styles.sectionTitle}>{t("passportDataPage.upload.title")}</h3>
       </Box>
 
       <Box className={styles.uploadSectionGrid}>
@@ -22,9 +20,7 @@ export function UploadSection() {
             <CloudUploadOutlinedIcon className={styles.uploadIcon} />
           </Box>
           <Box className={styles.uploadTextWrapper}>
-            <p className={styles.uploadTitle}>
-              {t("passportDataPage.upload.title")}
-            </p>
+            <p className={styles.uploadTitle}>{t("passportDataPage.upload.title")}</p>
             <p className={styles.uploadSubtitle}>
               {t("passportDataPage.upload.subtitle")}
             </p>
@@ -36,9 +32,7 @@ export function UploadSection() {
             <ShieldOutlinedIcon className={styles.securityIcon} />
           </Box>
           <Box className={styles.securityTextWrapper}>
-            <p className={styles.securityTitle}>
-              {t("passportDataPage.security.title")}
-            </p>
+            <p className={styles.securityTitle}>{t("passportDataPage.security.title")}</p>
             <p className={styles.securitySubtitle}>
               {t("passportDataPage.security.subtitle")}
             </p>
