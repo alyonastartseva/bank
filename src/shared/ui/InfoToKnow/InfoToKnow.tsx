@@ -17,19 +17,12 @@ const InfoToKnow = ({ title, description }: InfoToKnowProps) => {
       className={styles.infoContainer}
     >
       <Badge className={styles.iconBadge}>
-        <InfoOutlinedIcon
-          className={styles.infoIcon}
-          aria-hidden="true"
-        />
+        <InfoOutlinedIcon className={styles.infoIcon} aria-hidden="true" />
       </Badge>
 
       <Stack spacing="4px" alignItems="flex-start" className={styles.textBlock}>
-        <Typography className={styles.infoTitle}>
-          {title}
-        </Typography>
-        <Typography className={styles.infoDescription}>
-          {description}
-        </Typography>
+        <Typography className={styles.infoTitle}>{title}</Typography>
+        <Typography className={styles.infoDescription}>{description}</Typography>
       </Stack>
     </Stack>
   );

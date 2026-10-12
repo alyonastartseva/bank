@@ -27,7 +27,7 @@
 .infoContainer .infoIcon {
   width: 25px;
   height: 25px;
-  color: var(--color-primary);
+  color: var(--color-text-primary);
 }
 
 .textBlock {

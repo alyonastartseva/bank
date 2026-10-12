@@ -12,10 +12,7 @@ const SavingAccountTermsSummary = () => {
     <Stack direction={{ xs: "column", sm: "row" }} className={styles.summaryBlock}>
       <Stack direction="row" alignItems="center" className={styles.summarySection}>
         <Badge className={styles.percentBadge}>
-          <PercentOutlinedIcon
-            className={styles.percentIcon}
-            aria-hidden="true"
-          />
+          <PercentOutlinedIcon className={styles.percentIcon} aria-hidden="true" />
         </Badge>
         <Stack spacing={0.25} alignItems="flex-start" className={styles.textBlock}>
           <Typography className={styles.rateLabel}>
@@ -39,10 +36,7 @@ const SavingAccountTermsSummary = () => {
 
       <Stack direction="row" alignItems="center" className={styles.summarySection}>
         <Badge className={styles.calendarBadge}>
-          <CalendarTodayOutlinedIcon
-            className={styles.calendarIcon}
-            aria-hidden="true"
-          />
+          <CalendarTodayOutlinedIcon className={styles.calendarIcon} aria-hidden="true" />
         </Badge>
         <Stack spacing={0.25} alignItems="flex-start" className={styles.textBlock}>
           <Typography className={styles.periodLabel}>

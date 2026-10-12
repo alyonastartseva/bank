@@ -20,14 +20,14 @@
 }
 
 .summarySection:last-of-type {
-  justify-content: flex-start; 
-  padding-left: 64px; 
+  justify-content: flex-start;
+  padding-left: 64px;
 }
 
 .summaryDivider {
   height: 70px;
   flex-shrink: 0;
-  margin: 0 auto !important; 
+  margin: 0 auto !important;
   border-color: var(--color-border-primary) !important;
   border-width: 1px !important;
 }
@@ -56,7 +56,7 @@
   width: 66px;
   height: 66px;
   background-color: var(--color-primary);
-  color: var(--color-primary);
+  color: var(--color-text-primary);
   border-radius: 50%;
   display: flex;
   align-items: center;

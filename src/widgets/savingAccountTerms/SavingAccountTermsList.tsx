@@ -27,36 +27,13 @@ interface SavingAccountTermsListProps {
 }
 
 const iconMap: Record<string, React.ReactNode> = {
-  rate: (
-    <PercentOutlinedIcon
-      className={styles.termIcon}
-      aria-hidden="true"
-    />
-  ),
+  rate: <PercentOutlinedIcon className={styles.termIcon} aria-hidden="true" />,
   "min-amount": (
-    <AccountBalanceWalletOutlinedIcon
-      className={styles.termIcon}
-      aria-hidden="true"
-    />
+    <AccountBalanceWalletOutlinedIcon className={styles.termIcon} aria-hidden="true" />
   ),
-  deposit: (
-    <CreditCardOutlinedIcon
-      className={styles.termIcon}
-      aria-hidden="true"
-    />
-  ),
-  withdrawal: (
-    <SyncAltOutlinedIcon
-      className={styles.termIcon}
-      aria-hidden="true"
-    />
-  ),
-  insurance: (
-    <SecurityOutlinedIcon
-      className={styles.termIcon}
-      aria-hidden="true"
-    />
-  ),
+  deposit: <CreditCardOutlinedIcon className={styles.termIcon} aria-hidden="true" />,
+  withdrawal: <SyncAltOutlinedIcon className={styles.termIcon} aria-hidden="true" />,
+  insurance: <SecurityOutlinedIcon className={styles.termIcon} aria-hidden="true" />,
 };
 
 const SavingAccountTermsList = ({
@@ -89,9 +66,7 @@ const SavingAccountTermsList = ({
               spacing="16px"
               className={styles.summaryStack}
             >
-              <Badge className={styles.iconBadge}>
-                {iconMap[item.id] || null}
-              </Badge>
+              <Badge className={styles.iconBadge}>{iconMap[item.id] || null}</Badge>
 
               <Stack spacing="4px" alignItems="flex-start" className={styles.textBlock}>
                 <Typography
@@ -101,9 +76,7 @@ const SavingAccountTermsList = ({
                   {item.title}
                 </Typography>
                 {isDesktop && (
-                  <Typography className={styles.termDesc}>
-                    {item.desc}
-                  </Typography>
+                  <Typography className={styles.termDesc}>{item.desc}</Typography>
                 )}
               </Stack>
             </Stack>
@@ -117,16 +90,13 @@ const SavingAccountTermsList = ({
                 <Typography className={styles.moreButtonText}>
                   {t("savingsConditions.details.more")}
                 </Typography>
-                
               </button>
             )}
           </AccordionSummary>
 
           {!isDesktop && (
             <AccordionDetails className={styles.accordionDetails}>
-              <Typography className={styles.termDescMobile}>
-                {item.desc}
-              </Typography>
+              <Typography className={styles.termDescMobile}>{item.desc}</Typography>
             </AccordionDetails>
           )}
         </Accordion>
