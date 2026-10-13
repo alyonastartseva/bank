@@ -90,9 +90,7 @@ const router = createBrowserRouter([
       </ProtectedRoute>
     ),
     children: [
-      { path: AppRoutes.REQUEST_MONEY, element: <RequestMoneyPage /> },
       { path: AppRoutes.LOAN_APPLICATION, element: <LoanApplicationPage /> },
-      { path: AppRoutes.TOP_UP, element: <TopUpPage /> },
       { path: AppRoutes.TRANSACTION_DETAILS, element: <TransactionDetails /> },
     ],
   },
@@ -115,6 +113,8 @@ const router = createBrowserRouter([
       { path: AppRoutes.ADD_NEW_CARD, element: <AddNewCardPage /> },
       { path: AppRoutes.SEARCH, element: <SearchPage /> },
       { path: AppRoutes.SEND_MONEY, element: <SendMoneyPage /> },
+      { path: AppRoutes.REQUEST_MONEY, element: <RequestMoneyPage /> },
+      { path: AppRoutes.TOP_UP, element: <TopUpPage /> },
       {
         path: AppRoutes.TRANSFER_BETWEEN_ACCOUNTS,
         element: <TransferBetweenAccountsPage />,
