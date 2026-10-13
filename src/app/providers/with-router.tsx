@@ -27,12 +27,19 @@ import RequestMoneyPage from "@/pages/request-money/RequestMoneyPage";
 import LanguagePage from "@/pages/language/LanguagePage";
 import ChangePasswordPage from "@/pages/change-password/ChangePasswordPage";
 import TermsPage from "@/pages/terms/ui/TermsPage.tsx";
+import TopUpPage from "@/pages/top-up/TopUpPage";
+
 import TransactionDetails from "@/pages/transactionDetails/ui/TransactionDetails";
 import AccountsManagementPage from "@/pages/accounts-management/AccountsManagementPage";
 import CardTransferPage from "@/pages/card-transfer";
 import BankTransferPage from "@/pages/bank-transfer";
 import NotificationsPage from "@/pages/notifications/NotificationsPage";
 import OpenCurrentAccountPage from "@/pages/open-current-account/OpenCurrentAccountPage";
+import LoanApplicationPage from "@/pages/loan-application";
+import OpenAccountPage from "@/pages/open-account/OpenAccountPage";
+import CardPage from "@/pages/card/CardPage.tsx";
+import CardManagementPage from "@/pages/card-management/CardManagementPage.tsx";
+import InternalTransferPage from "@/pages/internal-transfer/InternalTransferPage.tsx";
 
 const router = createBrowserRouter([
   // ========== ПУБЛИЧНЫЕ РОУТЫ (без layout) ==========
@@ -64,6 +71,13 @@ const router = createBrowserRouter([
       { path: AppRoutes.MY_CARDS, element: <MyCardsPage /> },
       { path: AppRoutes.SETTINGS, element: <SettingsPage /> },
       { path: AppRoutes.OPEN_CURRENT_ACCOUNT, element: <OpenCurrentAccountPage /> },
+      { path: AppRoutes.INTERNAL_TRANSFER, element: <InternalTransferPage /> },
+      { path: AppRoutes.OPEN_ACCOUNT, element: <OpenAccountPage /> },
+      {
+        path: AppRoutes.CARD,
+        element: <CardPage />,
+        children: [{ path: "card-management", element: <CardManagementPage /> }],
+      },
     ],
   },
 
@@ -76,6 +90,8 @@ const router = createBrowserRouter([
     ),
     children: [
       { path: AppRoutes.REQUEST_MONEY, element: <RequestMoneyPage /> },
+      { path: AppRoutes.LOAN_APPLICATION, element: <LoanApplicationPage /> },
+      { path: AppRoutes.TOP_UP, element: <TopUpPage /> },
       { path: AppRoutes.TRANSACTION_DETAILS, element: <TransactionDetails /> },
     ],
   },
