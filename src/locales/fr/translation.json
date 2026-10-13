@@ -313,6 +313,64 @@
     "loading": "Chargement...",
     "retry": "Réessayer"
   },
+
+  "openCurrentAccountPage": {
+    "title": "Ouvrir un compte courant",
+    "subtitle": "Veuillez remplir vos données personnelles pour ouvrir un compte courant.\nCela ne prendra pas plus de 5 minutes.",
+    "steps": {
+      "personalData": "Données personnelles",
+      "passportData": "Données du passeport",
+      "confirmation": "Confirmation"
+    },
+    "formTitle": "Données personnelles",
+    "stepBadge": "Étape 1 sur 3",
+    "fields": {
+      "lastName": "Nom",
+      "firstName": "Prénom",
+      "middleName": "Deuxième prénom",
+      "birthDate": "Date de naissance",
+      "gender": "Genre",
+      "phone": "Téléphone portable",
+      "email": "E-mail"
+    },
+    "placeholders": {
+      "lastName": "Entrez votre nom",
+      "firstName": "Entrez votre prénom",
+      "middleName": "Entrez votre deuxième prénom",
+      "birthDate": "JJ.MM.AAAA",
+      "phone": "+33 (___) ___-____",
+      "city": "Entrez la ville",
+      "street": "Entrez la rue",
+      "house": "Entrez le numéro de bâtiment",
+      "building": "Entrez le bâtiment",
+      "apartment": "Entrez l'appartement"
+    },
+    "gender": {
+      "male": "Homme",
+      "female": "Femme"
+    },
+    "address": {
+      "title": "Adresse d'enregistrement",
+      "city": "Ville",
+      "street": "Rue",
+      "house": "Bâtiment",
+      "building": "Bloc",
+      "apartment": "Appartement"
+    },
+    "submitButton": "Suivant",
+    "sidebarTitle": "Vos données sont protégées",
+    "sidebarDesc": "Nous garantissons une confidentialité et une sécurité totales de vos informations."
+  },
+
+  "advantages": {
+    "reliable": {
+      "description": "Les données sont transmises via un canal sécurisé"
+    },
+    "fast": {
+      "description": "Nous respectons les exigences de la réglementation bancaire"
+    },
+    "convenient": {
+      "description": "Nous utilisons des méthodes de cryptage modernes"
   "infoCard": {
     "title": "Informations sur la carte",
     "showDetails": "Afficher les détails",

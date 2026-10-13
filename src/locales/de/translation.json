@@ -312,6 +312,64 @@
     "loading": "Laden...",
     "retry": "Wiederholen"
   },
+
+  "openCurrentAccountPage": {
+    "title": "Girokonto eröffnen",
+    "subtitle": "Bitte geben Sie Ihre persönlichen Daten ein, um ein Girokonto zu eröffnen.\nDies dauert nicht länger als 5 Minuten.",
+    "steps": {
+      "personalData": "Persönliche Daten",
+      "passportData": "Passdaten",
+      "confirmation": "Bestätigung"
+    },
+    "formTitle": "Persönliche Daten",
+    "stepBadge": "Schritt 1 von 3",
+    "fields": {
+      "lastName": "Nachname",
+      "firstName": "Vorname",
+      "middleName": "Mittlerer Name",
+      "birthDate": "Geburtsdatum",
+      "gender": "Geschlecht",
+      "phone": "Handynummer",
+      "email": "E-Mail"
+    },
+    "placeholders": {
+      "lastName": "Nachname eingeben",
+      "firstName": "Vorname eingeben",
+      "middleName": "Mittleren Namen eingeben",
+      "birthDate": "TT.MM.JJJJ",
+      "phone": "+49 (___) ___-____",
+      "city": "Stadt eingeben",
+      "street": "Straße eingeben",
+      "house": "Hausnummer eingeben",
+      "building": "Gebäude eingeben",
+      "apartment": "Wohnung eingeben"
+    },
+    "gender": {
+      "male": "Männlich",
+      "female": "Weiblich"
+    },
+    "address": {
+      "title": "Meldeadresse",
+      "city": "Stadt",
+      "street": "Straße",
+      "house": "Haus",
+      "building": "Gebäude",
+      "apartment": "Wohnung"
+    },
+    "submitButton": "Weiter",
+    "sidebarTitle": "Ihre Daten sind geschützt",
+    "sidebarDesc": "Wir garantieren absolute Vertraulichkeit und Sicherheit Ihrer Informationen."
+  },
+
+  "advantages": {
+    "reliable": {
+      "description": "Daten werden über einen sicheren Kanal übertragen"
+    },
+    "fast": {
+      "description": "Wir erfüllen die Anforderungen der Bankengesetzgebung"
+    },
+    "convenient": {
+      "description": "Wir verwenden moderne Verschlüsselungsmethoden"
   "infoCard": {
     "title": "Informationen zur Karte",
     "showDetails": "Details anzeigen",
