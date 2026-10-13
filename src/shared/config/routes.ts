@@ -10,7 +10,7 @@ export enum AppRoutes {
   MY_CARDS = "/my-cards",
   SETTINGS = "/settings",
   TRANSACTION_HISTORY = "/transaction-history",
-  TOP_UP= "/topup",
+  TOP_UP = "/topup",
   CARD = "/card/:cardId",
   TRANSACTION_DETAILS = "/transaction-history/:id",
   INTERNAL_TRANSFER = "/internal-transfer",
@@ -33,4 +33,7 @@ export enum AppRoutes {
   ACCOUNTS_MANAGEMENT = "/accounts-management",
   CARD_TRANSFER = "/card-transfer",
   BANK_TRANSFER = "/bank-transfer",
+  PHONE_TRANSFER = "/phone-transfer",
+  INFO_CARD = "/info-card",
+  LOAN_APPLICATION = "/loan",
 }

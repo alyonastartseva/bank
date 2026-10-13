@@ -33,7 +33,9 @@ import TransactionDetails from "@/pages/transactionDetails/ui/TransactionDetails
 import AccountsManagementPage from "@/pages/accounts-management/AccountsManagementPage";
 import CardTransferPage from "@/pages/card-transfer";
 import BankTransferPage from "@/pages/bank-transfer";
+import PhoneTransferPage from "@/pages/phone-transfer";
 import NotificationsPage from "@/pages/notifications/NotificationsPage";
+import LoanApplicationPage from "@/pages/loan-application";
 import OpenAccountPage from "@/pages/open-account/OpenAccountPage";
 import CardPage from "@/pages/card/CardPage.tsx";
 import CardManagementPage from "@/pages/card-management/CardManagementPage.tsx";
@@ -116,6 +118,7 @@ const router = createBrowserRouter([
       },
       { path: AppRoutes.CARD_TRANSFER, element: <CardTransferPage /> },
       { path: AppRoutes.BANK_TRANSFER, element: <BankTransferPage /> },
+      { path: AppRoutes.PHONE_TRANSFER, element: <PhoneTransferPage /> },
       { path: AppRoutes.LANGUAGE, element: <LanguagePage /> },
       { path: AppRoutes.CHANGE_PASSWORD, element: <ChangePasswordPage /> },
       { path: AppRoutes.TERMS, element: <TermsPage /> },
