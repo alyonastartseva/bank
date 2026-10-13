@@ -48,7 +48,7 @@ export const formatCurrency = (
   amount: number,
   currency: string,
   // lang: string
-  language: string,
+  language: string
 ): string => {
   if (amount === undefined || amount === null) return "";
 

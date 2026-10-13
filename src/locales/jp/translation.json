@@ -370,7 +370,8 @@
       "description": "銀行業の法規制要件に準拠しています"
     },
     "convenient": {
-      "description": "最新の暗号化方式を採用しています" }
+      "description": "最新の暗号化方式を採用しています"
+    }
   },
   "infoCard": {
     "title": "カード情報",

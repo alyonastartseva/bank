@@ -369,7 +369,8 @@
       "description": "Wir erfüllen die Anforderungen der Bankengesetzgebung"
     },
     "convenient": {
-      "description": "Wir verwenden moderne Verschlüsselungsmethoden" }
+      "description": "Wir verwenden moderne Verschlüsselungsmethoden"
+    }
   },
   "infoCard": {
     "title": "Informationen zur Karte",
