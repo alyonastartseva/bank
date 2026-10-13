@@ -24,7 +24,11 @@ export const TransferAmountField = memo(function TransferAmountField({
     <Box className={styles.cardBlock}>
       <div className={styles.amountHeader}>
         <span className={styles.blockLabel}>{label}</span>
-        <button className={styles.changeCurrencyLink} onClick={onChangeCurrency}>
+        <button
+          type="button"
+          className={styles.changeCurrencyLink}
+          onClick={onChangeCurrency}
+        >
           {changeCurrencyLabel}?
         </button>
       </div>
