@@ -371,6 +371,9 @@
     },
     "convenient": {
       "description": "Nous utilisons des méthodes de cryptage modernes"
+    }
+  },
+
   "infoCard": {
     "title": "Informations sur la carte",
     "showDetails": "Afficher les détails",

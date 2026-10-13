@@ -407,7 +407,8 @@
       "description": "We comply with banking legislation requirements"
     },
     "convenient": {
-      "description": "We use modern encryption methods"
+      "description": "We use modern encryption methods" }
+  },
   "infoCard": {
     "title": "Information about card",
     "showDetails": "show details",
