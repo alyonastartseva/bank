@@ -88,6 +88,7 @@ const router = createBrowserRouter([
       </ProtectedRoute>
     ),
     children: [
+      { path: AppRoutes.LOAN_APPLICATION, element: <LoanApplicationPage /> },
       { path: AppRoutes.TRANSACTION_DETAILS, element: <TransactionDetails /> },
     ],
   },
