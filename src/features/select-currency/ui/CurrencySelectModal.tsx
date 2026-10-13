@@ -66,14 +66,12 @@ function CurrencySelectContent({ selectedCode, onClose, onConfirm }: ContentProp
         className={styles.search}
         value={search}
         onChange={(e) => setSearch(e.target.value)}
-        slotProps={{
-          input: {
+        InputProps={{
             startAdornment: (
               <InputAdornment position="start">
                 <SearchIcon />
               </InputAdornment>
             ),
-          },
         }}
       />
 

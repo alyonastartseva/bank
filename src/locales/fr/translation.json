@@ -57,7 +57,21 @@
     "joined": "Inscrit le {{date}}",
     "cancel": "Annuler",
     "saveChanges": "Enregistrer les modifications",
-    "edit": "Modifier"
+    "edit": "Modifier",
+    "months": [
+      "Janvier",
+      "Février",
+      "Mars",
+      "Avril",
+      "Mai",
+      "Juin",
+      "Juillet",
+      "Août",
+      "Septembre",
+      "Octobre",
+      "Novembre",
+      "Décembre"
+    ]
   },
   "statistics": {
     "title": "Statistiques"
@@ -80,10 +94,28 @@
     "jp": "Japonais",
     "fr": "Français"
   },
+  "country": {
+    "UnitedStates": "États-Unis",
+    "Russia": "Russie",
+    "Sweden": "Suède",
+    "Kazakhstan": "Kazakhstan"
+  },
   "transaction": {
     "title": "Transaction",
     "sellAll": "Tout vendre",
     "empty": "Aucune transaction"
+  },
+  "transactionItem": {
+    "name": {
+      "Money Transfer": "Virement bancaire",
+      "Grocery": "Courses"
+    },
+    "category": {
+      "Entertainment": "Divertissement",
+      "Music": "Musique",
+      "Shopping": "Courses",
+      "Transaction": "Transaction"
+    }
   },
   "transaction-table": {
     "recepient": "Destinataire",
@@ -91,7 +123,40 @@
     "type": "Type",
     "amount": "Montant"
   },
-
+  "transactionLatest": {
+    "title": "Dernières transactions",
+    "seeAll": "Voir tout",
+    "loading": "Chargement...",
+    "empty": "Le champ de transaction est vide",
+    "errorMessage": "Erreur de chargement"
+  },
+  "transactionDetails": {
+    "title": "Détails de la transaction",
+    "status": {
+      "COMPLETED": "Réussi",
+      "FAILED": "Refusé",
+      "PENDING": "En attente"
+    },
+    "category": {
+      "Entertainment": "Divertissement",
+      "Shopping": "Achats",
+      "Transaction": "Virements",
+      "Music": "Musique"
+    },
+    "labels": {
+      "amount": "Montant",
+      "category": "Catégorie",
+      "status": "Statut",
+      "dateTime": "Date et heure",
+      "sourceAccount": "Compte de débit",
+      "commission": "Frais",
+      "authCode": "Code d'autorisation",
+      "merchantLocation": "Emplacement du commerçant",
+      "countryLabel": "Pays",
+      "transactionId": "ID de la transaction",
+      "downloadReceipt": "Télécharger le reçu"
+    }
+  },
   "accountsManagement": {
     "title": "Gestion des comptes",
     "createAccount": "Créer un compte",
@@ -108,7 +173,6 @@
     "statusBlocked": "Bloqué",
     "load": "Télécharger",
     "accountCreated": "Compte créé avec succès!",
-
     "terms": {
       "title": "Conditions générales",
       "firstRule": "L15.1 Merci de visiter notre application Doctor 24×7 et de vous être inscrit en tant que membre.",
@@ -159,7 +223,9 @@
     "monthlyDueBy": "À rembourser avant le",
     "enterAmount": "Entrez le montant",
     "changeCurrency": "Changer de devise ?",
-    "sendMoney": "Envoyer la demande"
+    "sendMoney": "Envoyer la demande",
+    "fillAllFields": "Veuillez remplir tous les champs obligatoires",
+    "requestError": "Échec de l'envoi des données"
   },
   "bankTransfer": {
     "title": "Vers le compte",
@@ -179,7 +245,40 @@
     "withCommission": "Commission incluse",
     "term": "Délai de transfert",
     "termValue": "1-3 jours ouvrés",
-    "transferMoney": "Transférer l'argent"
+    "transferMoney": "Transférer l'argent",
+    "transferError": "Échec du transfert"
+  },
+  "cardTransfer": {
+    "title": "Vers une carte",
+    "fromCard": "Depuis la carte",
+    "available": "Disponible",
+    "cardNumber": "Numéro de carte du destinataire",
+    "recipient": "Destinataire",
+    "recipientPlaceholder": "Le nom s'affichera automatiquement",
+    "commission": "Frais",
+    "free": "Gratuit",
+    "term": "Délai de traitement",
+    "instantly": "Instantanément",
+    "transferMoney": "Transférer l'argent",
+    "requestError": "Échec de l'envoi des données"
+  },
+  "transferBetweenAccounts": {
+    "title": "Entre mes comptes",
+    "history": "Historique des virements",
+    "source": "De",
+    "available": "Disponible",
+    "swapAccounts": "Inverser les comptes",
+    "destination": "Vers",
+    "afterTransfer": "Après le virement",
+    "exchangeRate": "Taux de change",
+    "updated": "Mis à jour il y a 15 secondes",
+    "commission": "Frais",
+    "free": "Gratuit",
+    "recipientGets": "Le destinataire reçoit",
+    "processingTime": "Délai de traitement",
+    "instantly": "Instantanément",
+    "transferButton": "Transférer l'argent",
+    "requestError": "Échec de l'envoi des données"
   },
   "home": {
     "title": "Accueil"
@@ -213,5 +312,187 @@
   "common": {
     "loading": "Chargement...",
     "retry": "Réessayer"
+  },
+  "infoCard": {
+    "title": "Informations sur la carte",
+    "showDetails": "Afficher les détails",
+    "noShowDetails": "Masquer les détails",
+    "typeCard": "Type de carte",
+    "currency": "Devise",
+    "status": "Statut",
+    "available": "Disponible",
+    "ownFunds": "Fonds propres"
+  },
+  "cardSettings": {
+    "title": "Paramètres de la carte",
+    "cardManagement": {
+      "primary": "Gestion de la carte",
+      "secondary": "Blocage, réémission de la carte et plus"
+    }
+  },
+  "openAccountPage": {
+    "title": "Ouvrir un compte",
+    "subtitle": "Choisissez le type de compte adapté et commencez à utiliser\ntoutes les fonctionnalités de notre banque"
+  },
+  "accountOptions": {
+    "current": {
+      "title": "Compte Courant",
+      "description": "Pour les opérations quotidiennes : paiements, virements, achats"
+    },
+    "cumulative": {
+      "title": "Compte d'Épargne",
+      "description": "Économisez avec un taux avantageux et gagnez des revenus"
+    },
+    "deposit": {
+      "title": "Dépôt",
+      "description": "Placez vos fonds à des conditions avantageuses"
+    },
+    "currency": {
+      "title": "Compte en Devises",
+      "description": "Pour les transactions en devises étrangères et le stockage de fonds"
+    },
+    "business": {
+      "title": "Compte pour Entreprises",
+      "description": "Gérez facilement les finances de votre entreprise"
+    }
+  },
+  "copy": "Copier",
+  "copied": "Copié !",
+  "show": "Afficher",
+  "hide": "Masquer",
+  "billingAddress": "Adresse de facturation",
+  "noBillingAddress": "Non spécifiée",
+  "a2a": {
+    "title": "Virement entre comptes",
+    "subtitle": "Effectuez des virements entre vos comptes rapidement et sans frais",
+    "toasts": {
+      "success": "Les fonds ont bien été transférés !",
+      "error": "Une erreur est survenue lors du virement !"
+    },
+    "internalTransfer": {
+      "from": "De",
+      "to": "Vers",
+      "amount": "Montant du virement",
+      "message": "Commentaire",
+      "messageSub": "(facultatif)",
+      "messagePlaceholder": "Par exemple : pour l'épargne"
+    },
+    "available": "Disponible",
+    "transactionSubmit": "Virer",
+    "transactionSubmitting": "Virement en cours...",
+    "fastTransfers": {
+      "title": "Virements rapides",
+      "subtitle": "Vous pouvez effectuer des virements entre vos comptes sans frais, à tout moment."
+    },
+    "account": "Compte",
+    "currentAccount": "Compte courant",
+    "myAccounts": "Mes comptes",
+    "allAccounts": "Tous les comptes",
+    "lastTransactions": "Derniers virements",
+    "all": "Tous",
+    "onAccount": "Sur le compte",
+    "fetchErrors": {
+      "accounts": "Impossible de charger les comptes, veuillez réessayer plus tard",
+      "transactions": "Impossible de charger les virements, veuillez réessayer plus tard"
+    }
+  },
+  "topUp": {
+    "title": "Recharger",
+    "subtitle": "Choisissez un mode de rechargement de la carte et saisissez le montant",
+    "selectCard": "Sélectionnez une carte à recharger",
+    "continue": "Continuer",
+
+    "methods": {
+      "title": "Mode de rechargement",
+      "fromCard": {
+        "primary": "Depuis une autre carte",
+        "secondary": "Crédit instantané"
+      },
+      "fromBankAccount": {
+        "primary": "Depuis un compte bancaire",
+        "secondary": "1 à 2 jours ouvrés"
+      },
+      "cashAtAtm": {
+        "primary": "En espèces au distributeur",
+        "secondary": "Crédit instantané"
+      },
+      "fromAnotherBank": {
+        "primary": "Virement depuis une autre banque",
+        "secondary": "1 à 3 jours ouvrés"
+      }
+    },
+    "amount": {
+      "title": "Montant du rechargement",
+      "enterAmount": "Saisissez le montant",
+      "changeCurrency": "Changer de devise ?",
+      "minimumAmount": "Montant minimum de rechargement"
+    },
+    "cardSwiper": {
+      "ariaLabel": {
+        "left": "Carte précédente",
+        "right": "Carte suivante"
+      }
+    },
+    "cardLimits": {
+      "title": "Limites de la carte",
+      "dailySpending": "Dépenses quotidiennes",
+      "dailyCashWithdrawal": "Retrait d'espèces quotidien",
+      "monthlySpending": "Dépenses mensuelles",
+      "remaining": "Restant",
+      "limit": "Limite"
+    },
+    "advantages": {
+      "reliable": {
+        "title": "Fiable",
+        "description": "Technologies modernes pour protéger vos fonds"
+      },
+      "fast": {
+        "title": "Rapide",
+        "description": "Ouverture de compte - en quelques minutes seulement"
+      },
+      "convenient": {
+        "title": "Pratique",
+        "description": "Gérez vos comptes dans l'application et la version web"
+      }
+    },
+    "supportCard": {
+      "title": "Encore des questions ?",
+      "description": "Nos spécialistes vous aideront à choisir le compte adapté",
+      "linkText": "Contacter le support"
+    }
+  },
+  "loanApplication": {
+    "title": "Demande de prêt",
+    "description": "Renseignez les informations nécessaires pour calculer et demander un prêt",
+    "continue": "Continuer",
+    "calculateAnother": "Calculer une autre option",
+    "amount": {
+      "title": "Montant du prêt",
+      "changeCurrency": "Changer de devise",
+      "availableUpTo": "Disponible jusqu'à"
+    },
+    "paymentType": {
+      "title": "Type de remboursement",
+      "annuity": "Mensualités constantes",
+      "annuityDescription": "Mensualités égales",
+      "differentiated": "Amortissement constant",
+      "differentiatedDescription": "Mensualités dégressives"
+    },
+    "calculation": {
+      "title": "Simulation préliminaire",
+      "monthlyPayment": "Mensualité",
+      "interestRate": "Taux d'intérêt",
+      "perYear": "par an",
+      "overpayment": "Total des intérêts",
+      "totalAmount": "Montant total à rembourser"
+    },
+    "term": {
+      "title": "Durée du prêt",
+      "months_one": "{{count}} mois",
+      "months_other": "{{count}} mois"
+    },
+    "info": {
+      "notice": "Les conditions définitives vous seront communiquées après l'examen de votre demande par la banque"
+    }
   }
 }

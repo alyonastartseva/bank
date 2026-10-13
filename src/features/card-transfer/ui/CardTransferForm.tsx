@@ -12,12 +12,14 @@ import { validateCard } from "@/shared/ui/Input/validators";
 import { TransferCardSelector } from "@/shared/ui/TransferCardSelector";
 import { transferCards, type TransferCard } from "@/shared/constants/transferCards";
 import { TransferOptionRow } from "@/shared/ui/TransferOptionRow";
+import { useDebitMutation } from "@/entities/account/api/account-api";
 
 const iconSx = { fill: "var(--color-text-secondary)", width: 24 };
 
 export const CardTransferForm = () => {
   const { t } = useTranslation();
-
+  const [transferRequest, { isLoading }] = useDebitMutation();
+  const [requestError, setRequestError] = useState<string>("");
   const [selectedCard, setSelectedCard] = useState<TransferCard>(transferCards[0]);
   const [cardNumber, setCardNumber] = useState("");
   const [recipientName, setRecipientName] = useState("");
@@ -33,9 +35,26 @@ export const CardTransferForm = () => {
       setRecipientName("");
     }
   };
+  const handleChange = async (e: React.SyntheticEvent<HTMLFormElement>) => {
+    e.preventDefault();
 
+    try {
+      const idempotencyKey = crypto.randomUUID();
+      await transferRequest({
+        sourceAccountId: selectedCard.id,
+        targetAccountId: cardNumber,
+        amount: 100,
+        currency: "USD",
+        idempotencyKey,
+      }).unwrap();
+      setRequestError("");
+      setCardNumber("");
+    } catch {
+      setRequestError(t(`cardTransfer.requestError`));
+    }
+  };
   return (
-    <>
+    <form onSubmit={handleChange}>
       <div className={styles.contentWrapper}>
         {/* С карты */}
         <TransferCardSelector
@@ -101,7 +120,11 @@ export const CardTransferForm = () => {
         />
       </div>
 
-      <button className={styles.sendButton}>{t("cardTransfer.transferMoney")}</button>
-    </>
+      {requestError && <p className={styles.errorMessage}>{requestError}</p>}
+
+      <button disabled={isLoading} type="submit" className={styles.sendButton}>
+        {t("cardTransfer.transferMoney")}
+      </button>
+    </form>
   );
 };

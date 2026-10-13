@@ -13,16 +13,18 @@ import { TransferOptionRow } from "@/shared/ui/TransferOptionRow";
 import { TransferRecipientReceives } from "@/shared/ui/TransferRecipientReceives";
 import { CurrencySelectModal } from "@/features/select-currency";
 import { TransferAmountField } from "@/shared/ui/TransferAmountField";
+import { useDebitMutation } from "@/entities/account/api/account-api";
 
 const iconSx = { fill: "var(--color-text-secondary)", width: 24 };
 
 export const BankTransferForm = () => {
   const { t } = useTranslation();
-
+  const [bankTransfer, { isLoading }] = useDebitMutation();
+  const [transferError, setTransferError] = useState<string>("");
   const [selectedCard, setSelectedCard] = useState<TransferCard>(transferCards[0]);
   const [amount, setAmount] = useState("36.00");
+  const [isModal, setIsModal] = useState(false);
   const [currency, setCurrency] = useState<CurrencyCode>("USD");
-  const [isCurrencyOpen, setIsCurrencyOpen] = useState(false);
 
   const [bankCountry, setBankCountry] = useState("США");
   const [recipient, setRecipient] = useState("John Smith");
@@ -43,8 +45,37 @@ export const BankTransferForm = () => {
     setAmount(parsed);
   };
 
+  const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    try {
+      const idempotencyKey = crypto.randomUUID();
+      await bankTransfer({
+        sourceAccountId: selectedCard.id,
+        targetAccountId: accountNumber,
+        amount: Number(amount),
+        currency: "USD",
+        idempotencyKey,
+      }).unwrap();
+
+      setTransferError("");
+      setAccountNumber("");
+      setAmount("");
+      setBank("");
+      setBankCountry("");
+      setRecipient("");
+      setSwift("");
+    } catch {
+      setTransferError(t(`bankTransfer.transferError`));
+    }
+  };
+  const handleAddCurrency = (currency: CurrencyCode) => {
+    setCurrency(currency);
+    setIsModal(false);
+  };
+
   return (
-    <>
+    <form onSubmit={handleSubmit}>
       <div className={styles.contentWrapper}>
         {/* Спишется с */}
         <TransferCardSelector
@@ -61,9 +92,18 @@ export const BankTransferForm = () => {
           changeCurrencyLabel={t("bankTransfer.changeCurrency")}
           currency={currency}
           amount={amount}
-          onChangeCurrency={() => setIsCurrencyOpen(true)}
+          onChangeCurrency={() => setIsModal(true)}
           onAmountChange={handleAmountChange}
         />
+
+        {isModal && (
+          <CurrencySelectModal
+            open={isModal}
+            onClose={() => setIsModal(false)}
+            onConfirm={handleAddCurrency}
+            selectedCode={currency}
+          />
+        )}
 
         {/* Реквизиты получателя */}
         <Box className={styles.cardBlock}>
@@ -161,17 +201,11 @@ export const BankTransferForm = () => {
         />
       </div>
 
-      <button className={styles.sendButton}>{t("bankTransfer.transferMoney")}</button>
+      {transferError && <p className={styles.errorMessage}>{transferError}</p>}
 
-      <CurrencySelectModal
-        open={isCurrencyOpen}
-        selectedCode={currency}
-        onClose={() => setIsCurrencyOpen(false)}
-        onConfirm={(code) => {
-          setCurrency(code);
-          setIsCurrencyOpen(false);
-        }}
-      />
-    </>
+      <button disabled={isLoading} type="submit" className={styles.sendButton}>
+        {t("bankTransfer.transferMoney")}
+      </button>
+    </form>
   );
 };
