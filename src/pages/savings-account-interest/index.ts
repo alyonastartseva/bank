@@ -1,1 +1,1 @@
-export {default} from "./SavingAccountInterestPage.tsx"
+export { default } from "./SavingAccountInterestPage.tsx";

@@ -78,12 +78,18 @@
   },
   "data": {
     "title": "Datum",
-    "oct": "Okt",
-    "nov": "Nov",
-    "dec": "Dez",
     "jan": "Jan",
     "feb": "Feb",
-    "mar": "Mär"
+    "mar": "Mär",
+    "apr": "Apr",
+    "may": "Mai",
+    "jun": "Jun",
+    "jul": "Jul",
+    "aug": "Aug",
+    "sep": "Sep",
+    "oct": "Okt",
+    "nov": "Nov",
+    "dec": "Dez"
   },
   "language": {
     "title": "Sprache",
@@ -312,7 +318,6 @@
     "loading": "Laden...",
     "retry": "Wiederholen"
   },
-
   "openCurrentAccountPage": {
     "title": "Girokonto eröffnen",
     "subtitle": "Bitte geben Sie Ihre persönlichen Daten ein, um ein Girokonto zu eröffnen.\nDies dauert nicht länger als 5 Minuten.",
@@ -360,7 +365,6 @@
     "sidebarTitle": "Ihre Daten sind geschützt",
     "sidebarDesc": "Wir garantieren absolute Vertraulichkeit und Sicherheit Ihrer Informationen."
   },
-
   "advantages": {
     "reliable": {
       "description": "Daten werden über einen sicheren Kanal übertragen"
@@ -460,7 +464,6 @@
     "subtitle": "Wählen Sie eine Auflademethode für die Karte und geben Sie den Betrag ein",
     "selectCard": "Wählen Sie eine Karte zum Aufladen",
     "continue": "Weiter",
-
     "methods": {
       "title": "Auflademethode",
       "fromCard": {
@@ -552,6 +555,45 @@
     },
     "info": {
       "notice": "Die endgültigen Konditionen werden Ihnen nach Prüfung Ihres Antrags durch die Bank mitgeteilt"
+    }
+  },
+  "savingsInterest": {
+    "title": "Zinsen auf dem Sparkonto",
+    "subtitle": "Erhalten Sie Zinsen auf Ihr Sparkontoguthaben. Die Zinsen werden täglich berechnet und monatlich auf Ihr Konto ausgezahlt.",
+    "summary": {
+      "rateLabel": "Aktueller Zinssatz",
+      "rateValue": "bis zu 6,5 %",
+      "ratePeriod": "pro Jahr",
+      "accrualLabel": "Zinsberechnung",
+      "accrualValue": "Täglich",
+      "paymentPeriod": "Monatliche Auszahlung"
+    },
+    "chart": {
+      "title": "Entwicklung Ihrer Zinserträge",
+      "period": {
+        "threeMonths": "3 Monate",
+        "sixMonths": "6 Monate",
+        "twelveMonths": "12 Monate"
+      }
+    },
+    "income": {
+      "title": "Voraussichtlicher Zinsertrag",
+      "description": "Bei einem Guthaben von {{amount}} {{currency}} und einem jährlichen Zinssatz von {{rate}}",
+      "period": "pro Monat"
+    },
+    "history": {
+      "title": "Zinsgutschriften",
+      "viewAll": "Alle Zinsgutschriften",
+      "columns": {
+        "date": "Datum",
+        "amount": "Zinsbetrag",
+        "rate": "Zinssatz"
+      }
+    },
+    "info": {
+      "title": "Gut zu wissen",
+      "description": "Die Zinsen werden auf Grundlage des täglichen Kontoguthabens berechnet. Je höher Ihr Guthaben und je länger Sie sparen, desto höher sind Ihre Zinserträge.",
+      "more": "Mehr zu den Konditionen"
     }
   }
 }

@@ -40,7 +40,11 @@ export const TopUpAmount = ({ currency, onCurrencyChange }: TopUpAmountProps) =>
           <div className={styles.amountHeader}>
             <span className={styles.amountLabel}>{t("topUp.amount.enterAmount")}</span>
 
-            <button type="button" className={styles.changeCurrency} onClick={() => setIsCurrencyOpen(true)}>
+            <button
+              type="button"
+              className={styles.changeCurrency}
+              onClick={() => setIsCurrencyOpen(true)}
+            >
               {t("topUp.amount.changeCurrency")}
             </button>
           </div>

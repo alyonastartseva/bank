@@ -77,13 +77,19 @@
     "title": "統計"
   },
   "data": {
-    "title": "Data",
-    "oct": "10月",
-    "nov": "11月",
-    "dec": "12月",
+    "title": "日付",
     "jan": "1月",
     "feb": "2月",
-    "mar": "3月"
+    "mar": "3月",
+    "apr": "4月",
+    "may": "5月",
+    "jun": "6月",
+    "jul": "7月",
+    "aug": "8月",
+    "sep": "9月",
+    "oct": "10月",
+    "nov": "11月",
+    "dec": "12月"
   },
   "language": {
     "title": "言語",
@@ -313,7 +319,6 @@
     "loading": "読み込み中...",
     "retry": "再試行"
   },
-
   "openCurrentAccountPage": {
     "title": "当座口座を開設",
     "subtitle": "当座口座を開設するため、個人情報を入力してください。\n5分程度で完了します。",
@@ -361,7 +366,6 @@
     "sidebarTitle": "お客様の情報は厳重に保護されています",
     "sidebarDesc": "当社はお客様のプライバシーと情報の安全性を完全に保証します。"
   },
-
   "advantages": {
     "reliable": {
       "description": "データは安全な通信経路を通じて送信されます"
@@ -421,7 +425,6 @@
     "subtitle": "カードのチャージ方法を選択し、金額を入力してください",
     "selectCard": "チャージするカードを選択してください",
     "continue": "続ける",
-
     "methods": {
       "title": "チャージ方法",
       "fromCard": {
@@ -553,6 +556,45 @@
     },
     "info": {
       "notice": "正式な融資条件は、銀行によるお申し込みの審査後にご案内いたします"
+    }
+  },
+  "savingsInterest": {
+    "title": "普通預金口座の利息",
+    "subtitle": "預金口座の残高に応じて利息を受け取ることができます。利息は毎日計算され、毎月口座に支払われます。",
+    "summary": {
+      "rateLabel": "現在の金利",
+      "rateValue": "最大6.5%",
+      "ratePeriod": "年利",
+      "accrualLabel": "利息の計算",
+      "accrualValue": "毎日",
+      "paymentPeriod": "毎月支払い"
+    },
+    "chart": {
+      "title": "利息収入の推移",
+      "period": {
+        "threeMonths": "3か月",
+        "sixMonths": "6か月",
+        "twelveMonths": "12か月"
+      }
+    },
+    "income": {
+      "title": "予想利息収入",
+      "description": "預金額 {{amount}} {{currency}}、年利 {{rate}} の場合",
+      "period": "月あたり"
+    },
+    "history": {
+      "title": "利息支払い履歴",
+      "viewAll": "すべての履歴を見る",
+      "columns": {
+        "date": "日付",
+        "amount": "利息額",
+        "rate": "金利"
+      }
+    },
+    "info": {
+      "title": "知っておきたいこと",
+      "description": "利息は毎日の口座残高に基づいて計算されます。預金額が多く、預金期間が長いほど、より多くの利息を受け取ることができます。",
+      "more": "条件について詳しく見る"
     }
   }
 }
