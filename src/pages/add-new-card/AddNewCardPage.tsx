@@ -9,7 +9,7 @@ import layoutStyles from "@/shared/styles/pageLayout.module.css";
 import styles from "./AddNewCardPage.module.css";
 import { useGetMyAccountsQuery } from "@/entities/account/api/account-api";
 import { useIssueCardMutation } from "@/entities/card/api/card-api";
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { mapCardToUi } from "@/entities/card/model/adapters";
 import type { IssueCardResponse } from "@/entities/card/model/types";
 
@@ -25,6 +25,8 @@ const AddNewCardPage = () => {
 
   const [issueCard, { isLoading }] = useIssueCardMutation();
   const [issuedCard, setIssuedCard] = useState<IssueCardResponse | null>(null);
+  const idempotencyKeyRef = useRef(crypto.randomUUID());
+
   const [snackbar, setSnackbar] = useState<{
     open: boolean;
     message: string;
@@ -54,7 +56,7 @@ const AddNewCardPage = () => {
             accountId,
             holderName: data.cardholderName,
           },
-          idempotencyKey: crypto.randomUUID(),
+          idempotencyKey: idempotencyKeyRef.current,
         }).unwrap();
 
         setIssuedCard(result);
