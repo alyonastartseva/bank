@@ -8,6 +8,7 @@ export enum AppRoutes {
   HOME = "/home",
   STATISTICS = "/statistics",
   MY_CARDS = "/my-cards",
+  ACCOUNTS = "/accounts",
   SETTINGS = "/settings",
   TRANSACTION_HISTORY = "/transaction-history",
   TOP_UP = "/topup",

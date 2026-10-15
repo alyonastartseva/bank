@@ -591,5 +591,39 @@
     "info": {
       "notice": "The final terms will be provided after the bank reviews your application"
     }
+  },
+  "accountsPage": {
+    "title": "My accounts",
+    "subtitle": "Manage your accounts, deposits and other products",
+    "accounts": "Accounts",
+    "deposits": "Deposits",
+    "savings": "Savings accounts",
+    "credits": "Credits",
+    "all": "All",
+    "openAccount": "Open account",
+    "openDeposit": "Open deposit",
+    "topUp": "Top up",
+    "transfer": "Transfer",
+    "payment": "Payment:",
+    "actionSubtitles": {
+      "openAccount": "Free and online",
+      "openDeposit": "Favorable terms",
+      "topUp": "Any method",
+      "transfer": "Between your accounts"
+    },
+    "showAll": {
+      "deposits": "All deposits",
+      "savings": "All savings accounts",
+      "credits": "All credits"
+    },
+    "items": {
+      "currentAccount": "Current account",
+      "currencyAccount": "Foreign currency account",
+      "reliableDeposit": "Reliable deposit",
+      "savingsAccount": "Savings account",
+      "consumerCredit": "Consumer loan",
+      "annualRate": "Annual rate",
+      "paymentDate": "until 12.10.2027"
+    }
   }
 }

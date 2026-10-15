@@ -554,5 +554,39 @@
     "info": {
       "notice": "正式な融資条件は、銀行によるお申し込みの審査後にご案内いたします"
     }
+  },
+  "accountsPage": {
+    "title": "マイアカウント",
+    "subtitle": "アカウント、預金、その他の商品を管理します",
+    "accounts": "アカウント",
+    "deposits": "預金",
+    "savings": "貯蓄口座",
+    "credits": "クレジット",
+    "all": "すべて",
+    "openAccount": "口座を開設",
+    "openDeposit": "預金を開設",
+    "topUp": "入金",
+    "transfer": "振込",
+    "payment": "支払い：",
+    "actionSubtitles": {
+      "openAccount": "無料・オンライン",
+      "openDeposit": "お得な条件",
+      "topUp": "あらゆる方法",
+      "transfer": "自分の口座間で振替"
+    },
+    "showAll": {
+      "deposits": "すべての預金",
+      "savings": "すべての貯蓄口座",
+      "credits": "すべてのクレジット"
+    },
+    "items": {
+      "currentAccount": "普通口座",
+      "currencyAccount": "外貨口座",
+      "reliableDeposit": "安心預金",
+      "savingsAccount": "貯蓄口座",
+      "consumerCredit": "消費者ローン",
+      "annualRate": "年利",
+      "paymentDate": "2027年10月12日まで"
+    }
   }
 }
