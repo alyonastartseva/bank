@@ -12,7 +12,6 @@ import styles from "../../PassportDataPage.module.css";
 import type { PassportFormData } from "../../PassportDataPage";
 import { InputField } from "../InputField/InputField";
 
-
 interface PassportDataSectionProps {
   formData: PassportFormData;
   onFieldChange: (field: keyof PassportFormData) => (value: string) => void;
@@ -105,4 +104,3 @@ export function PassportDataSection({
     </>
   );
 }
-
