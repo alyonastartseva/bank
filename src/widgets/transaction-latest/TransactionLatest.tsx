@@ -18,7 +18,6 @@ export const TransactionLatest = () => {
   const transactions = data?.content.map(mapTransaction);
   const navigate = useNavigate();
 
-  const data = transactions.slice(0, TRANSACTION_LIMIT);
   if (isLoading) {
     return (
       <Typography className={styles.notification}>
