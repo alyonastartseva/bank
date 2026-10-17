@@ -1,15 +1,16 @@
-import Container from "@mui/material/Container";
 import {Box, IconButton} from "@mui/material";
 import Typography from "@mui/material/Typography";
 import {useTranslation} from "react-i18next";
 import SavingAccountInterestSummary
   from "@/widgets/savingAccountInterestSummary/savingAccountInterestSummary.tsx";
 import {ProfileHeader} from "@/widgets/profile-header/ui/ProfileHeader.tsx";
-import styles from "./SavingAccountInterest.module.css"
+import styles from "./SavingAccountInterestPage.module.css"
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import {useNavigate} from "react-router-dom";
 import SavingAccountInterestChart
   from "@/widgets/savingAccountInterestChart/SavingAccountInterestChart.tsx";
+import SavingAccountInterestInfo
+  from "@/widgets/savingAccountInterestInfo/SavingAccountInterestInfo.tsx";
 
 function SavingAccountInterestPage() {
 
@@ -41,8 +42,9 @@ function SavingAccountInterestPage() {
 
         <Box className={styles.containerGrid}>
           <SavingAccountInterestChart />
-
+          <SavingAccountInterestInfo />
         </Box>
+
       </Box>
     </Box>
   );

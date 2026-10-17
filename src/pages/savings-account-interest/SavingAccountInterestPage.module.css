@@ -40,3 +40,9 @@
   width: 20px;
   height: 20px;
 }
+
+.containerGrid{
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
