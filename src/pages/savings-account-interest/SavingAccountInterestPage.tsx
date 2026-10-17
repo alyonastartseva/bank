@@ -1,29 +1,50 @@
 import Container from "@mui/material/Container";
-import { Box } from "@mui/material";
+import {Box, IconButton} from "@mui/material";
 import Typography from "@mui/material/Typography";
 import {useTranslation} from "react-i18next";
 import SavingAccountInterestSummary
   from "@/widgets/savingAccountInterestSummary/savingAccountInterestSummary.tsx";
+import {ProfileHeader} from "@/widgets/profile-header/ui/ProfileHeader.tsx";
+import styles from "./SavingAccountInterest.module.css"
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import {useNavigate} from "react-router-dom";
+import SavingAccountInterestChart
+  from "@/widgets/savingAccountInterestChart/SavingAccountInterestChart.tsx";
 
 function SavingAccountInterestPage() {
 
   const { t } = useTranslation();
+  const navigate = useNavigate();
 
   return (
-    <Container maxWidth="sm">
-      <Box>
-        <Typography component="h1" variant="h4">
+    <Box className={styles.container}>
+
+      <Box className={styles.pageHeader}>
+        <IconButton onClick={() => navigate(-1)} className={styles.backBtn}>
+          <ArrowBackIcon className={styles.arrowBackIcon} />
+        </IconButton>
+
+        <ProfileHeader />
+      </Box>
+
+      <Box className={styles.containerTitle}>
+        <Typography component="h1" variant="h4" className={styles.title}>
           {t("savingsInterest.title")}
         </Typography>
-        <Typography component="p" variant="subtitle1">
+        <Typography component="p" variant="subtitle1" className={styles.subTitle}>
           {t("savingsInterest.subtitle")}
         </Typography>
       </Box>
 
       <Box>
         <SavingAccountInterestSummary />
+
+        <Box className={styles.containerGrid}>
+          <SavingAccountInterestChart />
+
+        </Box>
       </Box>
-    </Container>
+    </Box>
   );
 }
 export default SavingAccountInterestPage;

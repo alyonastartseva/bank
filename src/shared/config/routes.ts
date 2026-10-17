@@ -16,6 +16,7 @@ export enum AppRoutes {
   OPEN_CURRENT_ACCOUNT = "/open-current-account",
   INTERNAL_TRANSFER = "/internal-transfer",
   OPEN_ACCOUNT = "/open-account",
+  SAVING_ACCOUNT_INTEREST = "/saving-account-interest",
 
   // Приватные (только Header)
   PROFILE = "/profile",

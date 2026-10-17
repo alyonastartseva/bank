@@ -41,6 +41,7 @@ import OpenAccountPage from "@/pages/open-account/OpenAccountPage";
 import CardPage from "@/pages/card/CardPage.tsx";
 import CardManagementPage from "@/pages/card-management/CardManagementPage.tsx";
 import InternalTransferPage from "@/pages/internal-transfer/InternalTransferPage.tsx";
+import SavingAccountInterestPage from "@/pages/savings-account-interest";
 
 const router = createBrowserRouter([
   // ========== ПУБЛИЧНЫЕ РОУТЫ (без layout) ==========
@@ -74,6 +75,7 @@ const router = createBrowserRouter([
       { path: AppRoutes.OPEN_CURRENT_ACCOUNT, element: <OpenCurrentAccountPage /> },
       { path: AppRoutes.INTERNAL_TRANSFER, element: <InternalTransferPage /> },
       { path: AppRoutes.OPEN_ACCOUNT, element: <OpenAccountPage /> },
+      { path: AppRoutes.SAVING_ACCOUNT_INTEREST, element: <SavingAccountInterestPage />},
       {
         path: AppRoutes.CARD,
         element: <CardPage />,
