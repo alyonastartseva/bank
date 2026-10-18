@@ -1,5 +1,5 @@
 import {Badge, Typography, Divider, Box} from "@mui/material";
-import PercentOutlinedIcon from "@mui/icons-material/PercentOutlined";
+import CurrencyExchangeOutlinedIcon from '@mui/icons-material/CurrencyExchangeOutlined';
 import CalendarTodayOutlinedIcon from "@mui/icons-material/CalendarTodayOutlined";
 import { useTranslation } from "react-i18next";
 import styles from "./savingAccountInterestSummary.module.css";
@@ -11,7 +11,7 @@ const SavingAccountTermsSummary = () => {
     <Box className={styles.summaryBlock}>
       <Box className={styles.summarySection}>
         <Badge className={styles.percentBadge}>
-          <PercentOutlinedIcon className={styles.percentIcon} aria-hidden="true" />
+          <CurrencyExchangeOutlinedIcon className={styles.percentIcon} aria-hidden="true" />
         </Badge>
         <Box className={styles.textBlock}>
           <Typography className={styles.rateLabel}>

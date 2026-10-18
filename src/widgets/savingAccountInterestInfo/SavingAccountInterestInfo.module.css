@@ -33,14 +33,31 @@
   font-size: var(--font-md);
   padding-bottom: 8px;
   font-weight: bold;
+
 }
 
 .containerTitle .subTitle {
-  font-size: var(--font-xs);
+  font-size: var(--font-sm);
   padding-bottom: 8px;
+  font-weight: 400;
 }
 
 .container .infoDivider{
   border-color: var(--color-border-primary);
   margin-top: 16px;
+  margin-bottom: 16px;
+}
+
+.container .titleMoney{
+  font-weight: bold;
+}
+
+.containerUSD .subTitle{
+  font-weight: 400;
+}
+
+.containerUSD{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }

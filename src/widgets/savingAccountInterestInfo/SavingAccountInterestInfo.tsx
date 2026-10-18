@@ -1,8 +1,9 @@
 import {Badge, Box, Divider} from "@mui/material";
 import styles from "./SavingAccountInterestInfo.module.css"
 import {useTranslation} from "react-i18next";
-import PercentOutlinedIcon from "@mui/icons-material/PercentOutlined";
+import CurrencyExchangeOutlinedIcon from '@mui/icons-material/CurrencyExchangeOutlined';
 import Typography from "@mui/material/Typography";
+import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 
 function SavingAccountInterestInfo(){
 
@@ -13,7 +14,7 @@ function SavingAccountInterestInfo(){
 
       <Box className={styles.containerTitle}>
         <Badge className={styles.percentBadge}>
-          <PercentOutlinedIcon className={styles.percentIcon} aria-hidden="true" />
+          <CurrencyExchangeOutlinedIcon className={styles.percentIcon} aria-hidden="true" />
         </Badge>
         <Box>
           <Typography variant="h5" component="p" className={styles.title}>
@@ -32,10 +33,14 @@ function SavingAccountInterestInfo(){
 
       <Box className={styles.containerUSD}>
         <Box>
-          <Typography variant="h3" component="p" className={styles.titleMoney}>
-            +537,50 USD
+          <Typography variant="h4" component="p" className={styles.titleMoney}>
+            + 537,50 USD
+          </Typography>
+          <Typography component="p" className={styles.subTitle}>
+            {t("savingsInterest.income.period")}
           </Typography>
         </Box>
+        <InfoOutlinedIcon />
       </Box>
     </Box>
   )
