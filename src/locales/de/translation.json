@@ -553,5 +553,39 @@
     "info": {
       "notice": "Die endgültigen Konditionen werden Ihnen nach Prüfung Ihres Antrags durch die Bank mitgeteilt"
     }
+  },
+  "accountsPage": {
+    "title": "Meine Konten",
+    "subtitle": "Verwalten Sie Ihre Konten, Einlagen und andere Produkte",
+    "accounts": "Konten",
+    "deposits": "Einlagen",
+    "savings": "Sparkonten",
+    "credits": "Kredite",
+    "all": "Alle",
+    "openAccount": "Konto eröffnen",
+    "openDeposit": "Einlage eröffnen",
+    "topUp": "Aufladen",
+    "transfer": "Überweisen",
+    "payment": "Zahlung:",
+    "actionSubtitles": {
+      "openAccount": "Kostenlos und online",
+      "openDeposit": "Attraktive Konditionen",
+      "topUp": "Auf beliebige Weise",
+      "transfer": "Zwischen Ihren Konten"
+    },
+    "showAll": {
+      "deposits": "Alle Einlagen",
+      "savings": "Alle Sparkonten",
+      "credits": "Alle Kredite"
+    },
+    "items": {
+      "currentAccount": "Girokonto",
+      "currencyAccount": "Fremdwährungskonto",
+      "reliableDeposit": "Zuverlässige Einlage",
+      "savingsAccount": "Sparkonto",
+      "consumerCredit": "Verbraucherkredit",
+      "annualRate": "Jahreszinssatz",
+      "paymentDate": "bis 12.10.2027"
+    }
   }
 }
