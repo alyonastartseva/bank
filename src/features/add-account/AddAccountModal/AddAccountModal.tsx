@@ -108,7 +108,7 @@ export const AddAccountModal: React.FC<AddAccountModalProps> = ({
               onChange={handleTextChange("accountNumber")}
               required
               fullWidth
-              inputProps={{ maxLength: 20, minLength: 20 }}
+              slotProps={{ htmlInput: { maxLength: 20, minLength: 20 } }}
             />
             <TextField
               label="Начальный баланс"

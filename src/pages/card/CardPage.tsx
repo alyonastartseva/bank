@@ -14,7 +14,7 @@ const CardPage = () => {
   }
 
   return (
-    <Stack gap={"24px"}>
+    <Stack sx={{ gap: "24px" }}>
       {isError && (
         <Alert severity={"error"}>something wrong with getting card by cardId</Alert>
       )}

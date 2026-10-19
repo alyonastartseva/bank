@@ -89,16 +89,17 @@ const CardSettings = () => {
               </ListItemAvatar>
               <ListItemText
                 primary={item.primary}
-                primaryTypographyProps={{
-                  sx: { fontSize: "var(--font-sm)" },
-                }}
-
                 secondary={item.secondary}
-                secondaryTypographyProps={{
-                  sx: {
-                    color: "var(--color-text-muted)",
-                    display: { xs: "none", md: "block" },
-                    fontSize: "var(--font-xs)",
+                slotProps={{
+                  primary: {
+                    sx: { fontSize: "var(--font-sm)" },
+                  },
+                  secondary: {
+                    sx: {
+                      color: "var(--color-text-muted)",
+                      display: { xs: "none", md: "block" },
+                      fontSize: "var(--font-xs)",
+                    },
                   },
                 }}
               />

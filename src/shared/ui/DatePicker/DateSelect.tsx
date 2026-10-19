@@ -62,7 +62,7 @@ export const DateSelect = ({ value, onChange, readOnly = false }: DateSelectProp
         onChange={(e) => updateDate("day", e.target.value)}
         sx={getSelectStyles(readOnly)}
         style={{ width: "100%", maxWidth: "150px" }}
-        MenuProps={{ PaperProps: { style: { maxHeight: 300 } } }}
+        MenuProps={{ slotProps: { paper: { style: { maxHeight: 300 } } } }}
       >
         {days.map((item) => (
           <MenuItem key={item} value={item}>
@@ -77,7 +77,7 @@ export const DateSelect = ({ value, onChange, readOnly = false }: DateSelectProp
         onChange={(e) => updateDate("month", e.target.value)}
         sx={getSelectStyles(readOnly)}
         style={{ width: "100%", maxWidth: "150px" }}
-        MenuProps={{ PaperProps: { style: { maxHeight: 300 } } }}
+        MenuProps={{ slotProps: { paper: { style: { maxHeight: 300 } } } }}
       >
         {months.map((item) => (
           <MenuItem key={item} value={item}>
@@ -92,7 +92,7 @@ export const DateSelect = ({ value, onChange, readOnly = false }: DateSelectProp
         onChange={(e) => updateDate("year", e.target.value)}
         sx={getSelectStyles(readOnly)}
         style={{ width: "100%", maxWidth: "150px" }}
-        MenuProps={{ PaperProps: { style: { maxHeight: 300 } } }}
+        MenuProps={{ slotProps: { paper: { style: { maxHeight: 300 } } } }}
       >
         {years.map((item) => (
           <MenuItem key={item} value={item}>

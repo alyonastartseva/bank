@@ -2,10 +2,10 @@ import { Box } from "@mui/material";
 import { useTranslation } from "react-i18next";
 import { InputField } from "@/shared/ui/InputField/InputField";
 
-import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
+import PersonOutlineIcon from "@mui/icons-material/PersonOutlined";
 import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
 import PhoneOutlinedIcon from "@mui/icons-material/PhoneOutlined";
-import MailOutlineIcon from "@mui/icons-material/MailOutline";
+import MailOutlineIcon from "@mui/icons-material/MailOutlined";
 
 import styles from "./PersonalDataSection.module.css";
 
