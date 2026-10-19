@@ -1,3 +1,5 @@
+import type { PaginatedResponse } from "@/entities/account/model/types";
+
 export type CardStatus = "ACTIVE" | "BLOCKED" | "EXPIRED" | "CLOSED";
 export type CardType = "DEBIT" | "CREDIT";
 export type PaymentSystem = "VISA" | "MASTERCARD" | "MIR" | string;
@@ -27,17 +29,7 @@ export interface IssueCardRequest {
   holderName: string;
 }
 
-export interface PageCardResponse {
-  content: CardResponse[];
-  totalPages: number;
-  totalElements: number;
-  numberOfElements: number;
-  first: boolean;
-  last: boolean;
-  size: number;
-  number: number;
-  empty: boolean;
-}
+export type PageCardResponse = PaginatedResponse<CardResponse>;
 
 export interface GetMyCardsQueryParams {
   page?: number;
