@@ -23,7 +23,7 @@ export const ProfileHeader = () => {
         </button>
 
         <Drawer anchor="left" open={isMenuOpen} onClose={() => setIsMenuOpen(false)}>
-          <Navigation  variant="drawer"/>
+          <Navigation variant="drawer" />
         </Drawer>
 
         <img src={avatar} alt="Avatar" className={styles.avatar} />

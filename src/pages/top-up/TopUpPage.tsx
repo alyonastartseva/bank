@@ -17,7 +17,6 @@ const TopUpPage = () => {
 
   return (
     <Container className={styles.pageContainer}>
-
       <Box className={styles.content}>
         <Box className={styles.heading}>
           <p className={styles.text}>{t("topUp.subtitle")}</p>

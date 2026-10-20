@@ -41,7 +41,9 @@
   color: var(--color-text-primary);
   text-align: left;
   cursor: pointer;
-  transition: background-color 0.2s, border-color 0.2s;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
 }
 
 .actionButton:hover,
@@ -152,7 +154,9 @@
   color: var(--color-text-primary);
   text-align: left;
   cursor: pointer;
-  transition: background-color 0.2s, border-color 0.2s;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
 }
 
 .productIcon {
@@ -160,10 +164,18 @@
   height: 38px;
 }
 
-.blue .productIcon { background: #1769e8; }
-.purple .productIcon { background: #7634d7; }
-.green .productIcon { background: #43a85a; }
-.gray .productIcon { background: #68758c; }
+.blue .productIcon {
+  background: #1769e8;
+}
+.purple .productIcon {
+  background: #7634d7;
+}
+.green .productIcon {
+  background: #43a85a;
+}
+.gray .productIcon {
+  background: #68758c;
+}
 
 .productMain {
   min-width: 0;
@@ -177,9 +189,16 @@
   display: block;
 }
 
-.productTitle { font-size: 13px; }
-.productNumber { margin-top: 3px; }
-.productAmount { margin-top: 5px; font-size: 15px; }
+.productTitle {
+  font-size: 13px;
+}
+.productNumber {
+  margin-top: 3px;
+}
+.productAmount {
+  margin-top: 5px;
+  font-size: 15px;
+}
 
 .productExtra {
   display: flex;
@@ -189,34 +208,63 @@
   gap: 4px;
 }
 
-.productExtra strong { font-size: 14px; }
-.payment strong { color: var(--color-text-primary); font-size: 14px; }
-.paymentDate { margin-top: 4px; }
+.productExtra strong {
+  font-size: 14px;
+}
+.payment strong {
+  color: var(--color-text-primary);
+  font-size: 14px;
+}
+.paymentDate {
+  margin-top: 4px;
+}
 
 @media (max-width: 960px) {
-  .actions { grid-template-columns: repeat(2, 1fr); }
+  .actions {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 720px) {
-  .overview { padding-bottom: 72px; }
-  .header h1 { font-size: 22px; }
-  .header p { font-size: 12px; }
-  .actions { gap: 8px; }
+  .overview {
+    padding-bottom: 72px;
+  }
+  .header h1 {
+    font-size: 22px;
+  }
+  .header p {
+    font-size: 12px;
+  }
+  .actions {
+    gap: 8px;
+  }
   .actionButton {
     grid-template-columns: 30px 1fr 10px;
     gap: 7px;
     min-height: 58px;
     padding: 8px;
   }
-  .actionIcon { width: 28px; height: 28px; }
-  .actionTitle { font-size: 11px; }
+  .actionIcon {
+    width: 28px;
+    height: 28px;
+  }
+  .actionTitle {
+    font-size: 11px;
+  }
   .productCard {
     grid-template-columns: 34px 1fr 16px;
     gap: 10px;
     min-height: 68px;
     padding: 10px;
   }
-  .productIcon { width: 32px; height: 32px; }
-  .productAmount { font-size: 13px; }
-  .productExtra { display: none; }
+  .productIcon {
+    width: 32px;
+    height: 32px;
+  }
+  .productAmount {
+    font-size: 13px;
+  }
+  .productExtra {
+    display: none;
+  }
 }

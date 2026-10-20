@@ -520,6 +520,41 @@
       "linkText": "Support kontaktieren"
     }
   },
+  "savingsConditions": {
+    "title": "Bedingungen für das Sparkonto",
+    "subtitle": "Behalten Sie die Bedingungen Ihres Sparkontos schnell und ohne Provisionen im Blick",
+    "tabs": {
+      "conditions": "Bedingungen",
+      "rates": "Zinssätze",
+      "deposit": "Einzahlung",
+      "withdrawal": "Auszahlung",
+      "faq": "FAQ"
+    },
+    "summary": {
+      "rateLabel": "Zinssatz",
+      "rateValue": "bis zu 6,5%",
+      "ratePeriod": "pro Jahr",
+      "periodLabel": "Kontolaufzeit",
+      "periodValue": "Unbefristet"
+    },
+    "details": {
+      "more": "Mehr",
+      "rateTitle": "Zinsberechnung",
+      "rateDesc": "Die Zinsen werden täglich auf den tatsächlichen Saldo am Tagesende berechnet und einmal im Monat ausgezahlt.",
+      "minAmountTitle": "Mindestguthaben",
+      "minAmountDesc": "Es gibt keine Anforderungen an ein Mindestguthaben. Sie können jeden beliebigen Betrag auf dem Konto führen.",
+      "depositTitle": "Kontoeinzahlung",
+      "depositDesc": "Laden Sie Ihr Konto jederzeit kostenlos über die mobile App, das Online-Banking oder Geldautomaten auf.",
+      "withdrawalTitle": "Teilabhebungen",
+      "withdrawalDesc": "Heben Sie Geld ab, wann immer Sie es brauchen. Der historische Zinssatz bleibt vollständig erhalten.",
+      "insuranceTitle": "Einlagensicherung",
+      "insuranceDesc": "Alle Gelder bis zu 1,4 Millionen Rubel sind über die Agentur für Einlagensicherung vollständig versichert."
+    },
+    "alert": {
+      "title": "Wichtig zu wissen",
+      "desc": "Die Bank behält sich das Recht vor, Zinssätze und Kontobedingungen gemäß dem öffentlichen Angebot zu ändern. Kunden werden vorab benachrichtigt."
+    }
+  },
   "loanApplication": {
     "title": "Kredit beantragen",
     "description": "Geben Sie die erforderlichen Informationen ein, um Ihren Kredit zu berechnen und zu beantragen",

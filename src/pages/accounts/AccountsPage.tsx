@@ -21,18 +21,18 @@ const AccountsPage = () => {
 
   const accountItems = useMemo(() => {
     const apiItems = (data?.content ?? [])
-        .filter((account) => account.status === "active")
-        .map((account) => ({
-          id: account.id,
-          titleKey: "accountsPage.items.currentAccount",
-          number: account.accountNumber,
-          amount: account.balance.toLocaleString("ru-RU", {
-            minimumFractionDigits: 2,
-          }),
-          currency: account.currency,
-          color: account.currency === "RUB" ? "purple" : "blue",
-          icon: cardIcon,
-        }));
+      .filter((account) => account.status === "active")
+      .map((account) => ({
+        id: account.id,
+        titleKey: "accountsPage.items.currentAccount",
+        number: account.accountNumber,
+        amount: account.balance.toLocaleString("ru-RU", {
+          minimumFractionDigits: 2,
+        }),
+        currency: account.currency,
+        color: account.currency === "RUB" ? "purple" : "blue",
+        icon: cardIcon,
+      }));
     return apiItems.length ? apiItems : currentAccountItems;
   }, [data]);
 

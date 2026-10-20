@@ -1,1 +1,1 @@
-export {default} from "./LoanApplicationPage";
+export { default } from "./LoanApplicationPage";
