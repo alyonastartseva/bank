@@ -1,0 +1,222 @@
+.overview {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  color: var(--color-text-primary);
+}
+
+.header {
+  margin-bottom: 24px;
+}
+
+.header h1 {
+  margin: 0 0 6px;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.header p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.actionButton {
+  display: grid;
+  grid-template-columns: 34px 1fr 14px;
+  align-items: center;
+  gap: 10px;
+  min-height: 62px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.actionButton:hover,
+.showAllButton:hover,
+.productCard:hover {
+  border-color: var(--color-primary);
+}
+
+.actionIcon,
+.productIcon {
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 600;
+}
+
+.actionIcon {
+  width: 32px;
+  height: 32px;
+}
+
+.actionIcon img,
+.productIcon img {
+  width: 20px;
+  height: 20px;
+}
+
+.actionText {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.actionTitle,
+.actionSubtitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.actionTitle {
+  font-size: 13px;
+}
+
+.actionSubtitle,
+.productNumber,
+.productExtra span,
+.payment,
+.paymentDate {
+  color: var(--color-text-secondary);
+  font-size: 10px;
+}
+
+.actionArrow,
+.arrow {
+  width: 8px;
+  height: 14px;
+  background: url("@/shared/icons/go-through.svg") center / contain no-repeat;
+}
+
+.section {
+  margin-bottom: 24px;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.sectionHeader h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.showAllButton {
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.products {
+  display: grid;
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-border);
+}
+
+.productCard {
+  display: grid;
+  grid-template-columns: 42px 1fr auto 18px;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 76px;
+  padding: 12px 16px;
+  border: 0;
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.productIcon {
+  width: 38px;
+  height: 38px;
+}
+
+.blue .productIcon { background: #1769e8; }
+.purple .productIcon { background: #7634d7; }
+.green .productIcon { background: #43a85a; }
+.gray .productIcon { background: #68758c; }
+
+.productMain {
+  min-width: 0;
+}
+
+.productTitle,
+.productNumber,
+.productAmount,
+.productExtra,
+.productExtra span {
+  display: block;
+}
+
+.productTitle { font-size: 13px; }
+.productNumber { margin-top: 3px; }
+.productAmount { margin-top: 5px; font-size: 15px; }
+
+.productExtra {
+  display: flex;
+  min-width: 150px;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.productExtra strong { font-size: 14px; }
+.payment strong { color: var(--color-text-primary); font-size: 14px; }
+.paymentDate { margin-top: 4px; }
+
+@media (max-width: 960px) {
+  .actions { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 720px) {
+  .overview { padding-bottom: 72px; }
+  .header h1 { font-size: 22px; }
+  .header p { font-size: 12px; }
+  .actions { gap: 8px; }
+  .actionButton {
+    grid-template-columns: 30px 1fr 10px;
+    gap: 7px;
+    min-height: 58px;
+    padding: 8px;
+  }
+  .actionIcon { width: 28px; height: 28px; }
+  .actionTitle { font-size: 11px; }
+  .productCard {
+    grid-template-columns: 34px 1fr 16px;
+    gap: 10px;
+    min-height: 68px;
+    padding: 10px;
+  }
+  .productIcon { width: 32px; height: 32px; }
+  .productAmount { font-size: 13px; }
+  .productExtra { display: none; }
+}

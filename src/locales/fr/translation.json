@@ -590,5 +590,39 @@
     "info": {
       "notice": "Les conditions définitives vous seront communiquées après l'examen de votre demande par la banque"
     }
+  },
+  "accountsPage": {
+    "title": "Mes comptes",
+    "subtitle": "Gérez vos comptes, dépôts et autres produits",
+    "accounts": "Comptes",
+    "deposits": "Dépôts",
+    "savings": "Comptes d'épargne",
+    "credits": "Crédits",
+    "all": "Tous",
+    "openAccount": "Ouvrir un compte",
+    "openDeposit": "Ouvrir un dépôt",
+    "topUp": "Recharger",
+    "transfer": "Virement",
+    "payment": "Paiement :",
+    "actionSubtitles": {
+      "openAccount": "Gratuit et en ligne",
+      "openDeposit": "Conditions avantageuses",
+      "topUp": "Par tous les moyens",
+      "transfer": "Entre vos comptes"
+    },
+    "showAll": {
+      "deposits": "Tous les dépôts",
+      "savings": "Tous les comptes d’épargne",
+      "credits": "Tous les crédits"
+    },
+    "items": {
+      "currentAccount": "Compte courant",
+      "currencyAccount": "Compte en devises",
+      "reliableDeposit": "Dépôt fiable",
+      "savingsAccount": "Compte d’épargne",
+      "consumerCredit": "Crédit à la consommation",
+      "annualRate": "Taux annuel",
+      "paymentDate": "jusqu’au 12.10.2027"
+    }
   }
 }

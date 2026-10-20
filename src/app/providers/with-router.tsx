@@ -31,6 +31,7 @@ import TopUpPage from "@/pages/top-up/TopUpPage";
 
 import TransactionDetails from "@/pages/transactionDetails/ui/TransactionDetails";
 import AccountsManagementPage from "@/pages/accounts-management/AccountsManagementPage";
+import AccountsPage from "@/pages/accounts";
 import CardTransferPage from "@/pages/card-transfer";
 import BankTransferPage from "@/pages/bank-transfer";
 import PhoneTransferPage from "@/pages/phone-transfer";
@@ -71,6 +72,7 @@ const router = createBrowserRouter([
       { path: AppRoutes.HOME, element: <HomePage /> },
       { path: AppRoutes.STATISTICS, element: <StatisticsPage /> },
       { path: AppRoutes.MY_CARDS, element: <MyCardsPage /> },
+      { path: AppRoutes.ACCOUNTS, element: <AccountsPage /> },
       { path: AppRoutes.SETTINGS, element: <SettingsPage /> },
       { path: AppRoutes.OPEN_CURRENT_ACCOUNT, element: <OpenCurrentAccountPage /> },
       { path: AppRoutes.INTERNAL_TRANSFER, element: <InternalTransferPage /> },

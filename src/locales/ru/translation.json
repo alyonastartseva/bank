@@ -610,5 +610,39 @@
     "info": {
       "notice": "Точные условия будут предоставлены после рассмотрения вашей заявки банком"
     }
+  },
+  "accountsPage": {
+    "title": "Мои счета",
+    "subtitle": "Управляйте своими счетами, вкладами и другими продуктами",
+    "accounts": "Счета",
+    "deposits": "Вклады",
+    "savings": "Сберегательные счета",
+    "credits": "Кредиты",
+    "all": "Все",
+    "openAccount": "Открыть счёт",
+    "openDeposit": "Открыть вклад",
+    "topUp": "Пополнить",
+    "transfer": "Перевести",
+    "payment": "Платёж:",
+    "actionSubtitles": {
+      "openAccount": "Бесплатно и онлайн",
+      "openDeposit": "Выгодные условия",
+      "topUp": "Любым способом",
+      "transfer": "Между своими счетами"
+    },
+    "showAll": {
+      "deposits": "Все вклады",
+      "savings": "Все счета",
+      "credits": "Все кредиты"
+    },
+    "items": {
+      "currentAccount": "Текущий счёт",
+      "currencyAccount": "Счёт в валюте",
+      "reliableDeposit": "Вклад «Надёжный»",
+      "savingsAccount": "Накопительный счёт",
+      "consumerCredit": "Потребительский кредит",
+      "annualRate": "Годовая ставка",
+      "paymentDate": "до 12.10.2027"
+    }
   }
 }
