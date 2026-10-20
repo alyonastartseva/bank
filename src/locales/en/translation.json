@@ -300,6 +300,23 @@
     "transferMoney": "Transfer money",
     "transferError": "Transfer failed"
   },
+  "phoneTransfer": {
+    "title": "By phone number",
+    "fromCard": "From card",
+    "available": "Available",
+    "phoneNumber": "Phone number",
+    "recipient": "Recipient",
+    "recipientPlaceholder": "Name will appear automatically",
+    "amount": "Amount",
+    "changeCurrency": "Change currency",
+    "commission": "Commission",
+    "free": "Free",
+    "recipientReceives": "Recipient will receive",
+    "withoutCommission": "Without commission",
+    "term": "Transfer time",
+    "instantly": "Instantly",
+    "transferMoney": "Transfer money"
+  },
   "home": {
     "title": "Home"
   },
@@ -332,6 +349,66 @@
   "common": {
     "loading": "Loading...",
     "retry": "Retry"
+  },
+
+  "openCurrentAccountPage": {
+    "title": "Open a current account",
+    "subtitle": "Please fill in your personal data to open a current account.\nThis will take no more than 5 minutes.",
+    "steps": {
+      "personalData": "Personal data",
+      "passportData": "Passport data",
+      "confirmation": "Confirmation"
+    },
+    "formTitle": "Personal data",
+    "stepBadge": "Step 1 of 3",
+    "fields": {
+      "lastName": "Last name",
+      "firstName": "First name",
+      "middleName": "Middle name",
+      "birthDate": "Date of birth",
+      "gender": "Gender",
+      "phone": "Mobile phone",
+      "email": "Email"
+    },
+    "placeholders": {
+      "lastName": "Enter last name",
+      "firstName": "Enter first name",
+      "middleName": "Enter middle name",
+      "birthDate": "DD.MM.YYYY",
+      "phone": "+1 (___) ___-____",
+      "city": "Enter city",
+      "street": "Enter street",
+      "house": "Enter house",
+      "building": "Enter building",
+      "apartment": "Enter apartment"
+    },
+    "gender": {
+      "male": "Male",
+      "female": "Female"
+    },
+    "address": {
+      "title": "Registration address",
+      "city": "City",
+      "street": "Street",
+      "house": "House",
+      "building": "Building",
+      "apartment": "Apartment"
+    },
+    "submitButton": "Next",
+    "sidebarTitle": "Your data is secure",
+    "sidebarDesc": "We guarantee complete confidentiality and security of your information."
+  },
+
+  "advantages": {
+    "reliable": {
+      "description": "Data is transmitted via a secure channel"
+    },
+    "fast": {
+      "description": "We comply with banking legislation requirements"
+    },
+    "convenient": {
+      "description": "We use modern encryption methods"
+    }
   },
   "infoCard": {
     "title": "Information about card",

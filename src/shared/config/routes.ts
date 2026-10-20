@@ -13,6 +13,7 @@ export enum AppRoutes {
   TOP_UP = "/topup",
   CARD = "/card/:cardId",
   TRANSACTION_DETAILS = "/transaction-history/:id",
+  OPEN_CURRENT_ACCOUNT = "/open-current-account",
   INTERNAL_TRANSFER = "/internal-transfer",
   OPEN_ACCOUNT = "/open-account",
   SAVING_ACCOUNT_TERMS = "/saving-account-terms",
@@ -34,6 +35,7 @@ export enum AppRoutes {
   ACCOUNTS_MANAGEMENT = "/accounts-management",
   CARD_TRANSFER = "/card-transfer",
   BANK_TRANSFER = "/bank-transfer",
+  PHONE_TRANSFER = "/phone-transfer",
   INFO_CARD = "/info-card",
   LOAN_APPLICATION = "/loan",
 }
