@@ -1,0 +1,294 @@
+.pageContainer {
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex: 1;
+  width: 100%;
+}
+
+.pageHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.backButton {
+  width: 42px;
+  height: 42px;
+  background-color: var(--color-item-bg, rgba(255, 255, 255, 0.05));
+}
+
+.arrowBackIcon {
+  color: var(--color-text-primary, #000000);
+  width: 20px;
+  height: 20px;
+}
+
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pageTitle {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0;
+  color: var(--color-text-primary, #000000);
+}
+
+.pageSubtitle {
+  font-size: 16px;
+  color: var(--color-text-secondary, rgba(0, 0, 0, 0.6));
+  margin: 0;
+  line-height: 1.4;
+}
+
+.stepperContainer {
+  display: flex;
+  align-items: center;
+  margin-bottom: 32px;
+  gap: 12px;
+  width: 100%;
+  max-width: 800px;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-secondary, rgba(0, 0, 0, 0.6));
+}
+
+.stepCircle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--color-item-bg, rgba(255, 255, 255, 0.05));
+  color: var(--color-text-secondary, rgba(0, 0, 0, 0.5));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.activeStep {
+  background-color: #2b5bf4;
+  color: #fff;
+}
+
+.stepLabel {
+  font-size: 14px;
+  color: var(--color-text-secondary, rgba(0, 0, 0, 0.5));
+}
+
+.activeLabel {
+  color: var(--color-text-primary, #000000);
+  font-weight: 500;
+}
+
+.stepLine {
+  flex-grow: 1;
+  height: 1px;
+  background-color: #c0bfbf;
+  min-width: 20px;
+}
+
+.layoutGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.formSection {
+  background-color: #ffffff;
+  border-radius: 20px;
+  border: 1px solid #c7c6c6;
+  border-radius: 20px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  flex-grow: 1;
+}
+
+.formHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 16px;
+  margin-bottom: 8px;
+}
+
+.formTitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text-primary, #000000);
+  margin: 0;
+}
+
+.stepBadge {
+  font-size: 12px;
+  padding: 4px 12px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  color: var(--color-text-secondary, rgba(255, 255, 255, 0.6));
+}
+
+.inputGrid3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.inputGrid2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+
+.addressHeader {
+  margin-top: 8px;
+}
+
+.addressTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text-primary, #fff);
+  margin: 0;
+}
+
+.submitButton {
+  background-color: #2b5bf4;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  height: 52px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  transition: background-color 0.2s ease;
+}
+
+.submitButton:hover {
+  background-color: #1e45c4;
+}
+
+.infoSidebar {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.advantagesCard {
+  background-color: var(--color-item-bg);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.advantagesHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.iconBlueBig {
+  color: #2b5bf4;
+  font-size: 32px !important;
+}
+
+.advantagesTitle {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  margin: 0 0 4px 0;
+}
+
+.advantagesDesc {
+  font-size: 14px;
+  color: var(--color-text-secondary, rgba(68, 68, 68, 0.6));
+  line-height: 1.5;
+}
+
+.advantagesList {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.advantageItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.advantagesIconWrapper {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #dfe3eb;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.iconBlue {
+  color: #2b5bf4;
+}
+
+.advantagesItemText {
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.7);
+  margin: 0;
+  line-height: 1.4;
+  margin-top: 6px;
+}
+
+@media (min-width: 900px) {
+  .pageContainer {
+    padding: 32px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .layoutGrid {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    align-items: start;
+  }
+
+  .inputGrid3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .inputGrid2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stepperContainer {
+    max-width: 600px;
+  }
+
+  .desktopOnly {
+    display: block;
+  }
+  .infoSidebar {
+    display: block;
+  }
+}
