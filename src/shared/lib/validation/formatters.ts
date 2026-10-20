@@ -47,7 +47,8 @@ export const formatTime = (value: string, language: string): string => {
 export const formatCurrency = (
   amount: number,
   currency: string,
-  language: string,
+  // lang: string
+  language: string
 ): string => {
   if (amount === undefined || amount === null) return "";
 

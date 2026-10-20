@@ -20,15 +20,16 @@ const ListItemSwitch = ({
     <ListItemButton onClick={onClick}>
       <ListItemIcon sx={{ color: "var(--color-text-primary)" }}>{icon}</ListItemIcon>
       <ListItemText
-        primaryTypographyProps={{
-          sx: { fontSize: "var(--font-sm)" },
-        }}
-
-        secondaryTypographyProps={{
-          sx: {
-            color: "var(--color-text-muted)",
-            display: { xs: "none", md: "block" },
-            fontSize: "var(--font-xs)",
+        slotProps={{
+          primary: {
+            sx: { fontSize: "var(--font-sm)" },
+          },
+          secondary: {
+            sx: {
+              color: "var(--color-text-muted)",
+              display: { xs: "none", md: "block" },
+              fontSize: "var(--font-xs)",
+            },
           },
         }}
         primary={primary}

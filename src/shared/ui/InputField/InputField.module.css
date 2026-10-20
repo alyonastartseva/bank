@@ -1,0 +1,52 @@
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-size: 13px;
+  color: var(--color-text-secondary, rgba(104, 98, 98, 0.7));
+  margin-left: 4px;
+}
+
+.inputWrapper {
+  display: flex;
+  align-items: center;
+  background-color: #f9f9fa;
+  border: 1px solid #dcdcdc;
+  border-radius: 12px;
+  padding: 0 16px;
+  height: 48px;
+  transition: border 0.2s ease;
+}
+
+.inputWrapper:focus-within {
+  border-color: #2b5bf4;
+}
+
+.inputIcon {
+  color: rgba(0, 0, 0, 0.4) !important;
+  margin-right: 12px;
+  display: flex;
+  align-items: center;
+}
+
+.inputIcon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.inputElement {
+  flex-grow: 1;
+  background: transparent;
+  border: none;
+  color: #000000;
+  font-size: 14px;
+  outline: none;
+  width: 100%;
+}
+
+.inputElement::placeholder {
+  color: rgba(0, 0, 0, 0.3);
+}

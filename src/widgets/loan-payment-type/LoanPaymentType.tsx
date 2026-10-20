@@ -26,7 +26,9 @@ export const LoanPaymentType = ({ value, onChange }: LoanPaymentTypeProps) => {
               control={<Radio />}
               label={t("loanApplication.paymentType.annuity")}
             />
-            <p className={styles.secondaryText}>{t("loanApplication.paymentType.annuityDescription")}</p>
+            <p className={styles.secondaryText}>
+              {t("loanApplication.paymentType.annuityDescription")}
+            </p>
           </Box>
 
           <Box className={styles.option}>
@@ -36,7 +38,9 @@ export const LoanPaymentType = ({ value, onChange }: LoanPaymentTypeProps) => {
               control={<Radio />}
               label={t("loanApplication.paymentType.differentiated")}
             />
-            <p className={styles.secondaryText}>{t("loanApplication.paymentType.differentiatedDescription")}</p>
+            <p className={styles.secondaryText}>
+              {t("loanApplication.paymentType.differentiatedDescription")}
+            </p>
           </Box>
         </RadioGroup>
       </Box>
