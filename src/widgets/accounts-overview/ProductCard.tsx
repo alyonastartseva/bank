@@ -32,9 +32,7 @@ export const ProductCard = ({ item, onClick }: ProductCardProps) => {
           {item.rateLabelKey && <span>{t(item.rateLabelKey)}</span>}
           {item.payment && (
             <span className={styles.payment}>
-              <span className={styles.paymentLabel}>
-                {t("accountsPage.payment")}
-              </span>{" "}
+              <span className={styles.paymentLabel}>{t("accountsPage.payment")}</span>{" "}
               <strong>{item.payment}</strong>
             </span>
           )}
