@@ -37,6 +37,7 @@ import NotificationsPage from "@/pages/notifications/NotificationsPage";
 import OpenAccountPage from "@/pages/open-account/OpenAccountPage";
 import CardPage from "@/pages/card/CardPage.tsx";
 import CardManagementPage from "@/pages/card-management/CardManagementPage.tsx";
+import OpenCurrentAccountPage from "@/pages/open-current-account/OpenCurrentAccountPage";
 
 const router = createBrowserRouter([
   // ========== ПУБЛИЧНЫЕ РОУТЫ (без layout) ==========
@@ -68,6 +69,7 @@ const router = createBrowserRouter([
       { path: AppRoutes.MY_CARDS, element: <MyCardsPage /> },
       { path: AppRoutes.SETTINGS, element: <SettingsPage /> },
       { path: AppRoutes.OPEN_ACCOUNT, element: <OpenAccountPage /> },
+      { path: AppRoutes.OPEN_CURRENT_ACCOUNT, element: <OpenCurrentAccountPage /> },
       {
         path: AppRoutes.CARD,
         element: <CardPage />,

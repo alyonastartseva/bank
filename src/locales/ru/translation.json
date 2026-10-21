@@ -316,6 +316,65 @@
   "notifications": {
     "title": "Уведомления"
   },
+
+  "openCurrentAccountPage": {
+    "title": "Открыть текущий счет",
+    "subtitle": "Заполните личные данные для открытия текущего счета.\nЭто займет не более 5 минут.",
+    "steps": {
+      "personalData": "Личные данные",
+      "passportData": "Паспортные данные",
+      "confirmation": "Подтверждение"
+    },
+    "formTitle": "Личные данные",
+    "stepBadge": "Шаг 1 из 3",
+    "fields": {
+      "lastName": "Фамилия",
+      "firstName": "Имя",
+      "middleName": "Отчество",
+      "birthDate": "Дата рождения",
+      "gender": "Пол",
+      "phone": "Мобильный телефон",
+      "email": "Email"
+    },
+    "placeholders": {
+      "lastName": "Введите фамилию",
+      "firstName": "Введите имя",
+      "middleName": "Введите отчество",
+      "birthDate": "ДД.ММ.ГГГГ",
+      "phone": "+7 (___) ___-__-__",
+      "city": "Введите город",
+      "street": "Введите улицу",
+      "house": "Введите дом",
+      "building": "Введите корпус",
+      "apartment": "Введите квартиру"
+    },
+    "gender": {
+      "male": "Мужской",
+      "female": "Женский"
+    },
+    "address": {
+      "title": "Адрес регистрации",
+      "city": "Город",
+      "street": "Улица",
+      "house": "Дом",
+      "building": "Корпус",
+      "apartment": "Квартира"
+    },
+    "submitButton": "Далее",
+    "sidebarTitle": "Ваши данные под защитой",
+    "sidebarDesc": "Мы гарантируем полную конфиденциальность и безопасность вашей информации."
+  },
+
+  "advantages": {
+    "reliable": {
+      "description": "Данные передаются по защищенному каналу"
+    },
+    "fast": {
+      "description": "Соответствуем требованиям банковского законодательства"
+    },
+    "convenient": {
+      "description": "Используем современные методы шифрования"}},
+
   "infoCard": {
     "title": "Информация о карте",
     "showDetails": "Показать реквизиты",
