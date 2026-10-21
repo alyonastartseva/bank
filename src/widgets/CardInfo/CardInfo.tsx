@@ -37,7 +37,7 @@ const CardInfo = ({ card }: ICardInfoProps) => {
         spacing={2}
       >
         <CopyItem title={t("addNewCard.cardNumber")} value={card.maskedPan} />
-        <HiddenItem title={"CVC/CVV"} value={card.cvv || "322"} />
+        <HiddenItem title={"CVC/CVV"} value={"***"} />
         <CopyItem
           title={t("addNewCard.expiryDate")}
           value={`${card.expiryMonth}/${card.expiryYear}`}
