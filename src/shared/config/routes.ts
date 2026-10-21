@@ -15,7 +15,7 @@ export enum AppRoutes {
   TRANSACTION_DETAILS = "/transaction-history/:id",
   OPEN_ACCOUNT = "/open-account",
 
-OPEN_CURRENT_ACCOUNT = "/open-current-account",
+  OPEN_CURRENT_ACCOUNT = "/open-current-account",
 
   // Приватные (только Header)
   PROFILE = "/profile",

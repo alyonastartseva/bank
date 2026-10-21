@@ -205,11 +205,7 @@ export default function OpenCurrentAccountPage() {
         <AccountStepper />
 
         <Box className={styles.layoutGrid}>
-          <Box
-            component="form"
-            onSubmit={handleSubmit}
-            className={styles.formSection}
-          >
+          <Box component="form" onSubmit={handleSubmit} className={styles.formSection}>
             <Box className={styles.formHeader}>
               <h2 className={styles.formTitle}>{t("openCurrentAccountPage.title")}</h2>
               <span className={styles.stepBadge}>
