@@ -11,6 +11,8 @@ import SavingAccountInterestChart
   from "@/widgets/savingAccountInterestChart/SavingAccountInterestChart.tsx";
 import SavingAccountInterestInfo
   from "@/widgets/savingAccountInterestInfo/SavingAccountInterestInfo.tsx";
+import SavingAccountInterestHistory
+  from "@/widgets/savingAccountInterestHistory/savingAccountInterestHistory.tsx";
 
 function SavingAccountInterestPage() {
 
@@ -43,6 +45,7 @@ function SavingAccountInterestPage() {
         <Box className={styles.containerGrid}>
           <SavingAccountInterestChart />
           <SavingAccountInterestInfo />
+          <SavingAccountInterestHistory />
         </Box>
 
       </Box>

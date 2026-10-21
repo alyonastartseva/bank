@@ -77,18 +77,23 @@ function SavingAccountInterestChart() {
           horizontal: true,
         }}
         hideLegend
+        className={styles.chart}
         sx={{
-          "& .MuiMarkElement-root": {
-            r: 4,
+          "& .MuiLineChart-markAnimate": {
+            r: 3,
+            fill: "#0085FF"
           },
-          "& .MuiAreaElement-root": {
+
+          "& .MuiLineChart-area": {
             fill: "#0085FF",
-            fillOpacity: 0.2,
+            opacity: 0.2,
           },
+
           "& .MuiChartsGrid-line": {
             stroke: "var(--color-border)",
             strokeWidth: 1,
           },
+
         }}
       />
     </Box>
