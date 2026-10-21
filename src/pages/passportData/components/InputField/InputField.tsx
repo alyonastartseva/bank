@@ -1,6 +1,6 @@
 import React from "react";
-import { Box } from "@mui/material"; // Возможно, понадобится импортировать Box, если он используется в стилях
-import styles from "../../PassportDataPage.module.css"; // Путь к стилям должен быть корректным относительно этого файла
+import { Box } from "@mui/material";
+import styles from "../../PassportDataPage.module.css";
 
 interface InputFieldProps {
   label: string;
