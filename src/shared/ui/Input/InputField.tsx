@@ -77,17 +77,19 @@ export const InputField: React.FC<InputFieldProps> = ({
       type={type}
       inputMode={inputMode}
       {...cleanRest}
-      InputProps={{
-        readOnly,
-        startAdornment: startAdornment && (
-          <InputAdornment position="start">{startAdornment}</InputAdornment>
-        ),
-        endAdornment: endAdornment && (
-          <InputAdornment position="end">{endAdornment}</InputAdornment>
-        ),
-      }}
-      inputProps={{
-        maxLength,
+      slotProps={{
+        input: {
+          readOnly,
+          startAdornment: startAdornment && (
+            <InputAdornment position="start">{startAdornment}</InputAdornment>
+          ),
+          endAdornment: endAdornment && (
+            <InputAdornment position="end">{endAdornment}</InputAdornment>
+          ),
+        },
+        htmlInput: {
+          maxLength,
+        },
       }}
     />
   );

@@ -10,7 +10,7 @@ const CardManagementPage = () => {
 
   return (
     <>
-      <Stack gap={"28px"}>
+      <Stack sx={{ gap: "28px" }}>
         <CardManagementSwitches />
         <CardInfo card={cardData} />
       </Stack>

@@ -523,6 +523,41 @@
       "linkText": "Support kontaktieren"
     }
   },
+  "savingsConditions": {
+    "title": "Bedingungen für das Sparkonto",
+    "subtitle": "Behalten Sie die Bedingungen Ihres Sparkontos schnell und ohne Provisionen im Blick",
+    "tabs": {
+      "conditions": "Bedingungen",
+      "rates": "Zinssätze",
+      "deposit": "Einzahlung",
+      "withdrawal": "Auszahlung",
+      "faq": "FAQ"
+    },
+    "summary": {
+      "rateLabel": "Zinssatz",
+      "rateValue": "bis zu 6,5%",
+      "ratePeriod": "pro Jahr",
+      "periodLabel": "Kontolaufzeit",
+      "periodValue": "Unbefristet"
+    },
+    "details": {
+      "more": "Mehr",
+      "rateTitle": "Zinsberechnung",
+      "rateDesc": "Die Zinsen werden täglich auf den tatsächlichen Saldo am Tagesende berechnet und einmal im Monat ausgezahlt.",
+      "minAmountTitle": "Mindestguthaben",
+      "minAmountDesc": "Es gibt keine Anforderungen an ein Mindestguthaben. Sie können jeden beliebigen Betrag auf dem Konto führen.",
+      "depositTitle": "Kontoeinzahlung",
+      "depositDesc": "Laden Sie Ihr Konto jederzeit kostenlos über die mobile App, das Online-Banking oder Geldautomaten auf.",
+      "withdrawalTitle": "Teilabhebungen",
+      "withdrawalDesc": "Heben Sie Geld ab, wann immer Sie es brauchen. Der historische Zinssatz bleibt vollständig erhalten.",
+      "insuranceTitle": "Einlagensicherung",
+      "insuranceDesc": "Alle Gelder bis zu 1,4 Millionen Rubel sind über die Agentur für Einlagensicherung vollständig versichert."
+    },
+    "alert": {
+      "title": "Wichtig zu wissen",
+      "desc": "Die Bank behält sich das Recht vor, Zinssätze und Kontobedingungen gemäß dem öffentlichen Angebot zu ändern. Kunden werden vorab benachrichtigt."
+    }
+  },
   "loanApplication": {
     "title": "Kredit beantragen",
     "description": "Geben Sie die erforderlichen Informationen ein, um Ihren Kredit zu berechnen und zu beantragen",
@@ -594,6 +629,40 @@
       "title": "Gut zu wissen",
       "description": "Die Zinsen werden auf Grundlage des täglichen Kontoguthabens berechnet. Je höher Ihr Guthaben und je länger Sie sparen, desto höher sind Ihre Zinserträge.",
       "more": "Mehr zu den Konditionen"
+    }
+  },
+  "accountsPage": {
+    "title": "Meine Konten",
+    "subtitle": "Verwalten Sie Ihre Konten, Einlagen und andere Produkte",
+    "accounts": "Konten",
+    "deposits": "Einlagen",
+    "savings": "Sparkonten",
+    "credits": "Kredite",
+    "all": "Alle",
+    "openAccount": "Konto eröffnen",
+    "openDeposit": "Einlage eröffnen",
+    "topUp": "Aufladen",
+    "transfer": "Überweisen",
+    "payment": "Zahlung:",
+    "actionSubtitles": {
+      "openAccount": "Kostenlos und online",
+      "openDeposit": "Attraktive Konditionen",
+      "topUp": "Auf beliebige Weise",
+      "transfer": "Zwischen Ihren Konten"
+    },
+    "showAll": {
+      "deposits": "Alle Einlagen",
+      "savings": "Alle Sparkonten",
+      "credits": "Alle Kredite"
+    },
+    "items": {
+      "currentAccount": "Girokonto",
+      "currencyAccount": "Fremdwährungskonto",
+      "reliableDeposit": "Zuverlässige Einlage",
+      "savingsAccount": "Sparkonto",
+      "consumerCredit": "Verbraucherkredit",
+      "annualRate": "Jahreszinssatz",
+      "paymentDate": "bis 12.10.2027"
     }
   }
 }
