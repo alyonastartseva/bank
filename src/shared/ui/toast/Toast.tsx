@@ -8,7 +8,7 @@ function Toast() {
   const dispatch = useDispatch();
   const toast = useSelector(selectToast);
 
-  const handleClose = (event?: React.SyntheticEvent | Event, reason?: string) => {
+  const handleClose = (event?: React.SyntheticEvent | Event | null, reason?: string) => {
     if (reason === "clickaway") return;
     dispatch(closeToast());
   };

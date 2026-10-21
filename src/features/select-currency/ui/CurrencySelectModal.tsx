@@ -94,8 +94,10 @@ function CurrencySelectContent({ selectedCode, onClose, onConfirm }: ContentProp
               <ListItemText
                 primary={item.code}
                 secondary={t(item.nameKey)}
-                primaryTypographyProps={{ className: styles.code }}
-                secondaryTypographyProps={{ className: styles.name }}
+                slotProps={{
+                  primary: { className: styles.code },
+                  secondary: { className: styles.name },
+                }}
               />
 
               {isSelected ? (

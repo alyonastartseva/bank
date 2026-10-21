@@ -57,21 +57,7 @@
     "joined": "Присоединился {{date}}",
     "cancel": "Отмена",
     "saveChanges": "Сохранить изменения",
-    "edit": "Редактировать",
-    "months": [
-      "Января",
-      "Февраля",
-      "Марта",
-      "Апреля",
-      "Мая",
-      "Июня",
-      "Июля",
-      "Августа",
-      "Сентября",
-      "Октября",
-      "Ноября",
-      "Декабря"
-    ]
+    "edit": "Редактировать"
   },
   "statistics": {
     "title": "Статистика"
@@ -94,10 +80,28 @@
     "jp": "Японский",
     "fr": "Французский"
   },
+  "country": {
+    "UnitedStates": "Соединённые Штаты",
+    "Russia": "Россия",
+    "Sweden": "Швеция",
+    "Kazakhstan": "Казахстан"
+  },
   "transaction": {
     "title": "Транзакции",
     "sellAll": "Продать всё",
     "empty": "Список транзакций пуст"
+  },
+  "transactionItem": {
+    "name": {
+      "Money Transfer": "Денежный перевод",
+      "Grocery": "Продукты"
+    },
+    "category": {
+      "Entertainment": "Развлечения",
+      "Music": "Музыка",
+      "Shopping": "Покупки",
+      "Transaction": "Переводы"
+    }
   },
   "transaction-table": {
     "recepient": "Получатель",
@@ -111,12 +115,42 @@
     "today": "Сегодня",
     "empty": "Поле транзакций пусто"
   },
+  "transactionLatest": {
+    "title": "Последние операции",
+    "seeAll": "Показать все",
+    "loading": "Загрузка...",
+    "errorMessage": "Ошибка загрузки",
+    "empty": "Список операций пуст"
+  },
+  "transactionDetails": {
+    "title": "Детали операции",
+    "status": {
+      "COMPLETED": "Успешно",
+      "FAILED": "Отклонено",
+      "PENDING": "В обработке"
+    },
+    "category": {
+      "Entertainment": "Развлечения",
+      "Shopping": "Покупки",
+      "Transaction": "Переводы",
+      "Music": "Музыка"
+    },
+    "labels": {
+      "amount": "Сумма",
+      "dateTime": "Дата и время",
+      "category": "Категория",
+      "status": "Статус",
+      "sourceAccount": "Счёт списания",
+      "commission": "Комиссия",
+      "authCode": "Код авторизации",
+      "merchantLocation": "Место проведения",
+      "countryLabel": "Страна",
+      "transactionId": "id Транзакции",
+      "downloadReceipt": "Скачать чек"
+    }
+  },
   "search": {
     "title": "Поиск"
-  },
-  "accounts": {
-    "loadError": "Не удалось загрузить счета",
-    "empty": "У вас пока нет счетов"
   },
   "accountsManagement": {
     "title": "Управление счетами",
@@ -134,7 +168,6 @@
     "statusBlocked": "Заблокирован",
     "load": "Загрузить",
     "accountCreated": "Счет успешно создан!",
-
     "terms": {
       "title": "Условия и положения",
       "firstRule": "L15.1 Благодарим вас за посещение нашего приложения Doctor 24×7 и регистрацию в качестве участника.",
@@ -146,6 +179,11 @@
   "myCards": {
     "title": "Мои карты"
   },
+
+  "openAccount": {
+    "title": "Открыть счет"
+  },
+
   "recentTransactions": {
     "title": "Последние транзакции",
     "viewAll": "Смотреть все"
@@ -195,7 +233,9 @@
     "monthlyDueBy": "Срок возврата до",
     "enterAmount": "Введите сумму",
     "changeCurrency": "Сменить валюту?",
-    "sendMoney": "Отправить запрос"
+    "sendMoney": "Отправить запрос",
+    "fillAllFields": "Пожалуйста, заполните все обязательные поля",
+    "requestError": "Ошибка отправки данных"
   },
   "sendMoney": {
     "title": "Отправить деньги",
@@ -220,7 +260,8 @@
     "recipientGets": "Получатель получит",
     "processingTime": "Срок зачисления",
     "instantly": "Моментально",
-    "transferButton": "Перевести деньги"
+    "transferButton": "Перевести деньги",
+    "requestError": "Ошибка отправки данных"
   },
   "cardTransfer": {
     "title": "На карту",
@@ -233,7 +274,8 @@
     "free": "Бесплатно",
     "term": "Срок зачисления",
     "instantly": "Моментально",
-    "transferMoney": "Перевести деньги"
+    "transferMoney": "Перевести деньги",
+    "requestError": "Ошибка отправки данных"
   },
   "bankTransfer": {
     "title": "На счёт",
@@ -253,6 +295,24 @@
     "withCommission": "С учётом комиссии",
     "term": "Срок зачисления",
     "termValue": "1–3 рабочих дня",
+    "transferMoney": "Перевести деньги",
+    "transferError": "Не удалось совершить перевод"
+  },
+  "phoneTransfer": {
+    "title": "По номеру телефона",
+    "fromCard": "С карты",
+    "available": "Доступно",
+    "phoneNumber": "Номер телефона",
+    "recipient": "Получатель",
+    "recipientPlaceholder": "Имя отобразится автоматически",
+    "amount": "Сумма",
+    "changeCurrency": "Изменить валюту",
+    "commission": "Комиссия",
+    "free": "Бесплатно",
+    "recipientReceives": "Получатель получит",
+    "withoutCommission": "Без комиссии",
+    "term": "Срок зачисления",
+    "instantly": "Моментально",
     "transferMoney": "Перевести деньги"
   },
   "selectCurrency": {
@@ -268,7 +328,6 @@
     "jpy": "Японская иена",
     "cny": "Китайский юань"
   },
-
   "home": {
     "title": "Главная"
   },
@@ -283,5 +342,317 @@
   },
   "notifications": {
     "title": "Уведомления"
+  },
+
+  "openCurrentAccountPage": {
+    "title": "Открыть текущий счет",
+    "subtitle": "Заполните личные данные для открытия текущего счета.\nЭто займет не более 5 минут.",
+    "steps": {
+      "personalData": "Личные данные",
+      "passportData": "Паспортные данные",
+      "confirmation": "Подтверждение"
+    },
+    "formTitle": "Личные данные",
+    "stepBadge": "Шаг 1 из 3",
+    "fields": {
+      "lastName": "Фамилия",
+      "firstName": "Имя",
+      "middleName": "Отчество",
+      "birthDate": "Дата рождения",
+      "gender": "Пол",
+      "phone": "Мобильный телефон",
+      "email": "Email"
+    },
+    "placeholders": {
+      "lastName": "Введите фамилию",
+      "firstName": "Введите имя",
+      "middleName": "Введите отчество",
+      "birthDate": "ДД.ММ.ГГГГ",
+      "phone": "+7 (___) ___-__-__",
+      "city": "Введите город",
+      "street": "Введите улицу",
+      "house": "Введите дом",
+      "building": "Введите корпус",
+      "apartment": "Введите квартиру"
+    },
+    "gender": {
+      "male": "Мужской",
+      "female": "Женский"
+    },
+    "address": {
+      "title": "Адрес регистрации",
+      "city": "Город",
+      "street": "Улица",
+      "house": "Дом",
+      "building": "Корпус",
+      "apartment": "Квартира"
+    },
+    "submitButton": "Далее",
+    "sidebarTitle": "Ваши данные под защитой",
+    "sidebarDesc": "Мы гарантируем полную конфиденциальность и безопасность вашей информации."
+  },
+
+  "advantages": {
+    "reliable": {
+      "description": "Данные передаются по защищенному каналу"
+    },
+    "fast": {
+      "description": "Соответствуем требованиям банковского законодательства"
+    },
+    "convenient": {
+      "description": "Используем современные методы шифрования"
+    }
+  },
+  "infoCard": {
+    "title": "Информация о карте",
+    "showDetails": "Показать реквизиты",
+    "noShowDetails": "Скрыть реквизиты",
+    "typeCard": "Тип карты",
+    "currency": "Валюта",
+    "status": "Статус",
+    "available": "Доступно",
+    "ownFunds": "Собственные средства"
+  },
+  "cardSettings": {
+    "title": "Настройки карты",
+    "cardManagement": {
+      "primary": "Управление картой",
+      "secondary": "Блокировка карты, перевыпуск и другое"
+    }
+  },
+  "openAccountPage": {
+    "title": "Открыть счет",
+    "subtitle": "Выберите подходящий тип счета и начните пользоваться\nвсеми возможностями нашего банка"
+  },
+  "accountOptions": {
+    "current": {
+      "title": "Текущий счет",
+      "description": "Для повседневных операций: платежи, переводы, покупки"
+    },
+    "cumulative": {
+      "title": "Накопительный счет",
+      "description": "Копите с выгодной ставкой и получайте доход"
+    },
+    "deposit": {
+      "title": "Вклад",
+      "description": "Разместите средства на выгодных условиях"
+    },
+    "currency": {
+      "title": "Валютный счет",
+      "description": "Для операций в иностранной валюте и хранения средств"
+    },
+    "business": {
+      "title": "Счет для бизнеса",
+      "description": "Удобное управление финансами вашего бизнеса"
+    }
+  },
+  "copy": "Скопировать",
+  "copied": "Скопировано!",
+  "show": "Показать",
+  "hide": "Скрыть",
+  "billingAddress": "Адрес для выставления счета",
+  "noBillingAddress": "Не указано",
+  "a2a": {
+    "title": "Перевод между счетами",
+    "subtitle": "Переводите деньги между своими счетами быстро и без комиссии",
+    "toasts": {
+      "success": "Средства успешно переведены!",
+      "error": "Произошла ошибка перевода!"
+    },
+    "internalTransfer": {
+      "from": "Откуда",
+      "to": "Куда",
+      "amount": "Сумма перевода",
+      "message": "Комментарий",
+      "messageSub": "(необязательно)",
+      "messagePlaceholder": "Например: на накопления"
+    },
+    "available": "Доступно",
+    "transactionSubmit": "Перевести",
+    "transactionSubmitting": "Переводим...",
+    "fastTransfers": {
+      "title": "Быстрые переводы",
+      "subtitle": "Вы можете перевести деньги между своими счетами без комиссии в любое время."
+    },
+    "account": "Счёт",
+    "currentAccount": "Текущий счёт",
+    "myAccounts": "Мои счета",
+    "allAccounts": "Все счета",
+    "lastTransactions": "Последние переводы",
+    "all": "Все",
+    "onAccount": "На счёт",
+    "fetchErrors": {
+      "accounts": "Ошибка загрузки счетов, попробуйте позже",
+      "transactions": "Ошибка загрузки переводов, попробуйте позже"
+    }
+  },
+  "topUp": {
+    "title": "Пополнить",
+    "subtitle": "Выберите способ пополнения карты и укажите сумму",
+    "selectCard": "Выберите карту для пополнения",
+    "continue": "Продолжить",
+
+    "methods": {
+      "title": "Способ пополнения",
+      "fromCard": {
+        "primary": "С другой карты",
+        "secondary": "Моментальное зачисление"
+      },
+      "fromBankAccount": {
+        "primary": "С банковского счёта",
+        "secondary": "1–2 рабочих дня"
+      },
+      "cashAtAtm": {
+        "primary": "Наличными в банкомате",
+        "secondary": "Моментальное зачисление"
+      },
+      "fromAnotherBank": {
+        "primary": "Переводом из другого банка",
+        "secondary": "1–3 рабочих дня"
+      }
+    },
+    "amount": {
+      "title": "Сумма пополнения",
+      "enterAmount": "Введите сумму",
+      "changeCurrency": "Сменить валюту?",
+      "minimumAmount": "Минимальная сумма пополнения"
+    },
+    "cardSwiper": {
+      "ariaLabel": {
+        "left": "Предыдущая карта",
+        "right": "Следующая карта"
+      }
+    },
+    "cardLimits": {
+      "title": "Лимиты по карте",
+      "dailySpending": "Траты в день",
+      "dailyCashWithdrawal": "Снятие наличных в день",
+      "monthlySpending": "Траты в месяц",
+      "remaining": "Осталось",
+      "limit": "Лимит"
+    },
+    "advantages": {
+      "reliable": {
+        "title": "Надежно",
+        "description": "Современные технологии защиты ваших средств"
+      },
+      "fast": {
+        "title": "Быстро",
+        "description": "Открытие счета — всего несколько минут"
+      },
+      "convenient": {
+        "title": "Удобно",
+        "description": "Управляйте счетами в приложении и веб-версии"
+      }
+    },
+    "supportCard": {
+      "title": "Остались вопросы?",
+      "description": "Наши специалисты помогут вам выбрать подходящий счет",
+      "linkText": "Связаться с поддержкой"
+    }
+  },
+  "savingsConditions": {
+    "title": "Условия накопительного счета",
+    "subtitle": "Прозрачные условия, гибкие настройки и высокий процент на ваши сбережения.",
+    "tabs": {
+      "conditions": "Условия",
+      "rates": "Проценты",
+      "deposit": "Пополнение",
+      "withdrawal": "Снятие",
+      "faq": "Частые вопросы"
+    },
+    "summary": {
+      "rateLabel": "Процентная ставка",
+      "rateValue": "до 6,5%",
+      "ratePeriod": "годовых",
+      "periodLabel": "Срок",
+      "periodValue": "бессрочный"
+    },
+    "details": {
+      "more": "Подробнее",
+      "rateTitle": "Процентная ставка",
+      "rateDesc": "До 6,5% годовых. Проценты начисляются ежемесячно на минимальный остаток.",
+      "minAmountTitle": "Минимальная сумма пополнения",
+      "minAmountDesc": "От 1 000 ₽",
+      "depositTitle": "Пополнение",
+      "depositDesc": "Без комиссии. С любых карт и счетов.",
+      "withdrawalTitle": "Снятие средств",
+      "withdrawalDesc": "Без ограничений. При досрочном снятии — проценты сохраняются.",
+      "insuranceTitle": "Страхование средств",
+      "insuranceDesc": "В рамках государственной системы страхования вкладов."
+    },
+    "alert": {
+      "title": "Важно знать",
+      "desc": "Условия могут быть изменены. Актуальная информация всегда доступна в вашем личном кабинете или по телефону поддержки."
+    }
+  },
+  "loanApplication": {
+    "title": "Оформление кредита",
+    "description": "Заполните информацию для расчета и оформления кредита",
+    "continue": "Продолжить",
+    "calculateAnother": "Рассчитать другой вариант",
+    "amount": {
+      "title": "Сумма кредита",
+      "changeCurrency": "Изменить валюту",
+      "availableUpTo": "Доступно до"
+    },
+    "paymentType": {
+      "title": "Тип платежа",
+      "annuity": "Аннуитетный",
+      "annuityDescription": "Равные ежемесячные платежи",
+      "differentiated": "Дифференцированный",
+      "differentiatedDescription": "Уменьшающиеся платежи"
+    },
+    "calculation": {
+      "title": "Предварительный расчет",
+      "monthlyPayment": "Ежемесячный платеж",
+      "interestRate": "Процентная ставка",
+      "perYear": "годовых",
+      "overpayment": "Сумма переплаты",
+      "totalAmount": "Общая сумма к выплате"
+    },
+    "term": {
+      "title": "Срок кредита",
+      "months_one": "{{count}} месяц",
+      "months_few": "{{count}} месяца",
+      "months_many": "{{count}} месяцев"
+    },
+    "info": {
+      "notice": "Точные условия будут предоставлены после рассмотрения вашей заявки банком"
+    }
+  },
+  "accountsPage": {
+    "title": "Мои счета",
+    "subtitle": "Управляйте своими счетами, вкладами и другими продуктами",
+    "accounts": "Счета",
+    "deposits": "Вклады",
+    "savings": "Сберегательные счета",
+    "credits": "Кредиты",
+    "all": "Все",
+    "openAccount": "Открыть счёт",
+    "openDeposit": "Открыть вклад",
+    "topUp": "Пополнить",
+    "transfer": "Перевести",
+    "payment": "Платёж:",
+    "actionSubtitles": {
+      "openAccount": "Бесплатно и онлайн",
+      "openDeposit": "Выгодные условия",
+      "topUp": "Любым способом",
+      "transfer": "Между своими счетами"
+    },
+    "showAll": {
+      "deposits": "Все вклады",
+      "savings": "Все счета",
+      "credits": "Все кредиты"
+    },
+    "items": {
+      "currentAccount": "Текущий счёт",
+      "currencyAccount": "Счёт в валюте",
+      "reliableDeposit": "Вклад «Надёжный»",
+      "savingsAccount": "Накопительный счёт",
+      "consumerCredit": "Потребительский кредит",
+      "annualRate": "Годовая ставка",
+      "paymentDate": "до 12.10.2027"
+    }
   }
 }

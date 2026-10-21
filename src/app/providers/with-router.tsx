@@ -27,11 +27,22 @@ import RequestMoneyPage from "@/pages/request-money/RequestMoneyPage";
 import LanguagePage from "@/pages/language/LanguagePage";
 import ChangePasswordPage from "@/pages/change-password/ChangePasswordPage";
 import TermsPage from "@/pages/terms/ui/TermsPage.tsx";
+import TopUpPage from "@/pages/top-up/TopUpPage";
 
+import TransactionDetails from "@/pages/transactionDetails/ui/TransactionDetails";
 import AccountsManagementPage from "@/pages/accounts-management/AccountsManagementPage";
+import AccountsPage from "@/pages/accounts";
 import CardTransferPage from "@/pages/card-transfer";
 import BankTransferPage from "@/pages/bank-transfer";
+import PhoneTransferPage from "@/pages/phone-transfer";
 import NotificationsPage from "@/pages/notifications/NotificationsPage";
+import OpenCurrentAccountPage from "@/pages/open-current-account/OpenCurrentAccountPage";
+import LoanApplicationPage from "@/pages/loan-application";
+import OpenAccountPage from "@/pages/open-account/OpenAccountPage";
+import CardPage from "@/pages/card/CardPage.tsx";
+import CardManagementPage from "@/pages/card-management/CardManagementPage.tsx";
+import InternalTransferPage from "@/pages/internal-transfer/InternalTransferPage.tsx";
+import TermsSavingsPage from "@/pages/terms-savings-account/ui/TermsSavingsPage";
 
 const router = createBrowserRouter([
   // ========== ПУБЛИЧНЫЕ РОУТЫ (без layout) ==========
@@ -61,7 +72,16 @@ const router = createBrowserRouter([
       { path: AppRoutes.HOME, element: <HomePage /> },
       { path: AppRoutes.STATISTICS, element: <StatisticsPage /> },
       { path: AppRoutes.MY_CARDS, element: <MyCardsPage /> },
+      { path: AppRoutes.ACCOUNTS, element: <AccountsPage /> },
       { path: AppRoutes.SETTINGS, element: <SettingsPage /> },
+      { path: AppRoutes.OPEN_CURRENT_ACCOUNT, element: <OpenCurrentAccountPage /> },
+      { path: AppRoutes.INTERNAL_TRANSFER, element: <InternalTransferPage /> },
+      { path: AppRoutes.OPEN_ACCOUNT, element: <OpenAccountPage /> },
+      {
+        path: AppRoutes.CARD,
+        element: <CardPage />,
+        children: [{ path: "card-management", element: <CardManagementPage /> }],
+      },
     ],
   },
 
@@ -72,7 +92,11 @@ const router = createBrowserRouter([
         <MainLayout hideNavOnMobile />
       </ProtectedRoute>
     ),
-    children: [{ path: AppRoutes.REQUEST_MONEY, element: <RequestMoneyPage /> }],
+    children: [
+      { path: AppRoutes.LOAN_APPLICATION, element: <LoanApplicationPage /> },
+      { path: AppRoutes.TRANSACTION_DETAILS, element: <TransactionDetails /> },
+      { path: AppRoutes.SAVING_ACCOUNT_TERMS, element: <TermsSavingsPage /> },
+    ],
   },
 
   //  только Header
@@ -83,18 +107,25 @@ const router = createBrowserRouter([
       </ProtectedRoute>
     ),
     children: [
-      { path: AppRoutes.TRANSACTION_HISTORY, element: <TransactionHistoryPage /> },
+      {
+        path: AppRoutes.TRANSACTION_HISTORY,
+        element: <TransactionHistoryPage />,
+      },
+      { path: AppRoutes.TRANSACTION_DETAILS, element: <TransactionDetails /> },
       { path: AppRoutes.EDIT_PROFILE, element: <EditProfilePage /> },
       { path: AppRoutes.PROFILE, element: <ProfilePage /> },
       { path: AppRoutes.ADD_NEW_CARD, element: <AddNewCardPage /> },
       { path: AppRoutes.SEARCH, element: <SearchPage /> },
       { path: AppRoutes.SEND_MONEY, element: <SendMoneyPage /> },
+      { path: AppRoutes.REQUEST_MONEY, element: <RequestMoneyPage /> },
+      { path: AppRoutes.TOP_UP, element: <TopUpPage /> },
       {
         path: AppRoutes.TRANSFER_BETWEEN_ACCOUNTS,
         element: <TransferBetweenAccountsPage />,
       },
       { path: AppRoutes.CARD_TRANSFER, element: <CardTransferPage /> },
       { path: AppRoutes.BANK_TRANSFER, element: <BankTransferPage /> },
+      { path: AppRoutes.PHONE_TRANSFER, element: <PhoneTransferPage /> },
       { path: AppRoutes.LANGUAGE, element: <LanguagePage /> },
       { path: AppRoutes.CHANGE_PASSWORD, element: <ChangePasswordPage /> },
       { path: AppRoutes.TERMS, element: <TermsPage /> },

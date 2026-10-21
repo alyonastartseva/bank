@@ -18,6 +18,8 @@ export interface CardResponse {
   createdAt: string;
 }
 
+export type Card = CardResponse;
+
 export interface IssueCardResponse extends CardResponse {
   pan?: string;
   cvv?: string;

@@ -5,13 +5,14 @@ import type {
   IssueCardResponse,
   IssueCardRequest,
   GetMyCardsQueryParams,
+  Card,
 } from "../model/types";
 
 export const cardApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
     getMyCards: build.query<PageCardResponse, GetMyCardsQueryParams | void>({
       query: (arg) => ({
-        url: API_ENDPOINTS.CARD.GET_MY_CARDS,
+        url: API_ENDPOINTS.CARD.ME,
         method: "GET",
         params: {
           ...(arg?.accountId && { accountId: arg.accountId }),
@@ -33,12 +34,17 @@ export const cardApi = baseApi.injectEndpoints({
           : [{ type: "Card", id: "LIST" }],
     }),
 
+    getCardById: build.query<Card, string>({
+      query: (id) => API_ENDPOINTS.CARD.GET(id),
+      providesTags: (result, error, id) => [{ type: "Card", id }],
+    }),
+
     issueCard: build.mutation<
       IssueCardResponse,
       { body: IssueCardRequest; idempotencyKey: string }
     >({
       query: ({ body, idempotencyKey }) => ({
-        url: API_ENDPOINTS.CARD.ISSUE_CARD,
+        url: API_ENDPOINTS.CARD.POST,
         method: "POST",
         body,
         headers: {
@@ -50,4 +56,4 @@ export const cardApi = baseApi.injectEndpoints({
   }),
 });
 
-export const { useGetMyCardsQuery, useIssueCardMutation } = cardApi;
+export const { useGetMyCardsQuery, useIssueCardMutation, useGetCardByIdQuery } = cardApi;

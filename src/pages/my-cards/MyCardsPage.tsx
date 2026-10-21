@@ -6,6 +6,8 @@ import {
   useMediaQuery,
   Alert,
   CircularProgress,
+  Button,
+  Stack,
 } from "@mui/material";
 import { MonthlyLimit } from "@/widgets/monthly-limit";
 import { RecentTransactions } from "@/widgets/transaction-list/RecentTransactions";
@@ -18,6 +20,11 @@ import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { AppRoutes } from "@/shared/config/routes";
 import { mapCardToUi } from "@/entities/card/model/adapters";
+import { CardLimits } from "@/widgets/card-limits/CardLimits";
+import { useGetMyAccountsQuery } from "@/entities/account/api/account-api";
+import Typography from "@mui/material/Typography";
+import { TransactionLatest } from "@/widgets/transaction-latest";
+import CardSettings from "@/widgets/CardSettings/CardSettings";
 
 const MyCardsPage = () => {
   const { t } = useTranslation();
@@ -29,6 +36,9 @@ const MyCardsPage = () => {
   const { data: cardsResponse, isLoading, isError } = useGetMyCardsQuery();
 
   const cards = cardsResponse?.content ?? [];
+
+  const { data: accountsResponse } = useGetMyAccountsQuery();
+  const accounts = accountsResponse?.content ?? [];
 
   const handleAddCard = () => {
     navigate(AppRoutes.ADD_NEW_CARD);
@@ -61,14 +71,47 @@ const MyCardsPage = () => {
               className={styles.addCardButton}
               onClick={handleAddCard}
             >
-              <AddRoundedIcon aria-hidden="true" />
+              <AddRoundedIcon aria-hidden="false" />
 
               <span>{t("addNewCard.addButton")}</span>
             </button>
           </Box>
 
+          {/* !!! DELETE THAT AFTER USER CARDS TESTS !!! */}
+          <Box>
+            <Typography>
+              Это тестовый блок, который существует лишь для наглядности списка карт
+              пользователя, и теста маршрутизации "/card/:cardId/card-management"
+            </Typography>
+            {isLoading && <CircularProgress />}
+            {isError && (
+              <Alert severity="error">
+                something wrong with fetching cards by user id
+              </Alert>
+            )}
+            {cardsResponse?.content && (
+              <>
+                <code>{JSON.stringify(cardsResponse.content, null, 2)}</code>
+                <Stack>
+                  {cardsResponse.content.map(({ cardId }) => (
+                    <Button
+                      key={cardId}
+                      onClick={() => navigate(`/card/${cardId}/card-management`)}
+                    >
+                      {cardId}
+                    </Button>
+                  ))}
+                </Stack>
+              </>
+            )}
+          </Box>
+
+          <TransactionLatest />
           <RecentTransactions limit={3} />
           <MonthlyLimit />
+          <CardLimits currency={accounts[0]?.currency} />
+          <CardSettings />
+          <CardSettings />
           <BottomNavigation />
         </div>
       </Box>

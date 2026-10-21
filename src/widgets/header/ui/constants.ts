@@ -28,6 +28,10 @@ export const headerConfig: Record<
     titleKey: "transactionHistory.title",
     rightIcon: historyIcon,
   },
+  "/transaction-history/:id": {
+    titleKey: "transactionDetails.title",
+    rightIcon: historyIcon,
+  },
   "/profile": {
     titleKey: "profile.title",
     rightIcon: editUserIcon,
@@ -72,7 +76,13 @@ export const headerConfig: Record<
   "/bank-transfer": {
     titleKey: "bankTransfer.title",
   },
+  "/phone-transfer": {
+    titleKey: "phoneTransfer.title",
+  },
   "/notifications": {
     titleKey: "notifications.title",
+  },
+  "/topup": {
+    titleKey: "topUp.title",
   },
 };

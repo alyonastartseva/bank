@@ -13,19 +13,17 @@ export default defineConfig({
   },
   server: {
     proxy: {
-      "^/(account|transaction|user-settings|kyc)-service": {
+      "^/(account|transaction|user-settings|kyc|card)-service": {
         target: "http://185.238.171.179",
         changeOrigin: true,
         headers: {
           Origin: "http://185.238.171.179",
         },
       },
-      "/api/cards": {
+      "^/api/cards": {
         target: "http://185.238.171.179",
         changeOrigin: true,
-        headers: {
-          Origin: "http://185.238.171.179",
-        },
+        headers: { Origin: "http://185.238.171.179" },
       },
     },
   },

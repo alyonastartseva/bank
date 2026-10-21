@@ -94,10 +94,28 @@
     "jp": "Japanisch",
     "fr": "Französisch"
   },
+  "country": {
+    "UnitedStates": "Vereinigte Staaten",
+    "Russia": "Russland",
+    "Sweden": "Schweden",
+    "Kazakhstan": "Kasachstan"
+  },
   "transaction": {
     "title": "Transaktion",
     "sellAll": "Alle verkaufen",
     "empty": "Transaktionsfeld ist leer"
+  },
+  "transactionItem": {
+    "name": {
+      "Money Transfer": "Geldüberweisung",
+      "Grocery": "Lebensmittel"
+    },
+    "category": {
+      "Entertainment": "Unterhaltung",
+      "Music": "Musik",
+      "Shopping": "Einkauf",
+      "Transaction": "Transaktion"
+    }
   },
   "transaction-table": {
     "recepient": "Empfänger",
@@ -105,7 +123,40 @@
     "type": "Typ",
     "amount": "Summe"
   },
-
+  "transactionLatest": {
+    "title": "Letzte Transaktionen",
+    "seeAll": "Alle anzeigen",
+    "loading": "Laden...",
+    "empty": "Die Transaktionsliste ist leer",
+    "errorMessage": "Ladefehler"
+  },
+  "transactionDetails": {
+    "title": "Transaktionsdetails",
+    "status": {
+      "COMPLETED": "Erfolgreich",
+      "FAILED": "Abgelehnt",
+      "PENDING": "In Bearbeitung"
+    },
+    "category": {
+      "Entertainment": "Unterhaltung",
+      "Shopping": "Einkaufen",
+      "Transaction": "Überweisungen",
+      "Music": "Musik"
+    },
+    "labels": {
+      "amount": "Betrag",
+      "category": "Kategorie",
+      "status": "Status",
+      "dateTime": "Datum & Uhrzeit",
+      "sourceAccount": "Belastungskonto",
+      "commission": "Gebühr",
+      "authCode": "Autorisierungscode",
+      "merchantLocation": "Händlerstandort",
+      "countryLabel": "Land",
+      "transactionId": "Transaktions-ID",
+      "downloadReceipt": "Beleg herunterladen"
+    }
+  },
   "accountsManagement": {
     "title": "Kontoverwaltung",
     "createAccount": "Konto erstellen",
@@ -122,7 +173,6 @@
     "statusBlocked": "Gesperrt",
     "load": "Hochladen",
     "accountCreated": "Konto erfolgreich erstellt!",
-
     "terms": {
       "title": "Allgemeine Geschäftsbedingungen",
       "firstRule": "L15.1 Vielen Dank für Ihren Besuch unserer Anwendung Doctor 24×7 und für Ihre Registrierung als Mitglied.",
@@ -173,7 +223,8 @@
     "monthlyDueBy": "Monatlich fällig bis",
     "enterAmount": "Betrag eingeben",
     "changeCurrency": "Währung wechseln?",
-    "sendMoney": "Anfrage senden"
+    "sendMoney": "Anfrage senden",
+    "requestError": "Fehler beim Senden der Daten"
   },
   "bankTransfer": {
     "title": "Auf Konto",
@@ -193,7 +244,40 @@
     "withCommission": "Inklusive Provision",
     "term": "Überweisungsdauer",
     "termValue": "1-3 Werktage",
-    "transferMoney": "Geld überweisen"
+    "transferMoney": "Geld überweisen",
+    "transferError": "Überweisung fehlgeschlagen"
+  },
+  "cardTransfer": {
+    "title": "На карту",
+    "fromCard": "С карты",
+    "available": "Доступно",
+    "cardNumber": "Номер карты получателя",
+    "recipient": "Получатель",
+    "recipientPlaceholder": "Имя отобразится автоматически",
+    "commission": "Комиссия",
+    "free": "Бесплатно",
+    "term": "Срок зачисления",
+    "instantly": "Моментально",
+    "transferMoney": "Перевести деньги",
+    "requestError": "Ошибка отправки данных"
+  },
+  "transferBetweenAccounts": {
+    "title": "Zwischen eigenen Konten",
+    "history": "Überweisungshistorie",
+    "source": "Von",
+    "available": "Verfügbar",
+    "swapAccounts": "Konten tauschen",
+    "destination": "Nach",
+    "afterTransfer": "Nach der Überweisung",
+    "exchangeRate": "Wechselkurs",
+    "updated": "Vor 15 Sekunden aktualisiert",
+    "commission": "Gebühr",
+    "free": "Kostenlos",
+    "recipientGets": "Empfänger erhält",
+    "processingTime": "Bearbeitungszeit",
+    "instantly": "Sofort",
+    "transferButton": "Geld überweisen",
+    "requestError": "Fehler beim Senden der Daten"
   },
   "home": {
     "title": "Startseite"
@@ -227,5 +311,316 @@
   "common": {
     "loading": "Laden...",
     "retry": "Wiederholen"
+  },
+
+  "openCurrentAccountPage": {
+    "title": "Girokonto eröffnen",
+    "subtitle": "Bitte geben Sie Ihre persönlichen Daten ein, um ein Girokonto zu eröffnen.\nDies dauert nicht länger als 5 Minuten.",
+    "steps": {
+      "personalData": "Persönliche Daten",
+      "passportData": "Passdaten",
+      "confirmation": "Bestätigung"
+    },
+    "formTitle": "Persönliche Daten",
+    "stepBadge": "Schritt 1 von 3",
+    "fields": {
+      "lastName": "Nachname",
+      "firstName": "Vorname",
+      "middleName": "Mittlerer Name",
+      "birthDate": "Geburtsdatum",
+      "gender": "Geschlecht",
+      "phone": "Handynummer",
+      "email": "E-Mail"
+    },
+    "placeholders": {
+      "lastName": "Nachname eingeben",
+      "firstName": "Vorname eingeben",
+      "middleName": "Mittleren Namen eingeben",
+      "birthDate": "TT.MM.JJJJ",
+      "phone": "+49 (___) ___-____",
+      "city": "Stadt eingeben",
+      "street": "Straße eingeben",
+      "house": "Hausnummer eingeben",
+      "building": "Gebäude eingeben",
+      "apartment": "Wohnung eingeben"
+    },
+    "gender": {
+      "male": "Männlich",
+      "female": "Weiblich"
+    },
+    "address": {
+      "title": "Meldeadresse",
+      "city": "Stadt",
+      "street": "Straße",
+      "house": "Haus",
+      "building": "Gebäude",
+      "apartment": "Wohnung"
+    },
+    "submitButton": "Weiter",
+    "sidebarTitle": "Ihre Daten sind geschützt",
+    "sidebarDesc": "Wir garantieren absolute Vertraulichkeit und Sicherheit Ihrer Informationen."
+  },
+
+  "advantages": {
+    "reliable": {
+      "description": "Daten werden über einen sicheren Kanal übertragen"
+    },
+    "fast": {
+      "description": "Wir erfüllen die Anforderungen der Bankengesetzgebung"
+    },
+    "convenient": {
+      "description": "Wir verwenden moderne Verschlüsselungsmethoden"
+    }
+  },
+  "infoCard": {
+    "title": "Informationen zur Karte",
+    "showDetails": "Details anzeigen",
+    "noShowDetails": "Details ausblenden",
+    "typeCard": "Kartentyp",
+    "currency": "Währung",
+    "status": "Status",
+    "available": "Verfügbar",
+    "ownFunds": "Eigene Mittel"
+  },
+  "cardSettings": {
+    "title": "Karteneinstellungen",
+    "cardManagement": {
+      "primary": "Kartenverwaltung",
+      "secondary": "Kartensperrung, Neuausstellung und mehr"
+    }
+  },
+  "openAccountPage": {
+    "title": "Konto eröffnen",
+    "subtitle": "Wählen Sie den passenden Kontotyp und nutzen Sie alle Möglichkeiten unserer Bank"
+  },
+  "accountOptions": {
+    "current": {
+      "title": "Girokonto",
+      "description": "Für alltägliche Transaktionen: Zahlungen, Überweisungen, Einkäufe"
+    },
+    "cumulative": {
+      "title": "Sparkonto",
+      "description": "Sparen Sie mit einem vorteilhaften Zinssatz und erzielen Sie Erträge"
+    },
+    "deposit": {
+      "title": "Festgeld",
+      "description": "Legen Sie Ihre Gelder zu vorteilhaften Konditionen an"
+    },
+    "currency": {
+      "title": "Devisenkonto",
+      "description": "Für Transaktionen in Fremdwährung und zur Aufbewahrung von Geldern"
+    },
+    "business": {
+      "title": "Geschäftskonto",
+      "description": "Verwalten Sie die Finanzen Ihres Unternehmens bequem"
+    }
+  },
+  "copy": "Kopieren",
+  "copied": "Kopiert!",
+  "show": "Anzeigen",
+  "hide": "Ausblenden",
+  "billingAddress": "Rechnungsadresse",
+  "noBillingAddress": "Nicht angegeben",
+  "a2a": {
+    "title": "Überweisung zwischen Konten",
+    "subtitle": "Überweisen Sie Geld schnell und ohne Gebühren zwischen Ihren eigenen Konten",
+    "toasts": {
+      "success": "Das Geld wurde erfolgreich überwiesen!",
+      "error": "Bei der Überweisung ist ein Fehler aufgetreten!"
+    },
+    "internalTransfer": {
+      "from": "Von",
+      "to": "An",
+      "amount": "Überweisungsbetrag",
+      "message": "Verwendungszweck",
+      "messageSub": "(optional)",
+      "messagePlaceholder": "Zum Beispiel: für Ersparnisse"
+    },
+    "available": "Verfügbar",
+    "transactionSubmit": "Überweisen",
+    "transactionSubmitting": "Wird überwiesen...",
+    "fastTransfers": {
+      "title": "Schnelle Überweisungen",
+      "subtitle": "Sie können jederzeit gebührenfrei Geld zwischen Ihren eigenen Konten überweisen."
+    },
+    "account": "Konto",
+    "currentAccount": "Girokonto",
+    "myAccounts": "Meine Konten",
+    "allAccounts": "Alle Konten",
+    "lastTransactions": "Letzte Überweisungen",
+    "all": "Alle",
+    "onAccount": "Auf Konto",
+    "fetchErrors": {
+      "accounts": "Konten konnten nicht geladen werden. Bitte versuchen Sie es später erneut.",
+      "transactions": "Überweisungen konnten nicht geladen werden. Bitte versuchen Sie es später erneut."
+    }
+  },
+  "topUp": {
+    "title": "Aufladen",
+    "subtitle": "Wählen Sie eine Auflademethode für die Karte und geben Sie den Betrag ein",
+    "selectCard": "Wählen Sie eine Karte zum Aufladen",
+    "continue": "Weiter",
+
+    "methods": {
+      "title": "Auflademethode",
+      "fromCard": {
+        "primary": "Von einer anderen Karte",
+        "secondary": "Sofortige Gutschrift"
+      },
+      "fromBankAccount": {
+        "primary": "Von einem Bankkonto",
+        "secondary": "1–2 Werktage"
+      },
+      "cashAtAtm": {
+        "primary": "Bargeld am Geldautomaten",
+        "secondary": "Sofortige Gutschrift"
+      },
+      "fromAnotherBank": {
+        "primary": "Überweisung von einer anderen Bank",
+        "secondary": "1–3 Werktage"
+      }
+    },
+    "amount": {
+      "title": "Aufladebetrag",
+      "enterAmount": "Betrag eingeben",
+      "changeCurrency": "Währung ändern?",
+      "minimumAmount": "Mindestaufladebetrag"
+    },
+    "cardSwiper": {
+      "ariaLabel": {
+        "left": "Vorherige Karte",
+        "right": "Nächste Karte"
+      }
+    },
+    "cardLimits": {
+      "title": "Kartenlimits",
+      "dailySpending": "Tägliche Ausgaben",
+      "dailyCashWithdrawal": "Tägliche Bargeldabhebung",
+      "monthlySpending": "Monatliche Ausgaben",
+      "remaining": "Verbleibend",
+      "limit": "Limit"
+    },
+    "advantages": {
+      "reliable": {
+        "title": "Zuverlässig",
+        "description": "Moderne Sicherheitstechnologien zum Schutz Ihrer Gelder"
+      },
+      "fast": {
+        "title": "Schnell",
+        "description": "Kontoeröffnung – in nur wenigen Minuten"
+      },
+      "convenient": {
+        "title": "Bequem",
+        "description": "Verwalten Sie Konten in der App und im Web"
+      }
+    },
+    "supportCard": {
+      "title": "Noch Fragen?",
+      "description": "Unsere Spezialisten helfen Ihnen bei der Auswahl des passenden Kontos",
+      "linkText": "Support kontaktieren"
+    }
+  },
+  "savingsConditions": {
+    "title": "Bedingungen für das Sparkonto",
+    "subtitle": "Behalten Sie die Bedingungen Ihres Sparkontos schnell und ohne Provisionen im Blick",
+    "tabs": {
+      "conditions": "Bedingungen",
+      "rates": "Zinssätze",
+      "deposit": "Einzahlung",
+      "withdrawal": "Auszahlung",
+      "faq": "FAQ"
+    },
+    "summary": {
+      "rateLabel": "Zinssatz",
+      "rateValue": "bis zu 6,5%",
+      "ratePeriod": "pro Jahr",
+      "periodLabel": "Kontolaufzeit",
+      "periodValue": "Unbefristet"
+    },
+    "details": {
+      "more": "Mehr",
+      "rateTitle": "Zinsberechnung",
+      "rateDesc": "Die Zinsen werden täglich auf den tatsächlichen Saldo am Tagesende berechnet und einmal im Monat ausgezahlt.",
+      "minAmountTitle": "Mindestguthaben",
+      "minAmountDesc": "Es gibt keine Anforderungen an ein Mindestguthaben. Sie können jeden beliebigen Betrag auf dem Konto führen.",
+      "depositTitle": "Kontoeinzahlung",
+      "depositDesc": "Laden Sie Ihr Konto jederzeit kostenlos über die mobile App, das Online-Banking oder Geldautomaten auf.",
+      "withdrawalTitle": "Teilabhebungen",
+      "withdrawalDesc": "Heben Sie Geld ab, wann immer Sie es brauchen. Der historische Zinssatz bleibt vollständig erhalten.",
+      "insuranceTitle": "Einlagensicherung",
+      "insuranceDesc": "Alle Gelder bis zu 1,4 Millionen Rubel sind über die Agentur für Einlagensicherung vollständig versichert."
+    },
+    "alert": {
+      "title": "Wichtig zu wissen",
+      "desc": "Die Bank behält sich das Recht vor, Zinssätze und Kontobedingungen gemäß dem öffentlichen Angebot zu ändern. Kunden werden vorab benachrichtigt."
+    }
+  },
+  "loanApplication": {
+    "title": "Kredit beantragen",
+    "description": "Geben Sie die erforderlichen Informationen ein, um Ihren Kredit zu berechnen und zu beantragen",
+    "continue": "Weiter",
+    "calculateAnother": "Andere Option berechnen",
+    "amount": {
+      "title": "Kreditbetrag",
+      "changeCurrency": "Währung ändern",
+      "availableUpTo": "Verfügbar bis zu"
+    },
+    "paymentType": {
+      "title": "Rückzahlungsart",
+      "annuity": "Annuitätendarlehen",
+      "annuityDescription": "Gleichbleibende monatliche Raten",
+      "differentiated": "Ratentilgung",
+      "differentiatedDescription": "Sinkende monatliche Raten"
+    },
+    "calculation": {
+      "title": "Vorläufige Berechnung",
+      "monthlyPayment": "Monatliche Rate",
+      "interestRate": "Zinssatz",
+      "perYear": "pro Jahr",
+      "overpayment": "Gesamte Zinskosten",
+      "totalAmount": "Gesamtrückzahlung"
+    },
+    "term": {
+      "title": "Kreditlaufzeit",
+      "months_one": "{{count}} Monat",
+      "months_other": "{{count}} Monate"
+    },
+    "info": {
+      "notice": "Die endgültigen Konditionen werden Ihnen nach Prüfung Ihres Antrags durch die Bank mitgeteilt"
+    }
+  },
+  "accountsPage": {
+    "title": "Meine Konten",
+    "subtitle": "Verwalten Sie Ihre Konten, Einlagen und andere Produkte",
+    "accounts": "Konten",
+    "deposits": "Einlagen",
+    "savings": "Sparkonten",
+    "credits": "Kredite",
+    "all": "Alle",
+    "openAccount": "Konto eröffnen",
+    "openDeposit": "Einlage eröffnen",
+    "topUp": "Aufladen",
+    "transfer": "Überweisen",
+    "payment": "Zahlung:",
+    "actionSubtitles": {
+      "openAccount": "Kostenlos und online",
+      "openDeposit": "Attraktive Konditionen",
+      "topUp": "Auf beliebige Weise",
+      "transfer": "Zwischen Ihren Konten"
+    },
+    "showAll": {
+      "deposits": "Alle Einlagen",
+      "savings": "Alle Sparkonten",
+      "credits": "Alle Kredite"
+    },
+    "items": {
+      "currentAccount": "Girokonto",
+      "currencyAccount": "Fremdwährungskonto",
+      "reliableDeposit": "Zuverlässige Einlage",
+      "savingsAccount": "Sparkonto",
+      "consumerCredit": "Verbraucherkredit",
+      "annualRate": "Jahreszinssatz",
+      "paymentDate": "bis 12.10.2027"
+    }
   }
 }
