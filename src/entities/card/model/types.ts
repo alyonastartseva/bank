@@ -40,3 +40,9 @@ export interface GetMyCardsQueryParams {
   status?: CardStatus;
   accountId?: string;
 }
+
+export interface CloseCardResponse {
+   cardId: string;
+   status: CardStatus;
+   updatedAt: string;
+}
