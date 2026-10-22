@@ -2,22 +2,39 @@ import { LineChart } from "@mui/x-charts/LineChart";
 import {Box, Typography, Select, MenuItem} from "@mui/material";
 import styles from "./SavingAccountInterestChart.module.css"
 import {useTranslation} from "react-i18next";
-import {margin} from "@mui/system";
+import {useState} from "react";
+import {mockData} from "@/pages/savings-account-interest/MockDataSAI.ts";
 
-const values = [850, 1200, 1550, 1900, 2200, 3150];
+type MockDataChart = {
+  month: string
+  value: number
+}
 
 function SavingAccountInterestChart() {
 
-  const {t} = useTranslation();
+  const { t } = useTranslation();
 
-  const months = [
-    t("data.apr"),
-    t("data.may"),
-    t("data.jun"),
-    t("data.jul"),
-    t("data.aug"),
-    t("data.sep"),
-  ];
+  // Выбранный период: по умолчанию 6 месяцев
+  const [selectedPeriod, setSelectedPeriod] = useState<number>(6);
+
+  // Переводим названия месяцев
+  const chartData: MockDataChart[] = mockData.map((item) => ({
+    month: t(`data.${item.month}`),
+    value: item.value,
+  }));
+
+  // Находим индекс последнего месяца с данными
+  let lastDataIndex = chartData.length - 1;
+
+  while (lastDataIndex >= 0 && chartData[lastDataIndex].value === 0){
+    lastDataIndex--;
+  }
+
+  // Выбираем последние месяцы в соответствии с периодом
+  const visibleData = chartData.slice(
+    Math.max(0, lastDataIndex - selectedPeriod + 1),
+    lastDataIndex + 1,
+  );
 
   return (
     <Box className={styles.container}>
@@ -26,7 +43,15 @@ function SavingAccountInterestChart() {
           {t("savingsInterest.chart.title")}
         </Typography>
 
-        <Select defaultValue={6} size="small" className={styles.select} >
+        <Select value={selectedPeriod}
+                size="small"
+                className={styles.select}
+                onChange={(event) =>
+                {
+                  const value = Number(event.target.value);
+                  setSelectedPeriod(value);
+                }}
+        >
           <MenuItem value={3}>{t("savingsInterest.chart.period.threeMonths")}</MenuItem>
           <MenuItem value={6}>{t("savingsInterest.chart.period.sixMonths")}</MenuItem>
           <MenuItem value={12}>{t("savingsInterest.chart.period.twelveMonths")}</MenuItem>
@@ -40,7 +65,7 @@ function SavingAccountInterestChart() {
         xAxis={[
           {
             scaleType: "point",
-            data: months,
+            data: visibleData.map((item) => item.month),
             tickLabelStyle: {
               fill: "var(--color-text-primary)",
               fontSize: "var(--font-xs)",
@@ -66,7 +91,7 @@ function SavingAccountInterestChart() {
         ]}
         series={[
           {
-            data: values,
+            data: visibleData.map((item) => item.value),
             color: "#0085FF",
             area: true,
             showMark: true,

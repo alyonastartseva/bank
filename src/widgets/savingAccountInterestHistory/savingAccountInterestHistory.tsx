@@ -16,27 +16,13 @@ import React from "react";
 import ArrowIconSvg from "@/shared/icons/go-through.svg"
 import RestoreOutlinedIcon from '@mui/icons-material/RestoreOutlined';
 import clsx from "clsx";
-
-function createData(
-  date: string,
-  amount: string,
-  rate: number,
-  currency: string,
-
-) {
-  return { date, amount, rate, currency };
-}
-
-const data = [
-  createData('30.09.2025', "537.50", 6.5, "USD" ),
-  createData('31.08.2025', "524.80", 6.5, "USD" ),
-  createData('31.07.2025', "512.30", 6.5, "USD" ),
-  createData('30.06.2025', "498.20", 6.5, "USD" ),
-];
+import {mockData} from "@/pages/savings-account-interest/MockDataSAI.ts";
 
 function SavingAccountInterestHistory(){
 
   const {t} = useTranslation();
+
+  const transformMockData = mockData.slice(8, mockData.length).reverse();
 
   return(
     <Box className={styles.container}>
@@ -78,7 +64,7 @@ function SavingAccountInterestHistory(){
             </TableRow>
           </TableHead>
           <TableBody className={styles.TBody}>
-            {data.map((row) => (
+            {transformMockData.map((row) => (
               <TableRow
                 key={row.date}
                 className={styles.bodyRow}

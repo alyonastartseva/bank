@@ -13,6 +13,8 @@ import SavingAccountInterestInfo
   from "@/widgets/savingAccountInterestInfo/SavingAccountInterestInfo.tsx";
 import SavingAccountInterestHistory
   from "@/widgets/savingAccountInterestHistory/savingAccountInterestHistory.tsx";
+import InfoToKnow from "@/shared/ui/InfoToKnow/InfoToKnow.tsx";
+import WbIncandescentOutlinedIcon from '@mui/icons-material/WbIncandescentOutlined';
 
 function SavingAccountInterestPage() {
 
@@ -46,6 +48,14 @@ function SavingAccountInterestPage() {
           <SavingAccountInterestChart />
           <SavingAccountInterestInfo />
           <SavingAccountInterestHistory />
+          <InfoToKnow
+            title={t("savingsInterest.info.title")}
+            description={t("savingsInterest.info.description")}
+            variantBadge={"iconBadgeWhite"}
+            Icon={WbIncandescentOutlinedIcon}
+            variantButton={"BTN"}
+            buttonText={t("savingsInterest.info.more")}
+          />
         </Box>
 
       </Box>
