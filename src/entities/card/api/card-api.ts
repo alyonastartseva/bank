@@ -61,11 +61,16 @@ export const cardApi = baseApi.injectEndpoints({
         method: "POST",
       }),
       invalidatesTags: (_, __, cardId) => [
-        { type: "Card", id: "LIST"},
+        { type: "Card", id: "LIST" },
         { type: "Card", id: cardId },
       ],
     }),
   }),
 });
 
-export const { useGetMyCardsQuery, useIssueCardMutation, useGetCardByIdQuery, useCloseCardMutation } = cardApi;
+export const {
+  useGetMyCardsQuery,
+  useIssueCardMutation,
+  useGetCardByIdQuery,
+  useCloseCardMutation,
+} = cardApi;

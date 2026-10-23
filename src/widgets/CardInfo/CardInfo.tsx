@@ -1,5 +1,14 @@
 import React, { useState } from "react";
-import { Avatar, Box, ListItemAvatar, ListItemButton, ListItemText, Stack, useMediaQuery, useTheme } from "@mui/material";
+import {
+  Avatar,
+  Box,
+  ListItemAvatar,
+  ListItemButton,
+  ListItemText,
+  Stack,
+  useMediaQuery,
+  useTheme,
+} from "@mui/material";
 import Typography from "@mui/material/Typography";
 import ListDivider from "@/shared/ui/ListDivider/ListDivider.tsx";
 import type { Card } from "@/entities/card/model/types.ts";
@@ -27,50 +36,52 @@ const CardInfo = ({ card }: ICardInfoProps) => {
   const handleSuccessClose = () => {
     setIsClosedSuccess(true);
     setTimeout(() => {
-      navigate("/my-cards")
-    }, 1500)
-  }
+      navigate("/my-cards");
+    }, 1500);
+  };
 
   return (
     <>
-    <Stack
-      sx={{
-        bgcolor: "var(--color-item-bg)",
-        borderRadius: "var(--radius-md)",
-        p: "16px",
-        gap: "12px",
-      }}
-    >
-      <Typography sx={{ color: "var(--color-text-primary)", fontSize: "var(--font-md)" }}>
-        Информация по карте
-      </Typography>
       <Stack
-        direction={{ xs: "column", md: "row" }}
-        divider={
-          <ListDivider orientation={isMobile ? "horizontal" : "vertical"} flexItem />
-        }
-        spacing={2}
-      >
-        <CopyItem title={t("addNewCard.cardNumber")} value={card.maskedPan} />
-        <HiddenItem title={"CVC/CVV"} value={"***"} />
-        <CopyItem
-          title={t("addNewCard.expiryDate")}
-          value={`${card.expiryMonth}/${card.expiryYear}`}
-        />
-        <ActionItem title={t("billingAddress")} value={t("noBillingAddress")} />
-      </Stack>
-    </Stack>
-
-      <Box
-        sx={{ 
+        sx={{
           bgcolor: "var(--color-item-bg)",
           borderRadius: "var(--radius-md)",
-         }}
+          p: "16px",
+          gap: "12px",
+        }}
+      >
+        <Typography
+          sx={{ color: "var(--color-text-primary)", fontSize: "var(--font-md)" }}
+        >
+          Информация по карте
+        </Typography>
+        <Stack
+          direction={{ xs: "column", md: "row" }}
+          divider={
+            <ListDivider orientation={isMobile ? "horizontal" : "vertical"} flexItem />
+          }
+          spacing={2}
+        >
+          <CopyItem title={t("addNewCard.cardNumber")} value={card.maskedPan} />
+          <HiddenItem title={"CVC/CVV"} value={"***"} />
+          <CopyItem
+            title={t("addNewCard.expiryDate")}
+            value={`${card.expiryMonth}/${card.expiryYear}`}
+          />
+          <ActionItem title={t("billingAddress")} value={t("noBillingAddress")} />
+        </Stack>
+      </Stack>
+
+      <Box
+        sx={{
+          bgcolor: "var(--color-item-bg)",
+          borderRadius: "var(--radius-md)",
+        }}
       >
         <ListItemButton
           onClick={() => setIsModalOpen(true)}
           disabled={isClosedSuccess || card.status === "CLOSED"}
-          sx={{ 
+          sx={{
             p: "14px 24px 14px 16px",
             borderRadius: "var(--radius-sm)",
             "&.Mui-disabled": { opacity: 0.6 },
@@ -79,42 +90,47 @@ const CardInfo = ({ card }: ICardInfoProps) => {
             alignItems: "center",
           }}
         >
-        <Stack 
-          direction={{ xs: "row" }} 
-          sx={{ flexGrow: 1, alignItems: "center" }}
-        >
-        <ListItemAvatar>
-          <Avatar
-            sx={{ 
-              bgcolor: "var(--color-default-bg)",
-              color: isClosedSuccess ? "var(--color-text-muted)" : "var(--color-notifications)"
-             }}
-          >
-            <CreditCardOffOutlined />
-          </Avatar>
-        </ListItemAvatar>
-        <ListItemText 
-          primary={isClosedSuccess ? t("infoCard.closeCard.success") : t("infoCard.closeCard.primary")}
-          secondary={t("infoCard.closeCard.secondary")}
-          slotProps={{ 
-            primary: {
-              sx: {
-                fontSize: "var(--font-sm)",
-                color: isClosedSuccess ? "var(--color-text-muted)" : "var(--color-text-primary)",
-                fontWeight: 500
-              },
-            },
-            secondary: {
-              sx: {
-                color: "var(--color-text-muted)",
-                fontSize: "var(--font-xs)"
+          <Stack direction={{ xs: "row" }} sx={{ flexGrow: 1, alignItems: "center" }}>
+            <ListItemAvatar>
+              <Avatar
+                sx={{
+                  bgcolor: "var(--color-default-bg)",
+                  color: isClosedSuccess
+                    ? "var(--color-text-muted)"
+                    : "var(--color-notifications)",
+                }}
+              >
+                <CreditCardOffOutlined />
+              </Avatar>
+            </ListItemAvatar>
+            <ListItemText
+              primary={
+                isClosedSuccess
+                  ? t("infoCard.closeCard.success")
+                  : t("infoCard.closeCard.primary")
               }
-            }
-           }}
-        />
-        </Stack>
+              secondary={t("infoCard.closeCard.secondary")}
+              slotProps={{
+                primary: {
+                  sx: {
+                    fontSize: "var(--font-sm)",
+                    color: isClosedSuccess
+                      ? "var(--color-text-muted)"
+                      : "var(--color-text-primary)",
+                    fontWeight: 500,
+                  },
+                },
+                secondary: {
+                  sx: {
+                    color: "var(--color-text-muted)",
+                    fontSize: "var(--font-xs)",
+                  },
+                },
+              }}
+            />
+          </Stack>
 
-        <Box
+          <Box
             sx={{
               width: "12px",
               height: "12px",
@@ -126,19 +142,21 @@ const CardInfo = ({ card }: ICardInfoProps) => {
               WebkitMaskPosition: "center",
               maskPosition: "center",
               maskSize: "contain",
-              bgcolor: isClosedSuccess ? "var(--color-text-muted)" : "var(--color-text-primary)",
+              bgcolor: isClosedSuccess
+                ? "var(--color-text-muted)"
+                : "var(--color-text-primary)",
             }}
           />
-      </ListItemButton>
+        </ListItemButton>
       </Box>
 
-      <CloseCardModal 
+      <CloseCardModal
         open={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         cardId={card.cardId}
         onSuccess={handleSuccessClose}
       />
-   </>
+    </>
   );
 };
 
