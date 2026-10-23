@@ -25,12 +25,12 @@ export function PassportDataSection({
 
   return (
     <>
-      <Box className={styles.sectionHeader} mb={2}>
+      <Box className={styles.sectionHeader} sx={{ mb: 2 }}>
         <h3 className={styles.sectionTitle}>{t("passportDataPage.russianPassport")}</h3>
       </Box>
 
       <Grid container spacing={2.5} sx={{ width: "100%", m: 0 }}>
-        <Grid item xs={12} sm={6} md={4}>
+        <Grid size={{ xs: 12, sm: 6, md: 4 }}>
           <InputField
             label={t("passportDataPage.fields.series")}
             placeholder={t("passportDataPage.placeholders.series")}
@@ -42,7 +42,7 @@ export function PassportDataSection({
           />
         </Grid>
 
-        <Grid item xs={12} sm={6} md={4}>
+        <Grid size={{ xs: 12, sm: 6, md: 4 }}>
           <InputField
             label={t("passportDataPage.fields.issueDate")}
             placeholder={t("passportDataPage.placeholders.issueDate")}
@@ -54,7 +54,7 @@ export function PassportDataSection({
           />
         </Grid>
 
-        <Grid item xs={12} sm={12} md={4}>
+        <Grid size={{ xs: 12, sm: 12, md: 4 }}>
           <InputField
             label={t("passportDataPage.fields.issuedBy")}
             placeholder={t("passportDataPage.placeholders.issuedBy")}
@@ -65,7 +65,7 @@ export function PassportDataSection({
           />
         </Grid>
 
-        <Grid item xs={12} sm={6} md={4}>
+        <Grid size={{ xs: 12, sm: 6, md: 4 }}>
           <InputField
             label={t("passportDataPage.fields.departmentCode")}
             placeholder={t("passportDataPage.placeholders.departmentCode")}
@@ -77,7 +77,7 @@ export function PassportDataSection({
           />
         </Grid>
 
-        <Grid item xs={12} sm={6} md={4}>
+        <Grid size={{ xs: 12, sm: 6, md: 4 }}>
           <InputField
             label={t("passportDataPage.fields.expiryDate")}
             placeholder={t("passportDataPage.placeholders.expiryDate")}
@@ -89,8 +89,8 @@ export function PassportDataSection({
           />
         </Grid>
 
-        <Grid item xs={0} md={4} sx={{ display: { xs: "none", md: "block" } }} />
-        <Grid item xs={12} sm={8}>
+        <Grid size={{ xs: 0, md: 4 }} sx={{ display: { xs: "none", md: "block" } }} />
+        <Grid size={{ xs: 12, sm: 8 }}>
           <InputField
             label={t("passportDataPage.fields.birthPlace")}
             placeholder={t("passportDataPage.placeholders.birthPlace")}
