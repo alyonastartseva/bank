@@ -417,6 +417,54 @@
       "description": "Gérez facilement les finances de votre entreprise"
     }
   },
+  "passportDataPage": {
+    "title": "Ouvrir un compte courant",
+    "subtitle": "Remplissez vos données de passeport. Assurez-vous que les informations correspondent à votre document.",
+    "formTitle": "Données du passeport",
+    "stepBadge": "Étape 2 sur 3",
+    "russianPassport": "Passeport de la Fédération de Russie",
+
+    "fields": {
+      "series": "Série et numéro du passeport",
+      "issueDate": "Date de délivrance",
+      "issuedBy": "Délivré par",
+      "departmentCode": "Code du département",
+      "expiryDate": "Date d'expiration",
+      "birthPlace": "Lieu de naissance",
+      "uploadTitle": "Passeport (scan ou photo)"
+    },
+
+    "placeholders": {
+      "series": "0000 000000",
+      "issueDate": "JJ.MM.AAAA",
+      "issuedBy": "Exemple : UMVD de Russie pour la ville de Moscou",
+      "departmentCode": "000-000",
+      "expiryDate": "JJ.MM.AAAA",
+      "birthPlace": "Exemple : Moscou"
+    },
+
+    "upload": {
+      "title": "Téléchargez une photo ou un scan du passeport",
+      "subtitle": "Format : JPG, PNG, PDF. Taille maximale : 10 Mo"
+    },
+
+    "security": {
+      "title": "Sécurité de vos données",
+      "subtitle": "Nous utilisons des technologies de cryptage modernes et protégeons de manière fiable vos données personnelles."
+    },
+
+    "button": {
+      "back": "Retour",
+      "continue": "Continuer"
+    }
+  },
+
+  "steps": {
+    "personalData": "Données personnelles",
+    "passportData": "Données du passeport",
+    "confirmation": "Confirmation"
+  },
+
   "copy": "Copier",
   "copied": "Copié !",
   "show": "Afficher",

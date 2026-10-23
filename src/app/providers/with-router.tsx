@@ -39,6 +39,7 @@ import NotificationsPage from "@/pages/notifications/NotificationsPage";
 import OpenCurrentAccountPage from "@/pages/open-current-account/OpenCurrentAccountPage";
 import LoanApplicationPage from "@/pages/loan-application";
 import OpenAccountPage from "@/pages/open-account/OpenAccountPage";
+import PassportDataPage from "@/pages/passportData/PassportDataPage";
 import CardPage from "@/pages/card/CardPage.tsx";
 import CardManagementPage from "@/pages/card-management/CardManagementPage.tsx";
 import InternalTransferPage from "@/pages/internal-transfer/InternalTransferPage.tsx";
@@ -82,6 +83,18 @@ const router = createBrowserRouter([
         element: <CardPage />,
         children: [{ path: "card-management", element: <CardManagementPage /> }],
       },
+    ],
+  },
+
+  {
+    element: (
+      <ProtectedRoute>
+        <MainLayout />
+      </ProtectedRoute>
+    ),
+    children: [
+      { path: AppRoutes.OPEN_ACCOUNT, element: <OpenAccountPage /> },
+      { path: AppRoutes.PASSPORT_DATA, element: <PassportDataPage /> },
     ],
   },
 
