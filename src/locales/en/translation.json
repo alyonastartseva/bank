@@ -205,6 +205,10 @@
     "title": "Monthly spending limit",
     "amount": "Amount"
   },
+  "cards": {
+    "loadError": "Failed to load cards",
+    "empty": "You don't have any cards yet"
+  },
   "addNewCard": {
     "title": "Add New Card",
     "cardholderName": "Cardholder Name",
@@ -300,6 +304,23 @@
     "transferMoney": "Transfer money",
     "transferError": "Transfer failed"
   },
+  "phoneTransfer": {
+    "title": "By phone number",
+    "fromCard": "From card",
+    "available": "Available",
+    "phoneNumber": "Phone number",
+    "recipient": "Recipient",
+    "recipientPlaceholder": "Name will appear automatically",
+    "amount": "Amount",
+    "changeCurrency": "Change currency",
+    "commission": "Commission",
+    "free": "Free",
+    "recipientReceives": "Recipient will receive",
+    "withoutCommission": "Without commission",
+    "term": "Transfer time",
+    "instantly": "Instantly",
+    "transferMoney": "Transfer money"
+  },
   "home": {
     "title": "Home"
   },
@@ -327,11 +348,75 @@
     "blockAccountFailed": "Failed to block account",
     "balanceLoadFailed": "Failed to load balance",
     "unknown": "An unknown error occurred",
-    "maxAccountsReached": "Maximum number of accounts reached (5)"
+    "maxAccountsReached": "Maximum number of accounts reached (5)",
+    "issueCardFailed": "Failed to issue card",
+    "accountNotFound": "No account found to issue a card",
+    "accountNotOwned": "Account belongs to another user",
+    "idempotencyConflict": "Idempotency key already used with a different body or account is inactive"
   },
   "common": {
     "loading": "Loading...",
     "retry": "Retry"
+  },
+
+  "openCurrentAccountPage": {
+    "title": "Open a current account",
+    "subtitle": "Please fill in your personal data to open a current account.\nThis will take no more than 5 minutes.",
+    "steps": {
+      "personalData": "Personal data",
+      "passportData": "Passport data",
+      "confirmation": "Confirmation"
+    },
+    "formTitle": "Personal data",
+    "stepBadge": "Step 1 of 3",
+    "fields": {
+      "lastName": "Last name",
+      "firstName": "First name",
+      "middleName": "Middle name",
+      "birthDate": "Date of birth",
+      "gender": "Gender",
+      "phone": "Mobile phone",
+      "email": "Email"
+    },
+    "placeholders": {
+      "lastName": "Enter last name",
+      "firstName": "Enter first name",
+      "middleName": "Enter middle name",
+      "birthDate": "DD.MM.YYYY",
+      "phone": "+1 (___) ___-____",
+      "city": "Enter city",
+      "street": "Enter street",
+      "house": "Enter house",
+      "building": "Enter building",
+      "apartment": "Enter apartment"
+    },
+    "gender": {
+      "male": "Male",
+      "female": "Female"
+    },
+    "address": {
+      "title": "Registration address",
+      "city": "City",
+      "street": "Street",
+      "house": "House",
+      "building": "Building",
+      "apartment": "Apartment"
+    },
+    "submitButton": "Next",
+    "sidebarTitle": "Your data is secure",
+    "sidebarDesc": "We guarantee complete confidentiality and security of your information."
+  },
+
+  "advantages": {
+    "reliable": {
+      "description": "Data is transmitted via a secure channel"
+    },
+    "fast": {
+      "description": "We comply with banking legislation requirements"
+    },
+    "convenient": {
+      "description": "We use modern encryption methods"
+    }
   },
   "infoCard": {
     "title": "Information about card",
@@ -425,6 +510,46 @@
     "confirmation": "Confirmation"
   },
 
+  "copy": "Copy",
+  "copied": "Copied!",
+  "show": "Show",
+  "hide": "Hide",
+  "billingAddress": "Billing address",
+  "noBillingAddress": "Not specified",
+  "a2a": {
+    "title": "Transfer between accounts",
+    "subtitle": "Transfer money between your own accounts quickly and with no fees",
+    "toasts": {
+      "success": "Funds transferred successfully!",
+      "error": "Transfer failed!"
+    },
+    "internalTransfer": {
+      "from": "From",
+      "to": "To",
+      "amount": "Transfer amount",
+      "message": "Comment",
+      "messageSub": "(optional)",
+      "messagePlaceholder": "E.g.: for savings"
+    },
+    "available": "Available",
+    "transactionSubmit": "Transfer",
+    "transactionSubmitting": "Transferring...",
+    "fastTransfers": {
+      "title": "Quick transfers",
+      "subtitle": "You can transfer money between your own accounts for free at any time."
+    },
+    "account": "Account",
+    "currentAccount": "Current account",
+    "myAccounts": "My accounts",
+    "allAccounts": "All accounts",
+    "lastTransactions": "Recent transfers",
+    "all": "All",
+    "onAccount": "To account",
+    "fetchErrors": {
+      "accounts": "Failed to load accounts, please try again later",
+      "transactions": "Failed to load transfers, please try again later"
+    }
+  },
   "topUp": {
     "title": "Top up",
     "subtitle": "Choose a card top-up method and enter the amount",
@@ -488,6 +613,109 @@
       "title": "Still have questions?",
       "description": "Our specialists will help you choose the right account",
       "linkText": "Contact Support"
+    }
+  },
+  "savingsConditions": {
+    "title": "Savings Account Terms",
+    "subtitle": "Keep track of your savings account conditions quickly and without commissions",
+    "tabs": {
+      "conditions": "Terms",
+      "rates": "Interest Rates",
+      "deposit": "Top-Up",
+      "withdrawal": "Withdrawal",
+      "faq": "FAQ"
+    },
+    "summary": {
+      "rateLabel": "Interest rate",
+      "rateValue": "up to 6.5%",
+      "ratePeriod": "per annum",
+      "periodLabel": "Account period",
+      "periodValue": "Indefinite"
+    },
+    "details": {
+      "more": "More",
+      "rateTitle": "Interest Rate Calculation",
+      "rateDesc": "Interest is accrued daily on the actual balance at the end of the day and paid once a month.",
+      "minAmountTitle": "Minimum Balance",
+      "minAmountDesc": "There are no minimum balance requirements. You can keep any amount on the account.",
+      "depositTitle": "Account Replenishment",
+      "depositDesc": "Top up your account at any time via mobile app, online banking, or ATMs without fees.",
+      "withdrawalTitle": "Partial Withdrawals",
+      "withdrawalDesc": "Withdraw money whenever you need it. The historical interest rate is fully preserved.",
+      "insuranceTitle": "Deposit Insurance",
+      "insuranceDesc": "All funds up to 1.4 million rubles are fully insured by the Deposit Insurance Agency."
+    },
+    "alert": {
+      "title": "Important to Know",
+      "desc": "The bank reserves the right to change interest rates and account terms in accordance with the public offer agreement. Clients will be notified in advance."
+    }
+  },
+  "loanApplication": {
+    "title": "Apply for a Loan",
+    "description": "Enter the information needed to calculate and apply for a loan",
+    "continue": "Continue",
+    "calculateAnother": "Calculate Another Option",
+    "amount": {
+      "title": "Loan Amount",
+      "changeCurrency": "Change Currency",
+      "availableUpTo": "Available up to"
+    },
+    "paymentType": {
+      "title": "Payment Type",
+      "annuity": "Annuity",
+      "annuityDescription": "Equal monthly payments",
+      "differentiated": "Differentiated",
+      "differentiatedDescription": "Decreasing monthly payments"
+    },
+    "calculation": {
+      "title": "Preliminary Calculation",
+      "monthlyPayment": "Monthly Payment",
+      "interestRate": "Interest Rate",
+      "perYear": "per year",
+      "overpayment": "Total Interest",
+      "totalAmount": "Total Repayment"
+    },
+    "term": {
+      "title": "Loan Term",
+      "months_one": "{{count}} month",
+      "months_other": "{{count}} months"
+    },
+    "info": {
+      "notice": "The final terms will be provided after the bank reviews your application"
+    }
+  },
+  "accountsPage": {
+    "title": "My accounts",
+    "subtitle": "Manage your accounts, deposits and other products",
+    "accounts": "Accounts",
+    "deposits": "Deposits",
+    "savings": "Savings accounts",
+    "credits": "Credits",
+    "all": "All",
+    "openAccount": "Open account",
+    "openDeposit": "Open deposit",
+    "topUp": "Top up",
+    "transfer": "Transfer",
+    "payment": "Payment:",
+    "actionSubtitles": {
+      "openAccount": "Free and online",
+      "openDeposit": "Favorable terms",
+      "topUp": "Any method",
+      "transfer": "Between your accounts"
+    },
+    "showAll": {
+      "deposits": "All deposits",
+      "savings": "All savings accounts",
+      "credits": "All credits"
+    },
+    "items": {
+      "currentAccount": "Current account",
+      "currencyAccount": "Foreign currency account",
+      "reliableDeposit": "Reliable deposit",
+      "savingsAccount": "Savings account",
+      "consumerCredit": "Consumer loan",
+      "annualRate": "Annual rate",
+      "paymentDate": "until 12.10.2027"
     }
   }
 }

@@ -9,6 +9,7 @@ import {
   type DebitRequest,
   type CreditRequest,
   type CompensateRequest,
+  type AccountTransferRequest,
 } from "../model/types";
 
 export const accountApi = baseApi.injectEndpoints({
@@ -104,6 +105,18 @@ export const accountApi = baseApi.injectEndpoints({
         { type: "Balance", id: "List" },
       ],
     }),
+
+    transferBetweenAccounts: build.mutation<void, AccountTransferRequest>({
+      query: (body) => ({
+        url: API_ENDPOINTS.ACCOUNT.TRANSFERS,
+        method: "POST",
+        body,
+      }),
+      invalidatesTags: [
+        { type: "Account", id: "List" },
+        { type: "Balance", id: "List" },
+      ],
+    }),
   }),
 });
 
@@ -116,4 +129,5 @@ export const {
   useDebitMutation,
   useCreditMutation,
   useCompensateMutation,
+  useTransferBetweenAccountsMutation,
 } = accountApi;

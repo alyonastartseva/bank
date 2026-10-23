@@ -313,6 +313,66 @@
     "loading": "読み込み中...",
     "retry": "再試行"
   },
+
+  "openCurrentAccountPage": {
+    "title": "当座口座を開設",
+    "subtitle": "当座口座を開設するため、個人情報を入力してください。\n5分程度で完了します。",
+    "steps": {
+      "personalData": "個人情報",
+      "passportData": "パスポート情報",
+      "confirmation": "確認"
+    },
+    "formTitle": "個人情報",
+    "stepBadge": "ステップ 1 / 3",
+    "fields": {
+      "lastName": "姓",
+      "firstName": "名",
+      "middleName": "ミドルネーム",
+      "birthDate": "生年月日",
+      "gender": "性別",
+      "phone": "携帯電話番号",
+      "email": "メールアドレス"
+    },
+    "placeholders": {
+      "lastName": "姓を入力してください",
+      "firstName": "名を入力してください",
+      "middleName": "ミドルネームを入力してください",
+      "birthDate": "YYYY.MM.DD",
+      "phone": "+81 (___) ___-____",
+      "city": "市区町村を入力してください",
+      "street": "町名・番地を入力してください",
+      "house": "建物名・号室を入力してください",
+      "building": "建物名を入力してください",
+      "apartment": "部屋番号を入力してください"
+    },
+    "gender": {
+      "male": "男性",
+      "female": "女性"
+    },
+    "address": {
+      "title": "登録住所",
+      "city": "市区町村",
+      "street": "町名・番地",
+      "house": "建物名",
+      "building": "号棟",
+      "apartment": "部屋番号"
+    },
+    "submitButton": "次へ",
+    "sidebarTitle": "お客様の情報は厳重に保護されています",
+    "sidebarDesc": "当社はお客様のプライバシーと情報の安全性を完全に保証します。"
+  },
+
+  "advantages": {
+    "reliable": {
+      "description": "データは安全な通信経路を通じて送信されます"
+    },
+    "fast": {
+      "description": "銀行業の法規制要件に準拠しています"
+    },
+    "convenient": {
+      "description": "最新の暗号化方式を採用しています"
+    }
+  },
   "infoCard": {
     "title": "カード情報",
     "showDetails": "詳細を表示",
@@ -451,6 +511,46 @@
         "right": "次のカード"
       }
     },
+    "copy": "コピー",
+    "copied": "コピーしました！",
+    "show": "表示",
+    "hide": "非表示",
+    "billingAddress": "請求先住所",
+    "noBillingAddress": "未指定",
+    "a2a": {
+      "title": "口座間送金",
+      "subtitle": "ご自身の口座間で、手数料無料ですばやく送金できます",
+      "toasts": {
+        "success": "送金が完了しました！",
+        "error": "送金中にエラーが発生しました！"
+      },
+      "internalTransfer": {
+        "from": "送金元",
+        "to": "送金先",
+        "amount": "送金額",
+        "message": "メモ",
+        "messageSub": "（任意）",
+        "messagePlaceholder": "例：貯金用"
+      },
+      "available": "利用可能残高",
+      "transactionSubmit": "送金する",
+      "transactionSubmitting": "送金中...",
+      "fastTransfers": {
+        "title": "クイック送金",
+        "subtitle": "ご自身の口座間であれば、いつでも手数料無料で送金できます。"
+      },
+      "account": "口座",
+      "currentAccount": "普通口座",
+      "myAccounts": "マイ口座",
+      "allAccounts": "すべての口座",
+      "lastTransactions": "最近の送金",
+      "all": "すべて",
+      "onAccount": "送金先口座",
+      "fetchErrors": {
+        "accounts": "口座の読み込みに失敗しました。しばらくしてからもう一度お試しください。",
+        "transactions": "送金履歴の読み込みに失敗しました。しばらくしてからもう一度お試しください。"
+      }
+    },
     "cardLimits": {
       "title": "カード利用限度額",
       "dailySpending": "1日の利用額",
@@ -477,6 +577,109 @@
       "title": "まだご不明な点はありますか？",
       "description": "専門家が適切な口座選びをお手伝いします",
       "linkText": "サポートに連絡"
+    }
+  },
+  "savingsConditions": {
+    "title": "普通預金口座の規定",
+    "subtitle": "手数料なしで、普通預金口座の利用条件をすばやく確認・管理できます",
+    "tabs": {
+      "conditions": "規定",
+      "rates": "金利",
+      "deposit": "入金",
+      "withdrawal": "出金",
+      "faq": "よくある質問"
+    },
+    "summary": {
+      "rateLabel": "金利",
+      "rateValue": "最大 6.5%",
+      "ratePeriod": "年利",
+      "periodLabel": "預入期間",
+      "periodValue": "無期限"
+    },
+    "details": {
+      "more": "詳細",
+      "rateTitle": "金利の計算方法",
+      "rateDesc": "利息は毎日の最終残高に対して日割りで計算され、月に一度支払われます。",
+      "minAmountTitle": "最低残高制限",
+      "minAmountDesc": "最低残高の制限はありません。口座には任意の金額を維持することができます。",
+      "depositTitle": "口座への入金",
+      "depositDesc": "モバイルアプリ、オンラインバンキング、またはATMから、いつでも手数料無料で口座に入金できます。",
+      "withdrawalTitle": "一部出金",
+      "withdrawalDesc": "必要なときにいつでも出金できます。それまで適用されていた金利はそのまま維持されます。",
+      "insuranceTitle": "預金保険制度",
+      "insuranceDesc": "140万ルーブルまでのすべての資金は、預金保険機構によって完全に保護されています。"
+    },
+    "alert": {
+      "title": "重要事項",
+      "desc": "当行は、公募の規定に従って金利および口座条件を変更する権利を留保します。変更の際は事前にお客様に通知されます。"
+    }
+  },
+  "loanApplication": {
+    "title": "ローンのお申し込み",
+    "description": "ローンの試算とお申し込みに必要な情報を入力してください",
+    "continue": "次へ",
+    "calculateAnother": "別の条件で試算する",
+    "amount": {
+      "title": "借入金額",
+      "changeCurrency": "通貨を変更",
+      "availableUpTo": "借入可能額の上限"
+    },
+    "paymentType": {
+      "title": "返済方法",
+      "annuity": "元利均等返済",
+      "annuityDescription": "毎月の返済額が一定",
+      "differentiated": "元金均等返済",
+      "differentiatedDescription": "毎月の返済額が徐々に減少"
+    },
+    "calculation": {
+      "title": "概算シミュレーション",
+      "monthlyPayment": "毎月の返済額",
+      "interestRate": "金利",
+      "perYear": "年率",
+      "overpayment": "利息総額",
+      "totalAmount": "総返済額"
+    },
+    "term": {
+      "title": "借入期間",
+      "months_one": "{{count}}か月",
+      "months_other": "{{count}}か月"
+    },
+    "info": {
+      "notice": "正式な融資条件は、銀行によるお申し込みの審査後にご案内いたします"
+    }
+  },
+  "accountsPage": {
+    "title": "マイアカウント",
+    "subtitle": "アカウント、預金、その他の商品を管理します",
+    "accounts": "アカウント",
+    "deposits": "預金",
+    "savings": "貯蓄口座",
+    "credits": "クレジット",
+    "all": "すべて",
+    "openAccount": "口座を開設",
+    "openDeposit": "預金を開設",
+    "topUp": "入金",
+    "transfer": "振込",
+    "payment": "支払い：",
+    "actionSubtitles": {
+      "openAccount": "無料・オンライン",
+      "openDeposit": "お得な条件",
+      "topUp": "あらゆる方法",
+      "transfer": "自分の口座間で振替"
+    },
+    "showAll": {
+      "deposits": "すべての預金",
+      "savings": "すべての貯蓄口座",
+      "credits": "すべてのクレジット"
+    },
+    "items": {
+      "currentAccount": "普通口座",
+      "currencyAccount": "外貨口座",
+      "reliableDeposit": "安心預金",
+      "savingsAccount": "貯蓄口座",
+      "consumerCredit": "消費者ローン",
+      "annualRate": "年利",
+      "paymentDate": "2027年10月12日まで"
     }
   }
 }

@@ -313,6 +313,67 @@
     "loading": "Chargement...",
     "retry": "Réessayer"
   },
+
+  "openCurrentAccountPage": {
+    "title": "Ouvrir un compte courant",
+    "subtitle": "Veuillez remplir vos données personnelles pour ouvrir un compte courant.\nCela ne prendra pas plus de 5 minutes.",
+    "steps": {
+      "personalData": "Données personnelles",
+      "passportData": "Données du passeport",
+      "confirmation": "Confirmation"
+    },
+    "formTitle": "Données personnelles",
+    "stepBadge": "Étape 1 sur 3",
+    "fields": {
+      "lastName": "Nom",
+      "firstName": "Prénom",
+      "middleName": "Deuxième prénom",
+      "birthDate": "Date de naissance",
+      "gender": "Genre",
+      "phone": "Téléphone portable",
+      "email": "E-mail"
+    },
+    "placeholders": {
+      "lastName": "Entrez votre nom",
+      "firstName": "Entrez votre prénom",
+      "middleName": "Entrez votre deuxième prénom",
+      "birthDate": "JJ.MM.AAAA",
+      "phone": "+33 (___) ___-____",
+      "city": "Entrez la ville",
+      "street": "Entrez la rue",
+      "house": "Entrez le numéro de bâtiment",
+      "building": "Entrez le bâtiment",
+      "apartment": "Entrez l'appartement"
+    },
+    "gender": {
+      "male": "Homme",
+      "female": "Femme"
+    },
+    "address": {
+      "title": "Adresse d'enregistrement",
+      "city": "Ville",
+      "street": "Rue",
+      "house": "Bâtiment",
+      "building": "Bloc",
+      "apartment": "Appartement"
+    },
+    "submitButton": "Suivant",
+    "sidebarTitle": "Vos données sont protégées",
+    "sidebarDesc": "Nous garantissons une confidentialité et une sécurité totales de vos informations."
+  },
+
+  "advantages": {
+    "reliable": {
+      "description": "Les données sont transmises via un canal sécurisé"
+    },
+    "fast": {
+      "description": "Nous respectons les exigences de la réglementation bancaire"
+    },
+    "convenient": {
+      "description": "Nous utilisons des méthodes de cryptage modernes"
+    }
+  },
+
   "infoCard": {
     "title": "Informations sur la carte",
     "showDetails": "Afficher les détails",
@@ -404,6 +465,46 @@
     "confirmation": "Confirmation"
   },
 
+  "copy": "Copier",
+  "copied": "Copié !",
+  "show": "Afficher",
+  "hide": "Masquer",
+  "billingAddress": "Adresse de facturation",
+  "noBillingAddress": "Non spécifiée",
+  "a2a": {
+    "title": "Virement entre comptes",
+    "subtitle": "Effectuez des virements entre vos comptes rapidement et sans frais",
+    "toasts": {
+      "success": "Les fonds ont bien été transférés !",
+      "error": "Une erreur est survenue lors du virement !"
+    },
+    "internalTransfer": {
+      "from": "De",
+      "to": "Vers",
+      "amount": "Montant du virement",
+      "message": "Commentaire",
+      "messageSub": "(facultatif)",
+      "messagePlaceholder": "Par exemple : pour l'épargne"
+    },
+    "available": "Disponible",
+    "transactionSubmit": "Virer",
+    "transactionSubmitting": "Virement en cours...",
+    "fastTransfers": {
+      "title": "Virements rapides",
+      "subtitle": "Vous pouvez effectuer des virements entre vos comptes sans frais, à tout moment."
+    },
+    "account": "Compte",
+    "currentAccount": "Compte courant",
+    "myAccounts": "Mes comptes",
+    "allAccounts": "Tous les comptes",
+    "lastTransactions": "Derniers virements",
+    "all": "Tous",
+    "onAccount": "Sur le compte",
+    "fetchErrors": {
+      "accounts": "Impossible de charger les comptes, veuillez réessayer plus tard",
+      "transactions": "Impossible de charger les virements, veuillez réessayer plus tard"
+    }
+  },
   "topUp": {
     "title": "Recharger",
     "subtitle": "Choisissez un mode de rechargement de la carte et saisissez le montant",
@@ -467,6 +568,109 @@
       "title": "Encore des questions ?",
       "description": "Nos spécialistes vous aideront à choisir le compte adapté",
       "linkText": "Contacter le support"
+    }
+  },
+  "savingsConditions": {
+    "title": "Conditions du compte d'épargne",
+    "subtitle": "Suivez les conditions de votre compte d'épargne rapidement et sans commissions",
+    "tabs": {
+      "conditions": "Conditions",
+      "rates": "Taux d'intérêt",
+      "deposit": "Dépôt",
+      "withdrawal": "Retrait",
+      "faq": "FAQ"
+    },
+    "summary": {
+      "rateLabel": "Taux d'intérêt",
+      "rateValue": "jusqu'à 6,5%",
+      "ratePeriod": "par an",
+      "periodLabel": "Période du compte",
+      "periodValue": "Indéfinie"
+    },
+    "details": {
+      "more": "Plus",
+      "rateTitle": "Calcul du taux d'intérêt",
+      "rateDesc": "Les intérêts sont calculés quotidiennement sur le solde réel à la fin de la journée et versés une fois par mois.",
+      "minAmountTitle": "Solde minimum",
+      "minAmountDesc": "Il n'y a pas d'exigence de solde minimum. Vous pouvez garder n'importe quel montant sur le compte.",
+      "depositTitle": "Alimentation du compte",
+      "depositDesc": "Alimentez votre compte à tout moment via l'application mobile, la banque en ligne ou les distributeurs automatiques sans frais.",
+      "withdrawalTitle": "Retraits partiels",
+      "withdrawalDesc": "Retirez de l'argent quand vous en avez besoin. Le taux d'intérêt historique est entièrement préservé.",
+      "insuranceTitle": "Assurance des dépôts",
+      "insuranceDesc": "Tous les fonds jusqu'à 1,4 million de roubles sont entièrement assurés par l'Agence d'assurance des dépôts."
+    },
+    "alert": {
+      "title": "Important à savoir",
+      "desc": "La banque se réserve le droit de modifier les taux d'intérêt et les conditions du compte conformément au contrat d'offre publique. Les clients seront informés à l'avance."
+    }
+  },
+  "loanApplication": {
+    "title": "Demande de prêt",
+    "description": "Renseignez les informations nécessaires pour calculer et demander un prêt",
+    "continue": "Continuer",
+    "calculateAnother": "Calculer une autre option",
+    "amount": {
+      "title": "Montant du prêt",
+      "changeCurrency": "Changer de devise",
+      "availableUpTo": "Disponible jusqu'à"
+    },
+    "paymentType": {
+      "title": "Type de remboursement",
+      "annuity": "Mensualités constantes",
+      "annuityDescription": "Mensualités égales",
+      "differentiated": "Amortissement constant",
+      "differentiatedDescription": "Mensualités dégressives"
+    },
+    "calculation": {
+      "title": "Simulation préliminaire",
+      "monthlyPayment": "Mensualité",
+      "interestRate": "Taux d'intérêt",
+      "perYear": "par an",
+      "overpayment": "Total des intérêts",
+      "totalAmount": "Montant total à rembourser"
+    },
+    "term": {
+      "title": "Durée du prêt",
+      "months_one": "{{count}} mois",
+      "months_other": "{{count}} mois"
+    },
+    "info": {
+      "notice": "Les conditions définitives vous seront communiquées après l'examen de votre demande par la banque"
+    }
+  },
+  "accountsPage": {
+    "title": "Mes comptes",
+    "subtitle": "Gérez vos comptes, dépôts et autres produits",
+    "accounts": "Comptes",
+    "deposits": "Dépôts",
+    "savings": "Comptes d'épargne",
+    "credits": "Crédits",
+    "all": "Tous",
+    "openAccount": "Ouvrir un compte",
+    "openDeposit": "Ouvrir un dépôt",
+    "topUp": "Recharger",
+    "transfer": "Virement",
+    "payment": "Paiement :",
+    "actionSubtitles": {
+      "openAccount": "Gratuit et en ligne",
+      "openDeposit": "Conditions avantageuses",
+      "topUp": "Par tous les moyens",
+      "transfer": "Entre vos comptes"
+    },
+    "showAll": {
+      "deposits": "Tous les dépôts",
+      "savings": "Tous les comptes d’épargne",
+      "credits": "Tous les crédits"
+    },
+    "items": {
+      "currentAccount": "Compte courant",
+      "currencyAccount": "Compte en devises",
+      "reliableDeposit": "Dépôt fiable",
+      "savingsAccount": "Compte d’épargne",
+      "consumerCredit": "Crédit à la consommation",
+      "annualRate": "Taux annuel",
+      "paymentDate": "jusqu’au 12.10.2027"
     }
   }
 }

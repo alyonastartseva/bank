@@ -23,9 +23,8 @@ const CardInfo = ({ card }: ICardInfoProps) => {
         bgcolor: "var(--color-item-bg)",
         borderRadius: "var(--radius-md)",
         p: "16px",
+        gap: "12px",
       }}
-
-      gap={"12px"}
     >
       <Typography sx={{ color: "var(--color-text-primary)", fontSize: "var(--font-md)" }}>
         Информация по карте
@@ -38,7 +37,7 @@ const CardInfo = ({ card }: ICardInfoProps) => {
         spacing={2}
       >
         <CopyItem title={t("addNewCard.cardNumber")} value={card.maskedPan} />
-        <HiddenItem title={"CVC/CVV"} value={card.cvv || "322"} />
+        <HiddenItem title={"CVC/CVV"} value={"***"} />
         <CopyItem
           title={t("addNewCard.expiryDate")}
           value={`${card.expiryMonth}/${card.expiryYear}`}
