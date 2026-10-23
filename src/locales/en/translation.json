@@ -717,5 +717,23 @@
       "annualRate": "Annual rate",
       "paymentDate": "until 12.10.2027"
     }
-  }
+  },
+  "accountOpeningSuccess": {
+  "back": "Back to accounts",
+  "title": "Your current account has been created!",
+  "description": "You can now use your account, add funds, and make transfers.",
+  "accountDetails": "New account details",
+  "accountName": "Current account",
+  "available": "Available",
+  "currency": "Currency",
+  "accountType": "Account type",
+  "current": "Current",
+  "status": "Status",
+  "active": "Active",
+  "blocked": "Blocked",
+  "notificationTitle": "You have successfully opened a current account!",
+  "notificationDescription": "All account information is available in the My Accounts section.",
+  "myAccounts": "Go to my accounts",
+  "topUp": "Top up account"
+}
 }
