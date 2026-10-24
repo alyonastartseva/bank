@@ -6,7 +6,7 @@ import {
   useGetMyAccountsQuery,
 } from "@/entities/account/api/account-api";
 import layoutStyles from "@/shared/styles/pageLayout.module.css";
-import React, { useEffect } from "react";
+import React, {useEffect, useState} from "react";
 import TransactionTable from "@/widgets/transactionTable/TransactionTable.tsx";
 import TransactionList from "@/widgets/transaction-list/TransactionList.tsx";
 
@@ -21,23 +21,26 @@ export default function StatisticsPage() {
   });
 
   const accountList = accountsData?.content || [];
-  const firstNetworkAccountId = accountList[0]?.id;
+  const [firstNetworkAccountId, setFirstNetworkAccountId] = useState<string>(
+    localStorage.getItem("lastAccountId") ??
+    searchParams.get("accountId") ??
+    ""
+  );
 
-  const accountId =
-    searchParams.get("accountId") ||
-    localStorage.getItem("lastAccountId") ||
-    firstNetworkAccountId;
+  useEffect(() => {
+    if (!firstNetworkAccountId && accountList.length > 0) {
+      setFirstNetworkAccountId(accountList[0].externalId);
+    }
+  }, [accountList, firstNetworkAccountId]);
+
+  const accountId = firstNetworkAccountId;
 
   useEffect(() => {
     if (accountId) {
       localStorage.setItem("lastAccountId", accountId);
-
-      // Если в URL пусто, записываем туда наш актуальный ID для красоты ссылок
-      if (!searchParams.get("accountId")) {
-        setSearchParams({ accountId }, { replace: true });
-      }
+      setSearchParams({ accountId }, { replace: true });
     }
-  }, [accountId, searchParams, setSearchParams]);
+  }, [accountId, setSearchParams]);
 
   const {
     data: balance,
@@ -49,6 +52,7 @@ export default function StatisticsPage() {
     pollingInterval: 30000,
   });
 
+
   const balanceData = balance
     ? {
         currency: balance.currency,
@@ -56,11 +60,14 @@ export default function StatisticsPage() {
       }
     : undefined;
 
+
   return (
     <Box className={layoutStyles.page}>
       <Box className={layoutStyles.container}>
         <div className={layoutStyles.stack}>
           <StatisticChart
+            setFirstNetworkAccountId={setFirstNetworkAccountId}
+            accountList={accountList}
             accountId={accountId}
             balance={balanceData}
             isLoading={isAccountsLoading || isLoading}

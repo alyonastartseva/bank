@@ -115,6 +115,7 @@ export const accountApi = baseApi.injectEndpoints({
       invalidatesTags: [
         { type: "Account", id: "List" },
         { type: "Balance", id: "List" },
+        { type: "Transaction", id: "LIST" },
       ],
     }),
   }),

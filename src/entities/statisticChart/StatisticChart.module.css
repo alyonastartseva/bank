@@ -122,3 +122,21 @@
 .chart :global(.MuiChartsGrid-verticalLine) {
   stroke: var(--color-chart-grid);
 }
+
+.containerFlex{
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  gap: 6px;
+}
+
+.select{
+  width: 150px;
+  height: 20px;
+}
+
+.containerFlex .labelAccount{
+  opacity: 0.6;
+  font-size: var(--font-sm);
+  color: var(--color-text-secondary);
+}

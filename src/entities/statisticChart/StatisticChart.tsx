@@ -4,12 +4,19 @@ import Typography from "@mui/material/Typography";
 import { LineChart } from "@mui/x-charts/LineChart";
 import styles from "./StatisticChart.module.css";
 import { useTranslation } from "react-i18next";
+import {MenuItem, Select} from "@mui/material";
+import type { SelectChangeEvent } from '@mui/material';
+import type {
+  Account,
+} from "@/entities/account/model/types.ts";
 interface StatisticChartProps {
   accountId?: string;
   balance?: { currency: string; balance: number };
   isLoading?: boolean;
   error?: unknown;
   onRefresh?: () => void;
+  accountList: Account[];
+  setFirstNetworkAccountId: (id: string) => void;
 }
 
 const useDataTransaction = () => {
@@ -33,23 +40,28 @@ export default function StatisticChart({
   balance,
   isLoading = false,
   error,
+  accountId,
+  accountList,
+  setFirstNetworkAccountId,
 }: StatisticChartProps) {
   const data = useDataTransaction();
   const { t } = useTranslation();
   const [selected, setSelected] = React.useState<string>(() => t("data.jan"));
+  const [selectedAccount, setSelectedAccount] = React.useState<string>(accountId || "")
   const selectedIndex = data.months.indexOf(selected);
+  const AccountNumber = accountList.map((account) => {return account.externalId})
 
   const getDisplayBalance = React.useMemo(() => {
     if (isLoading) {
-      return t("common.loading") || "Загрузка...";
+      return t("common.loading");
     }
 
     if (error) {
-      return "Ошибка загрузки";
+      return t("transactionLatest.errorMessage");
     }
 
     if (!balance) {
-      return "$8,545.00";
+      return t("transactionLatest.errorMessage");
     }
 
     const balanceValue = balance.balance;
@@ -64,6 +76,12 @@ export default function StatisticChart({
 
     return `${balance.currency || ""} ${balanceValue.toFixed(2)}`;
   }, [balance, isLoading, error, t]);
+
+  const handleSelectChange = (event: SelectChangeEvent) => {
+    const value = event.target.value;
+    setSelectedAccount(value);
+    setFirstNetworkAccountId(value);
+  }
 
   return (
     <Box className={styles.root}>
@@ -80,6 +98,20 @@ export default function StatisticChart({
         >
           {t("accountsManagement.balance")}
         </Typography>
+        <Box className={styles.containerFlex}>
+          <Typography variant="body2" className={styles.labelAccount}>
+            {t("accountsManagement.accountNumber")}:
+          </Typography>
+          <Select
+            value={selectedAccount}
+            className={styles.select}
+            onChange={(event) => handleSelectChange(event)}
+          >
+            {AccountNumber.map((id) => (
+              <MenuItem value={id}>{id}</MenuItem>
+            ))}
+          </Select>
+        </Box>
 
         <Typography
           className={styles.balance}
