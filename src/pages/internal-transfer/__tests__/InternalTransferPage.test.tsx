@@ -22,6 +22,7 @@ vi.mock("react-i18next", () => ({
         "a2a.fetchErrors.accounts": "Ошибка загрузки счетов, попробуйте позже",
         "a2a.fetchErrors.transactions": "Ошибка загрузки переводов, попробуйте позже",
         "a2a.toasts.success": "Средства успешно переведены!",
+        "a2a.toasts.error": "Произошла ошибка перевода!",
         "a2a.internalTransfer.from": "Откуда",
         "a2a.internalTransfer.to": "Куда",
         "a2a.internalTransfer.amount": "Сумма перевода",
@@ -257,8 +258,8 @@ describe("Тестирование UI и интеграции с API InternalTra
         expect.objectContaining({
           type: "toast/showToast",
           payload: {
-            message: "Средства успешно переведены! Error: Недостаточно средств",
-            type: ToastTypeEnum.Success,
+            message: "Произошла ошибка перевода! Error: Недостаточно средств",
+            type: ToastTypeEnum.Error,
           },
         })
       );

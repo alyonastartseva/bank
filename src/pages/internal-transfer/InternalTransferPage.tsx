@@ -53,8 +53,8 @@ const InternalTransferPage = () => {
 
       dispatch(
         showToast({
-          message: `${t("a2a.toasts.success")} ${error}`,
-          type: ToastTypeEnum.Success,
+          message: `${t("a2a.toasts.error")} ${error}`,
+          type: ToastTypeEnum.Error,
         })
       );
     } finally {
