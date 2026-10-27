@@ -88,8 +88,7 @@ export function Navigation({ variant = "default" }: NavigationProps) {
   const { pathname } = useLocation();
   const isOpenAccountActive = pathname === AppRoutes.OPEN_ACCOUNT;
 
-  const login = JSON.parse(String(localStorage.getItem("bank_user")));
-  const { signOut } = useAuth(login);
+  const { signOut } = useAuth();
   const navItems = useNavItems();
   const logoutItem = useLogoutItem();
   return (

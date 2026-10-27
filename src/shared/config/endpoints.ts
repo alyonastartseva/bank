@@ -7,6 +7,9 @@ enum API_BASE_URLS {
 }
 
 export const API_ENDPOINTS = {
+  AUTH: {
+    LOGIN: "/account-service/api/auth/login",
+  },
   ACCOUNT: {
     GET_BY_ID: (id: string) => API_BASE_URLS.ACCOUNT + `/accounts/${id}`,
     GET_BALANCE: (id: string) => API_BASE_URLS.ACCOUNT + `/accounts/${id}/balance`,
