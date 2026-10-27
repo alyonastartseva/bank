@@ -40,4 +40,5 @@ export enum AppRoutes {
   PHONE_TRANSFER = "/phone-transfer",
   INFO_CARD = "/info-card",
   LOAN_APPLICATION = "/loan",
+  ACCOUNT_OPENING_SUCCESS = "/open-account/success",
 }

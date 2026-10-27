@@ -40,6 +40,7 @@ import OpenCurrentAccountPage from "@/pages/open-current-account/OpenCurrentAcco
 import LoanApplicationPage from "@/pages/loan-application";
 import OpenAccountPage from "@/pages/open-account/OpenAccountPage";
 import PassportDataPage from "@/pages/passportData/PassportDataPage";
+import AccountOpeningSuccessPage from "@/pages/account-opening-success/AccountOpeningSuccessPage";
 import CardPage from "@/pages/card/CardPage.tsx";
 import CardManagementPage from "@/pages/card-management/CardManagementPage.tsx";
 import InternalTransferPage from "@/pages/internal-transfer/InternalTransferPage.tsx";
@@ -78,6 +79,7 @@ const router = createBrowserRouter([
       { path: AppRoutes.OPEN_CURRENT_ACCOUNT, element: <OpenCurrentAccountPage /> },
       { path: AppRoutes.INTERNAL_TRANSFER, element: <InternalTransferPage /> },
       { path: AppRoutes.OPEN_ACCOUNT, element: <OpenAccountPage /> },
+      { path: AppRoutes.ACCOUNT_OPENING_SUCCESS, element: <AccountOpeningSuccessPage />, },
       {
         path: AppRoutes.CARD,
         element: <CardPage />,
