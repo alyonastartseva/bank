@@ -3,6 +3,7 @@ import { Box, CircularProgress } from "@mui/material";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import { useCreateAccountMutation } from "@/entities/account/api/account-api";
 
 import { PageHeader } from "./components/PageHeader/PageHeader";
 import { AccountStepper } from "./components/AccountStepper/AccountStepper";
@@ -18,43 +19,37 @@ export default function OpenCurrentAccountPage() {
   const { t } = useTranslation();
 
   const [gender, setGender] = useState<"male" | "female">("male");
-  const [isLoading, setIsLoading] = useState(false);
+  const [createAccount, { isLoading }] = useCreateAccountMutation();
+
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setIsLoading(true);
+
+    const requestBody = {
+  userId: "1",
+  initialBalance: 0,
+  currency: "RUB",
+  accountType: "CHECKING",
+} as const;
 
     try {
-      const requestBody = {
-        userId: "1",
-        initialBalance: 0,
-        currency: "RUB",
-        accountType: "CHECKING",
-      };
+      await createAccount(requestBody).unwrap();
+      alert("Счет успешно создан");
+      navigate(-1);
+    } catch (error: unknown) {
+      console.error("Не удалось создать счет:", error);
 
-      const response = await fetch("/api/accounts", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(requestBody),
-      });
+      const serverError = error as { status?: number };
 
-      if (response.status === 201) {
-        alert("Счет успешно создан");
-        navigate(-1);
-      } else if (response.status === 400) {
+      if (serverError?.status === 400) {
         alert("Ошибка валидации входных данных");
-      } else if (response.status === 404) {
+      } else if (serverError?.status === 404) {
         alert("Пользователь не найден");
-      } else if (response.status === 409) {
+      } else if (serverError?.status === 409) {
         alert("Конфликт: превышен лимит счетов");
+      } else {
+        alert("Не удалось связаться с сервером");
       }
-    } catch (error) {
-      console.error("Сетевая ошибка:", error);
-      alert("Не удалось связаться с сервером");
-    } finally {
-      setIsLoading(false);
     }
   };
 
