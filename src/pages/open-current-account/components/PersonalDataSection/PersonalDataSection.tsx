@@ -1,4 +1,4 @@
-import { Box } from "@mui/material";
+import { Box, Grid } from "@mui/material";
 import { useTranslation } from "react-i18next";
 import { InputField } from "@/shared/ui/InputField/InputField";
 
@@ -19,63 +19,77 @@ export function PersonalDataSection({ gender, setGender }: PersonalDataSectionPr
 
   return (
     <>
-      <Box className={styles.inputGrid3}>
-        <InputField
-          label={t("openCurrentAccountPage.fields.lastName")}
-          placeholder={t("openCurrentAccountPage.placeholders.lastName")}
-          icon={<PersonOutlineIcon />}
-        />
-        <InputField
-          label={t("openCurrentAccountPage.fields.firstName")}
-          placeholder={t("openCurrentAccountPage.placeholders.firstName")}
-          icon={<PersonOutlineIcon />}
-        />
-        <InputField
-          label={t("openCurrentAccountPage.fields.middleName")}
-          placeholder={t("openCurrentAccountPage.placeholders.middleName")}
-          icon={<PersonOutlineIcon />}
-        />
-      </Box>
+      <Grid container spacing={2.5} sx={{ width: "100%", m: 0 }}>
+        <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+          <InputField
+            label={t("openCurrentAccountPage.fields.lastName")}
+            placeholder={t("openCurrentAccountPage.placeholders.lastName")}
+            icon={<PersonOutlineIcon />}
+          />
+        </Grid>
 
-      <Box className={styles.inputGrid2}>
-        <InputField
-          label={t("openCurrentAccountPage.fields.birthDate")}
-          placeholder={t("openCurrentAccountPage.placeholders.birthDate")}
-          icon={<CalendarTodayIcon />}
-        />
-        <Box className={styles.inputGroup}>
-          <label className={styles.label}>
-            {t("openCurrentAccountPage.fields.gender")}
-          </label>
-          <Box className={styles.genderToggle}>
-            <button
-              className={`${styles.genderBtn} ${gender === "male" ? styles.activeGender : ""}`}
-              onClick={() => setGender("male")}
-            >
-              {t("openCurrentAccountPage.gender.male")}
-            </button>
-            <button
-              className={`${styles.genderBtn} ${gender === "female" ? styles.activeGender : ""}`}
-              onClick={() => setGender("female")}
-            >
-              {t("openCurrentAccountPage.gender.female")}
-            </button>
+        <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+          <InputField
+            label={t("openCurrentAccountPage.fields.firstName")}
+            placeholder={t("openCurrentAccountPage.placeholders.firstName")}
+            icon={<PersonOutlineIcon />}
+          />
+        </Grid>
+
+        <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+          <InputField
+            label={t("openCurrentAccountPage.fields.middleName")}
+            placeholder={t("openCurrentAccountPage.placeholders.middleName")}
+            icon={<PersonOutlineIcon />}
+          />
+        </Grid>
+
+        <Grid size={{ xs: 12, sm: 6 }}>
+          <InputField
+            label={t("openCurrentAccountPage.fields.birthDate")}
+            placeholder={t("openCurrentAccountPage.placeholders.birthDate")}
+            icon={<CalendarTodayIcon />}
+          />
+        </Grid>
+
+        <Grid size={{ xs: 12, sm: 6 }}>
+          <Box className={styles.inputGroup}>
+            <label className={styles.label}>
+              {t("openCurrentAccountPage.fields.gender")}
+            </label>
+            <Box className={styles.genderToggle}>
+              <button
+                className={`${styles.genderBtn} ${gender === "male" ? styles.activeGender : ""}`}
+                onClick={() => setGender("male")}
+              >
+                {t("openCurrentAccountPage.gender.male")}
+              </button>
+              <button
+                className={`${styles.genderBtn} ${gender === "female" ? styles.activeGender : ""}`}
+                onClick={() => setGender("female")}
+              >
+                {t("openCurrentAccountPage.gender.female")}
+              </button>
+            </Box>
           </Box>
-        </Box>
-      </Box>
+        </Grid>
 
-      <Box className={styles.inputGrid2}>
-        <InputField
-          label={t("openCurrentAccountPage.fields.phone")}
-          placeholder={t("openCurrentAccountPage.placeholders.phone")}
-          icon={<PhoneOutlinedIcon />}
-        />
-        <InputField
-          label={t("openCurrentAccountPage.fields.email")}
-          placeholder="example@mail.ru"
-          icon={<MailOutlineIcon />}
-        />
-      </Box>
+        <Grid size={{ xs: 12, sm: 6 }}>
+          <InputField
+            label={t("openCurrentAccountPage.fields.phone")}
+            placeholder={t("openCurrentAccountPage.placeholders.phone")}
+            icon={<PhoneOutlinedIcon />}
+          />
+        </Grid>
+
+        <Grid size={{ xs: 12, sm: 6 }}>
+          <InputField
+            label={t("openCurrentAccountPage.fields.email")}
+            placeholder="example@mail.ru"
+            icon={<MailOutlineIcon />}
+          />
+        </Grid>
+      </Grid>
     </>
   );
 }
