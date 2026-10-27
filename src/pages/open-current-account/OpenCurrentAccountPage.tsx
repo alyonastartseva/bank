@@ -21,16 +21,15 @@ export default function OpenCurrentAccountPage() {
   const [gender, setGender] = useState<"male" | "female">("male");
   const [createAccount, { isLoading }] = useCreateAccountMutation();
 
-
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     const requestBody = {
-  userId: "1",
-  initialBalance: 0,
-  currency: "RUB",
-  accountType: "CHECKING",
-} as const;
+      userId: "1",
+      initialBalance: 0,
+      currency: "RUB",
+      accountType: "CHECKING",
+    } as const;
 
     try {
       await createAccount(requestBody).unwrap();
