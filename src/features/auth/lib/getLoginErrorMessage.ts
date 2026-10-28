@@ -1,27 +1,24 @@
+const LOGIN_ERROR_MESSAGES: Record<string, string> = {
+  400: "Проверьте правильность ввёденных данных.",
+  401: "Неверный email или пароль.",
+  403: "Доступ к аккаунту запрещён.",
+  429: "Слишком много попыток входа. Попробуйте позже.",
+  FETCH_ERROR: "Не удалось связаться с сервером.",
+  TIMEOUT_ERROR: "Превышено время ожидания ответа сервера.",
+};
+
+const DEFAULT_LOGIN_ERROR_MESSAGE = "Не удалось войти в аккаунт. Попробуйте позже";
+
 export const getLoginErrorMessage = (error: unknown): string => {
-  const status =
-    error !== null && typeof error === "object" && "status" in error
-      ? error.status
-      : undefined;
-
-  switch (status) {
-    case 400:
-      return "Проверьте правильность ввёденных данных.";
-
-    case 401:
-      return "Неверный email или пароль.";
-
-    case 403:
-      return "Доступ к аккаунту запрещён.";
-
-    case 429:
-      return "Слишком много попыток входа. Попробуйте позже.";
-
-    case "FETCH_ERROR":
-    case "TIMEOUT_ERROR":
-      return "Не удалось связаться с сервером.";
-
-    default:
-      return "Не удалось войти в аккаунт. Попробуйте позже.";
+  if (error === null || typeof error !== "object" || !("status" in error)) {
+    return DEFAULT_LOGIN_ERROR_MESSAGE;
   }
+
+  const status = error.status;
+
+  if (typeof status !== "number" && typeof status !== "string") {
+    return DEFAULT_LOGIN_ERROR_MESSAGE;
+  }
+
+  return LOGIN_ERROR_MESSAGES[String(status)] ?? DEFAULT_LOGIN_ERROR_MESSAGE;
 };
