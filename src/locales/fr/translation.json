@@ -359,7 +359,15 @@
     },
     "submitButton": "Suivant",
     "sidebarTitle": "Vos données sont protégées",
-    "sidebarDesc": "Nous garantissons une confidentialité et une sécurité totales de vos informations."
+    "sidebarDesc": "Nous garantissons une confidentialité et une sécurité totales de vos informations.",
+
+    "success": "Compte créé avec succès",
+    "errors": {
+      "validation": "Erreur de validation des données",
+      "userNotFound": "Utilisateur introuvable",
+      "accountLimit": "Conflit : limite de comptes dépassée",
+      "network": "Impossible de contacter le serveur"
+    }
   },
 
   "advantages": {

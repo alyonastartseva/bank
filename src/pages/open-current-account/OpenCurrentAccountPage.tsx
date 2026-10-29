@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { useCreateAccountMutation } from "@/entities/account/api/account-api";
+import { useSelector } from "react-redux";
 
 import { PageHeader } from "./components/PageHeader/PageHeader";
 import { AccountStepper } from "./components/AccountStepper/AccountStepper";
@@ -17,6 +18,7 @@ import layoutStyles from "@/shared/styles/pageLayout.module.css";
 export default function OpenCurrentAccountPage() {
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const userId = useSelector((state: { user?: { id?: string } }) => state.user?.id);
 
   const [gender, setGender] = useState<"male" | "female">("male");
   const [createAccount, { isLoading }] = useCreateAccountMutation();
@@ -24,8 +26,13 @@ export default function OpenCurrentAccountPage() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
+    if (!userId) {
+      alert(t("openCurrentAccountPage.errors.userNotFound"));
+      return;
+    }
+
     const requestBody = {
-      userId: "1",
+      userId,
       initialBalance: 0,
       currency: "RUB",
       accountType: "CHECKING",
@@ -33,7 +40,7 @@ export default function OpenCurrentAccountPage() {
 
     try {
       await createAccount(requestBody).unwrap();
-      alert("Счет успешно создан");
+      alert(t("openCurrentAccountPage.success"));
       navigate(-1);
     } catch (error: unknown) {
       console.error("Не удалось создать счет:", error);
@@ -41,13 +48,13 @@ export default function OpenCurrentAccountPage() {
       const serverError = error as { status?: number };
 
       if (serverError?.status === 400) {
-        alert("Ошибка валидации входных данных");
+        alert(t("openCurrentAccountPage.errors.validation"));
       } else if (serverError?.status === 404) {
-        alert("Пользователь не найден");
+        alert(t("openCurrentAccountPage.errors.userNotFound"));
       } else if (serverError?.status === 409) {
-        alert("Конфликт: превышен лимит счетов");
+        alert(t("openCurrentAccountPage.errors.accountLimit"));
       } else {
-        alert("Не удалось связаться с сервером");
+        alert(t("openCurrentAccountPage.errors.serverUnavailable"));
       }
     }
   };

@@ -358,7 +358,14 @@
     },
     "submitButton": "Weiter",
     "sidebarTitle": "Ihre Daten sind geschützt",
-    "sidebarDesc": "Wir garantieren absolute Vertraulichkeit und Sicherheit Ihrer Informationen."
+    "sidebarDesc": "Wir garantieren absolute Vertraulichkeit und Sicherheit Ihrer Informationen.",
+    "success": "Konto erfolgreich erstellt",
+    "errors": {
+      "validation": "Fehler bei der Eingabevalidierung",
+      "userNotFound": "Benutzer nicht gefunden",
+      "accountLimit": "Konflikt: Kontolimit überschritten",
+      "network": "Verbindung zum Server fehlgeschlagen"
+    }
   },
 
   "advantages": {

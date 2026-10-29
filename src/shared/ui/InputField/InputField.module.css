@@ -26,10 +26,11 @@
 }
 
 .inputIcon {
-  color: rgba(0, 0, 0, 0.4) !important;
+    color: var(--color-icon-muted, rgba(0, 0, 0, 0.4));
   margin-right: 12px;
   display: flex;
   align-items: center;
+  flex-shrink: 0;
 }
 
 .inputIcon svg {
