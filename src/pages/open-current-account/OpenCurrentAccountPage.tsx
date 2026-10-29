@@ -32,12 +32,12 @@ export default function OpenCurrentAccountPage() {
       return;
     }
 
-   const requestBody = {
-  userId: String(userId),
-  initialBalance: 0,
-  currency: "RUB",
-  accountType: "CHECKING",
-} as const;
+    const requestBody = {
+      userId: String(userId),
+      initialBalance: 0,
+      currency: "RUB",
+      accountType: "CHECKING",
+    } as const;
 
     try {
       await createAccount(requestBody).unwrap();
