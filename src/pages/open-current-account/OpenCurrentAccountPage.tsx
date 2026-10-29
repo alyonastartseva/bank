@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { useCreateAccountMutation } from "@/entities/account/api/account-api";
-import { useSelector } from "react-redux";
+import { useAppSelector } from "@/shared/hooks/hooksReducer";
 
 import { PageHeader } from "./components/PageHeader/PageHeader";
 import { AccountStepper } from "./components/AccountStepper/AccountStepper";
@@ -18,7 +18,8 @@ import layoutStyles from "@/shared/styles/pageLayout.module.css";
 export default function OpenCurrentAccountPage() {
   const navigate = useNavigate();
   const { t } = useTranslation();
-  const userId = useSelector((state: { user?: { id?: string } }) => state.user?.id);
+
+  const userId = useAppSelector((state) => state.bank.user.id);
 
   const [gender, setGender] = useState<"male" | "female">("male");
   const [createAccount, { isLoading }] = useCreateAccountMutation();
@@ -31,12 +32,12 @@ export default function OpenCurrentAccountPage() {
       return;
     }
 
-    const requestBody = {
-      userId,
-      initialBalance: 0,
-      currency: "RUB",
-      accountType: "CHECKING",
-    } as const;
+   const requestBody = {
+  userId: String(userId),
+  initialBalance: 0,
+  currency: "RUB",
+  accountType: "CHECKING",
+} as const;
 
     try {
       await createAccount(requestBody).unwrap();

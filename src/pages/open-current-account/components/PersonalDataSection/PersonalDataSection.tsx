@@ -59,12 +59,14 @@ export function PersonalDataSection({ gender, setGender }: PersonalDataSectionPr
             </label>
             <Box className={styles.genderToggle}>
               <button
+               type="button"
                 className={`${styles.genderBtn} ${gender === "male" ? styles.activeGender : ""}`}
                 onClick={() => setGender("male")}
               >
                 {t("openCurrentAccountPage.gender.male")}
               </button>
               <button
+               type="button"
                 className={`${styles.genderBtn} ${gender === "female" ? styles.activeGender : ""}`}
                 onClick={() => setGender("female")}
               >
