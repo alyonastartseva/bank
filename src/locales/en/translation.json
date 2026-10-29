@@ -406,7 +406,7 @@
     "sidebarTitle": "Your data is secure",
     "sidebarDesc": "We guarantee complete confidentiality and security of your information.",
 
-       "success": "Account successfully created",
+    "success": "Account successfully created",
     "errors": {
       "validation": "Input validation error",
       "userNotFound": "User not found",

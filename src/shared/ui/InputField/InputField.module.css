@@ -26,7 +26,7 @@
 }
 
 .inputIcon {
-    color: var(--color-icon-muted, rgba(0, 0, 0, 0.4));
+  color: var(--color-icon-muted, rgba(0, 0, 0, 0.4));
   margin-right: 12px;
   display: flex;
   align-items: center;
