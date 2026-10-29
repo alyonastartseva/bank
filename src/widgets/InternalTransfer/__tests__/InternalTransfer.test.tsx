@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { renderWithProviders } from "@/shared/test/renderWithProviders.tsx";
 import InternalTransfer from "../InternalTransfer";
 import type { Account } from "@/entities/account/model/types.ts";
-import { mockAccounts } from "../../../pages/internal-transfer/__tests__/constants";
+import { mockAccounts } from "@/pages/internal-transfer/__tests__/constants";
 
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({
@@ -17,7 +17,7 @@ vi.mock("react-i18next", () => ({
         "a2a.internalTransfer.messagePlaceholder": "Например: на накопления",
         "a2a.transactionSubmit": "Перевести",
         "a2a.available": "Доступно",
-        "a2a.transactionSubmitting": "Переводим..."
+        "a2a.transactionSubmitting": "Переводим...",
       };
       return translations[key] || key;
     },
@@ -25,8 +25,7 @@ vi.mock("react-i18next", () => ({
 }));
 
 describe("Тестирование UI виджета формы InternalTransfer", () => {
-  
-  it("1. Валидация суммы перевода: кнопка 'Перевести' остается заблокированной, если сумма перевода равна 0 или пустая", async () => {
+  it("1. Валидация суммы перевода: кнопка 'Перевести' остается заблокированной, если сумма перевода равна 0 или пустая и корректно реагирует, при нижних граничных значениях", async () => {
     const user = userEvent.setup();
     const mockSubmitHandler = vi.fn();
 
@@ -39,7 +38,7 @@ describe("Тестирование UI виджета формы InternalTransfer
     );
 
     const submitButton = screen.getByRole("button", { name: "Перевести" });
-    
+
     expect(submitButton).toBeDisabled();
 
     const amountInput = screen.getByPlaceholderText("0.00");
@@ -47,9 +46,19 @@ describe("Тестирование UI виджета формы InternalTransfer
 
     expect(submitButton).toBeDisabled();
     expect(mockSubmitHandler).not.toHaveBeenCalled();
+
+    await user.clear(amountInput);
+
+    await user.type(amountInput, "0.01");
+
+    expect(submitButton).not.toBeDisabled();
+    await user.click(submitButton);
+
+    expect(mockSubmitHandler).toHaveBeenCalledTimes(1);
+
   });
 
-  it("2. Валидация суммы перевода: кнопка 'Перевести' остается заблокированной, если сумма превышает доступный баланс счета списания", async () => {
+  it("2. Валидация суммы перевода: кнопка 'Перевести' остается заблокированной, если сумма превышает доступный баланс счета списания и корректо реагирует при верхних граничных значениях", async () => {
     const user = userEvent.setup();
     const mockSubmitHandler = vi.fn();
 
@@ -62,13 +71,30 @@ describe("Тестирование UI виджета формы InternalTransfer
     );
 
     const amountInput = screen.getByPlaceholderText("0.00");
-    
-    await user.type(amountInput, "6000");
 
     const submitButton = screen.getByRole("button", { name: "Перевести" });
-    
+
+    await user.type(amountInput, "6000");
+
     expect(submitButton).toBeDisabled();
     expect(mockSubmitHandler).not.toHaveBeenCalled();
+
+    await user.clear(amountInput);
+
+    await user.type(amountInput, "5000.01");
+
+    expect(submitButton).toBeDisabled();
+    expect(mockSubmitHandler).not.toHaveBeenCalled();
+
+    await user.clear(amountInput);
+
+    await user.type(amountInput, "4999.99");
+
+    expect(submitButton).not.toBeDisabled();
+
+    await user.click(submitButton);
+
+    expect(mockSubmitHandler).toHaveBeenCalledTimes(1);
   });
 
   it("3. Опциональное поле: успешно вызывает обработчик отправки, при корректно введенных данных, но с пустой строкой в message, если комментарий не заполнен", async () => {
@@ -117,16 +143,45 @@ describe("Тестирование UI виджета формы InternalTransfer
 
     const fromStageContainer = screen.getByText("Откуда").parentElement?.parentElement;
 
-    const fromSelectButton = within(fromStageContainer!).getByRole("button", { name: /4111/ });
+    const fromSelectButton = within(fromStageContainer!).getByRole("button", {
+      name: /4111/,
+    });
     await user.click(fromSelectButton);
 
-    const collapseContainer = fromStageContainer!.querySelector(".MuiCollapse-root");
+    const fromCollapseContainer = fromStageContainer!.querySelector(".MuiCollapse-root");
 
-    const dropdownButtons = within(collapseContainer as HTMLElement).queryAllByRole("button");
-    
-    const forbiddenOption = dropdownButtons.find(element => element.textContent?.includes("5222"));
-    
-    expect(forbiddenOption).toBeUndefined();
+    const fromDropdownButtons = within(fromCollapseContainer as HTMLElement).queryAllByRole(
+      "button"
+    );
+
+    const forbiddenOptionInFrom = fromDropdownButtons.find((element) =>
+      element.textContent?.includes("5222")
+    );
+
+    expect(forbiddenOptionInFrom).toBeUndefined();
+
+    await user.click(fromSelectButton);
+
+    const toStageContainer = screen.getByText("Куда").parentElement?.parentElement;
+
+    const toSelectButton = within(toStageContainer!).getByRole("button", {
+      name: /5222/,
+    });
+
+    await user.click(toSelectButton);
+
+    const toCollapseContainer = toStageContainer!.querySelector(".MuiCollapse-root");
+
+    const toDropdownButtons = within(toCollapseContainer as HTMLElement).queryAllByRole(
+      "button"
+    );
+
+    const forbiddenOptionInTo = toDropdownButtons.find((element) =>
+      element.textContent?.includes("4111")
+    );
+
+    expect(forbiddenOptionInTo).toBeUndefined();
+
   });
 
   it("5. Состояние отправки: блокирует кнопку 'Перевести' и меняет её текст на 'Переводим...' после нажатия", () => {
@@ -135,23 +190,39 @@ describe("Тестирование UI виджета формы InternalTransfer
     renderWithProviders(
       <InternalTransfer
         accounts={mockAccounts.content}
-        isSubmitting={true} 
+        isSubmitting={true}
         submitHandler={mockSubmitHandler}
       />
     );
 
     const submittingButton = screen.getByRole("button", { name: "Переводим..." });
-    
+
     expect(submittingButton).toBeDisabled();
   });
 
   it("6. Изменение доступных средств под инпутом 'Сумма перевода': изменяет значение в строке 'Доступно' при переключении счета списания", async () => {
+    const user = userEvent.setup();
     const mockSubmitHandler = vi.fn();
 
-    const { rerender } = renderWithProviders(
+    const mockThreeAccounts: Account[] = [
+      ...mockAccounts.content,
+      {
+        id: "3",
+        accountId: 103,
+        externalId: "ACC-6333",
+        accountNumber: "6333",
+        userId: 1,
+        initialBalance: 350,
+        balance: 350.00,
+        currency: "RUB",
+        status: "active" as const,
+        createdAt: "",
+      },
+    ];
+
+    renderWithProviders(
       <InternalTransfer
-        key="form-1" 
-        accounts={mockAccounts.content}
+        accounts={mockThreeAccounts}
         isSubmitting={false}
         submitHandler={mockSubmitHandler}
       />
@@ -160,18 +231,22 @@ describe("Тестирование UI виджета формы InternalTransfer
     const availableTextNode = screen.getByText(/Доступно/);
     expect(availableTextNode.parentElement).toHaveTextContent("5000.00");
 
-    const flippedAccounts: Account[] = [mockAccounts.content[1], mockAccounts.content[0]];
+    const fromStageContainer = screen.getByText("Откуда").parentElement?.parentElement;
 
-    rerender(
-      <InternalTransfer
-        key="form-2"
-        accounts={flippedAccounts}
-        isSubmitting={false}
-        submitHandler={mockSubmitHandler}
-      />
+    const fromSelectButton = within(fromStageContainer!).getByRole("button", {
+      name: /4111/,
+    });
+    await user.click(fromSelectButton);
+
+    const fromCollapseContainer = fromStageContainer!.querySelector(".MuiCollapse-root");
+
+    const fromTargetDropdownButton = within(fromCollapseContainer as HTMLElement).getByRole(
+      "button", { name: /6333/, }
     );
 
+    await user.click(fromTargetDropdownButton);
+
     const newAvailableTextNode = screen.getByText(/Доступно/);
-    expect(newAvailableTextNode.parentElement).toHaveTextContent("100.00");
+    expect(newAvailableTextNode.parentElement).toHaveTextContent("350.00");
   });
 });
