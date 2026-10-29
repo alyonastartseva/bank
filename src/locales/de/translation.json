@@ -312,6 +312,66 @@
     "loading": "Laden...",
     "retry": "Wiederholen"
   },
+
+  "openCurrentAccountPage": {
+    "title": "Girokonto eröffnen",
+    "subtitle": "Bitte geben Sie Ihre persönlichen Daten ein, um ein Girokonto zu eröffnen.\nDies dauert nicht länger als 5 Minuten.",
+    "steps": {
+      "personalData": "Persönliche Daten",
+      "passportData": "Passdaten",
+      "confirmation": "Bestätigung"
+    },
+    "formTitle": "Persönliche Daten",
+    "stepBadge": "Schritt 1 von 3",
+    "fields": {
+      "lastName": "Nachname",
+      "firstName": "Vorname",
+      "middleName": "Mittlerer Name",
+      "birthDate": "Geburtsdatum",
+      "gender": "Geschlecht",
+      "phone": "Handynummer",
+      "email": "E-Mail"
+    },
+    "placeholders": {
+      "lastName": "Nachname eingeben",
+      "firstName": "Vorname eingeben",
+      "middleName": "Mittleren Namen eingeben",
+      "birthDate": "TT.MM.JJJJ",
+      "phone": "+49 (___) ___-____",
+      "city": "Stadt eingeben",
+      "street": "Straße eingeben",
+      "house": "Hausnummer eingeben",
+      "building": "Gebäude eingeben",
+      "apartment": "Wohnung eingeben"
+    },
+    "gender": {
+      "male": "Männlich",
+      "female": "Weiblich"
+    },
+    "address": {
+      "title": "Meldeadresse",
+      "city": "Stadt",
+      "street": "Straße",
+      "house": "Haus",
+      "building": "Gebäude",
+      "apartment": "Wohnung"
+    },
+    "submitButton": "Weiter",
+    "sidebarTitle": "Ihre Daten sind geschützt",
+    "sidebarDesc": "Wir garantieren absolute Vertraulichkeit und Sicherheit Ihrer Informationen."
+  },
+
+  "advantages": {
+    "reliable": {
+      "description": "Daten werden über einen sicheren Kanal übertragen"
+    },
+    "fast": {
+      "description": "Wir erfüllen die Anforderungen der Bankengesetzgebung"
+    },
+    "convenient": {
+      "description": "Wir verwenden moderne Verschlüsselungsmethoden"
+    }
+  },
   "infoCard": {
     "title": "Informationen zur Karte",
     "showDetails": "Details anzeigen",
@@ -353,6 +413,95 @@
     "business": {
       "title": "Geschäftskonto",
       "description": "Verwalten Sie die Finanzen Ihres Unternehmens bequem"
+    }
+  },
+
+  "passportDataPage": {
+    "title": "Girokonto eröffnen",
+    "subtitle": "Geben Sie Ihre Passdaten ein. Stellen Sie sicher, dass die Angaben mit Ihrem Dokument übereinstimmen.",
+    "formTitle": "Passdaten",
+    "stepBadge": "Schritt 2 von 3",
+    "russianPassport": "Pass der Russischen Föderation",
+
+    "fields": {
+      "series": "Pass-Serie und -Nummer",
+      "issueDate": "Ausstellungsdatum",
+      "issuedBy": "Ausgestellt von",
+      "departmentCode": "Behördenkennzahl",
+      "expiryDate": "Gültigkeitsdatum",
+      "birthPlace": "Geburtsort",
+      "uploadTitle": "Pass (Scan oder Foto)"
+    },
+
+    "placeholders": {
+      "series": "0000 000000",
+      "issueDate": "TT.MM.JJJJ",
+      "issuedBy": "Beispiel: Innenministerium Russlands für die Stadt Moskau",
+      "departmentCode": "000-000",
+      "expiryDate": "TT.MM.JJJJ",
+      "birthPlace": "Beispiel: Moskau"
+    },
+
+    "upload": {
+      "title": "Laden Sie ein Foto oder einen Scan Ihres Passes hoch",
+      "subtitle": "Format: JPG, PNG, PDF. Größe bis zu 10 MB"
+    },
+
+    "security": {
+      "title": "Datensicherheit",
+      "subtitle": "Wir verwenden moderne Verschlüsselungstechnologien und schützen Ihre persönlichen Daten zuverlässig."
+    },
+
+    "button": {
+      "back": "Zurück",
+      "continue": "Weiter"
+    }
+  },
+
+  "steps": {
+    "personalData": "Persönliche Daten",
+    "passportData": "Passdaten",
+    "confirmation": "Bestätigung"
+  },
+
+  "copy": "Kopieren",
+  "copied": "Kopiert!",
+  "show": "Anzeigen",
+  "hide": "Ausblenden",
+  "billingAddress": "Rechnungsadresse",
+  "noBillingAddress": "Nicht angegeben",
+  "a2a": {
+    "title": "Überweisung zwischen Konten",
+    "subtitle": "Überweisen Sie Geld schnell und ohne Gebühren zwischen Ihren eigenen Konten",
+    "toasts": {
+      "success": "Das Geld wurde erfolgreich überwiesen!",
+      "error": "Bei der Überweisung ist ein Fehler aufgetreten!"
+    },
+    "internalTransfer": {
+      "from": "Von",
+      "to": "An",
+      "amount": "Überweisungsbetrag",
+      "message": "Verwendungszweck",
+      "messageSub": "(optional)",
+      "messagePlaceholder": "Zum Beispiel: für Ersparnisse"
+    },
+    "available": "Verfügbar",
+    "transactionSubmit": "Überweisen",
+    "transactionSubmitting": "Wird überwiesen...",
+    "fastTransfers": {
+      "title": "Schnelle Überweisungen",
+      "subtitle": "Sie können jederzeit gebührenfrei Geld zwischen Ihren eigenen Konten überweisen."
+    },
+    "account": "Konto",
+    "currentAccount": "Girokonto",
+    "myAccounts": "Meine Konten",
+    "allAccounts": "Alle Konten",
+    "lastTransactions": "Letzte Überweisungen",
+    "all": "Alle",
+    "onAccount": "Auf Konto",
+    "fetchErrors": {
+      "accounts": "Konten konnten nicht geladen werden. Bitte versuchen Sie es später erneut.",
+      "transactions": "Überweisungen konnten nicht geladen werden. Bitte versuchen Sie es später erneut."
     }
   },
   "topUp": {
@@ -418,6 +567,109 @@
       "title": "Noch Fragen?",
       "description": "Unsere Spezialisten helfen Ihnen bei der Auswahl des passenden Kontos",
       "linkText": "Support kontaktieren"
+    }
+  },
+  "savingsConditions": {
+    "title": "Bedingungen für das Sparkonto",
+    "subtitle": "Behalten Sie die Bedingungen Ihres Sparkontos schnell und ohne Provisionen im Blick",
+    "tabs": {
+      "conditions": "Bedingungen",
+      "rates": "Zinssätze",
+      "deposit": "Einzahlung",
+      "withdrawal": "Auszahlung",
+      "faq": "FAQ"
+    },
+    "summary": {
+      "rateLabel": "Zinssatz",
+      "rateValue": "bis zu 6,5%",
+      "ratePeriod": "pro Jahr",
+      "periodLabel": "Kontolaufzeit",
+      "periodValue": "Unbefristet"
+    },
+    "details": {
+      "more": "Mehr",
+      "rateTitle": "Zinsberechnung",
+      "rateDesc": "Die Zinsen werden täglich auf den tatsächlichen Saldo am Tagesende berechnet und einmal im Monat ausgezahlt.",
+      "minAmountTitle": "Mindestguthaben",
+      "minAmountDesc": "Es gibt keine Anforderungen an ein Mindestguthaben. Sie können jeden beliebigen Betrag auf dem Konto führen.",
+      "depositTitle": "Kontoeinzahlung",
+      "depositDesc": "Laden Sie Ihr Konto jederzeit kostenlos über die mobile App, das Online-Banking oder Geldautomaten auf.",
+      "withdrawalTitle": "Teilabhebungen",
+      "withdrawalDesc": "Heben Sie Geld ab, wann immer Sie es brauchen. Der historische Zinssatz bleibt vollständig erhalten.",
+      "insuranceTitle": "Einlagensicherung",
+      "insuranceDesc": "Alle Gelder bis zu 1,4 Millionen Rubel sind über die Agentur für Einlagensicherung vollständig versichert."
+    },
+    "alert": {
+      "title": "Wichtig zu wissen",
+      "desc": "Die Bank behält sich das Recht vor, Zinssätze und Kontobedingungen gemäß dem öffentlichen Angebot zu ändern. Kunden werden vorab benachrichtigt."
+    }
+  },
+  "loanApplication": {
+    "title": "Kredit beantragen",
+    "description": "Geben Sie die erforderlichen Informationen ein, um Ihren Kredit zu berechnen und zu beantragen",
+    "continue": "Weiter",
+    "calculateAnother": "Andere Option berechnen",
+    "amount": {
+      "title": "Kreditbetrag",
+      "changeCurrency": "Währung ändern",
+      "availableUpTo": "Verfügbar bis zu"
+    },
+    "paymentType": {
+      "title": "Rückzahlungsart",
+      "annuity": "Annuitätendarlehen",
+      "annuityDescription": "Gleichbleibende monatliche Raten",
+      "differentiated": "Ratentilgung",
+      "differentiatedDescription": "Sinkende monatliche Raten"
+    },
+    "calculation": {
+      "title": "Vorläufige Berechnung",
+      "monthlyPayment": "Monatliche Rate",
+      "interestRate": "Zinssatz",
+      "perYear": "pro Jahr",
+      "overpayment": "Gesamte Zinskosten",
+      "totalAmount": "Gesamtrückzahlung"
+    },
+    "term": {
+      "title": "Kreditlaufzeit",
+      "months_one": "{{count}} Monat",
+      "months_other": "{{count}} Monate"
+    },
+    "info": {
+      "notice": "Die endgültigen Konditionen werden Ihnen nach Prüfung Ihres Antrags durch die Bank mitgeteilt"
+    }
+  },
+  "accountsPage": {
+    "title": "Meine Konten",
+    "subtitle": "Verwalten Sie Ihre Konten, Einlagen und andere Produkte",
+    "accounts": "Konten",
+    "deposits": "Einlagen",
+    "savings": "Sparkonten",
+    "credits": "Kredite",
+    "all": "Alle",
+    "openAccount": "Konto eröffnen",
+    "openDeposit": "Einlage eröffnen",
+    "topUp": "Aufladen",
+    "transfer": "Überweisen",
+    "payment": "Zahlung:",
+    "actionSubtitles": {
+      "openAccount": "Kostenlos und online",
+      "openDeposit": "Attraktive Konditionen",
+      "topUp": "Auf beliebige Weise",
+      "transfer": "Zwischen Ihren Konten"
+    },
+    "showAll": {
+      "deposits": "Alle Einlagen",
+      "savings": "Alle Sparkonten",
+      "credits": "Alle Kredite"
+    },
+    "items": {
+      "currentAccount": "Girokonto",
+      "currencyAccount": "Fremdwährungskonto",
+      "reliableDeposit": "Zuverlässige Einlage",
+      "savingsAccount": "Sparkonto",
+      "consumerCredit": "Verbraucherkredit",
+      "annualRate": "Jahreszinssatz",
+      "paymentDate": "bis 12.10.2027"
     }
   }
 }
