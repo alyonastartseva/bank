@@ -2,7 +2,7 @@ import {Box, IconButton} from "@mui/material";
 import Typography from "@mui/material/Typography";
 import {useTranslation} from "react-i18next";
 import SavingAccountInterestSummary
-  from "@/widgets/savingAccountInterestSummary/savingAccountInterestSummary.tsx";
+  from "@/widgets/savingAccountInterestSummary/SavingAccountInterestSummary.tsx";
 import {ProfileHeader} from "@/widgets/profile-header/ui/ProfileHeader.tsx";
 import styles from "./SavingAccountInterestPage.module.css"
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
@@ -12,7 +12,7 @@ import SavingAccountInterestChart
 import SavingAccountInterestInfo
   from "@/widgets/savingAccountInterestInfo/SavingAccountInterestInfo.tsx";
 import SavingAccountInterestHistory
-  from "@/widgets/savingAccountInterestHistory/savingAccountInterestHistory.tsx";
+  from "@/widgets/savingAccountInterestHistory/SavingAccountInterestHistory.tsx";
 import InfoToKnow from "@/shared/ui/InfoToKnow/InfoToKnow.tsx";
 import WbIncandescentOutlinedIcon from '@mui/icons-material/WbIncandescentOutlined';
 

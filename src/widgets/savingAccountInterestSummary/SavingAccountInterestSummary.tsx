@@ -2,9 +2,9 @@ import {Badge, Typography, Divider, Box} from "@mui/material";
 import CurrencyExchangeOutlinedIcon from '@mui/icons-material/CurrencyExchangeOutlined';
 import CalendarTodayOutlinedIcon from "@mui/icons-material/CalendarTodayOutlined";
 import { useTranslation } from "react-i18next";
-import styles from "./savingAccountInterestSummary.module.css";
+import styles from "./SavingAccountInterestSummary.module.css";
 
-const SavingAccountTermsSummary = () => {
+const SavingAccountInterestSummary = () => {
   const { t } = useTranslation();
 
   return (
@@ -53,4 +53,4 @@ const SavingAccountTermsSummary = () => {
   );
 };
 
-export default SavingAccountTermsSummary;
+export default SavingAccountInterestSummary;

@@ -7,7 +7,7 @@ import {
   TableContainer,
   TableHead, TableRow
 } from "@mui/material";
-import styles from "./savingAccountInterestHistory.module.css";
+import styles from "./SavingAccountInterestHistory.module.css";
 import Typography from "@mui/material/Typography";
 import {useTranslation} from "react-i18next";
 import {Link} from "react-router-dom";
@@ -16,7 +16,7 @@ import React from "react";
 import ArrowIconSvg from "@/shared/icons/go-through.svg"
 import RestoreOutlinedIcon from '@mui/icons-material/RestoreOutlined';
 import clsx from "clsx";
-import {mockData} from "@/pages/savings-account-interest/MockDataSAI.ts";
+import {mockData} from "@/entities/savingAccount/model/MockDataSAI.ts";
 
 function SavingAccountInterestHistory(){
 

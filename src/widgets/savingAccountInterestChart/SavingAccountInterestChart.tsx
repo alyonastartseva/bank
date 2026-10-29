@@ -3,7 +3,7 @@ import {Box, Typography, Select, MenuItem} from "@mui/material";
 import styles from "./SavingAccountInterestChart.module.css"
 import {useTranslation} from "react-i18next";
 import {useState} from "react";
-import {mockData} from "@/pages/savings-account-interest/MockDataSAI.ts";
+import {mockData} from "@/entities/savingAccount/model/MockDataSAI.ts";
 
 type MockDataChart = {
   month: string
@@ -77,7 +77,6 @@ function SavingAccountInterestChart() {
         yAxis={[
           {
             min: -300,
-            max: 4000,
             tickNumber: 5,
             width: 55,
             tickLabelStyle: {
