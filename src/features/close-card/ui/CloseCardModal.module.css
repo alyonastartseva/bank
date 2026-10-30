@@ -9,7 +9,6 @@
 .actions {
   padding: 16px;
   gap: 8px;
-  justify-content: center !important;
 }
 
 .cancelButton {

@@ -52,10 +52,6 @@ export const CloseCardModal = ({
       setSuccessText(t("infoCard.closeCard.success"));
 
       if (onSuccess) onSuccess();
-      
-      setTimeout(() => {
-        handleClose()
-      }, 1000);
 
     } catch (error: unknown) {
       console.error("Не удалось закрыть карту:", error);
@@ -75,7 +71,7 @@ export const CloseCardModal = ({
   return (
     <Dialog
       open={open}
-      onClose={isLoading ? undefined : onClose}
+      onClose={handleClose}
       aria-labelledby="close-card-dialog-title"
     >
       <DialogTitle id="close-card-dialog-title" className={styles.title}>
@@ -98,9 +94,9 @@ export const CloseCardModal = ({
         )}
       </DialogContent>
 
-      <DialogActions className={styles.actions}>
+      <DialogActions className={styles.actions} sx={{ justifyContent: "center" }}>
         <Button
-          onClick={onClose}
+          onClick={handleClose}
           disabled={isLoading || !!successText}
           variant="text"
           className={styles.cancelButton}
