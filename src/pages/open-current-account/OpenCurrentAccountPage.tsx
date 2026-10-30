@@ -22,6 +22,7 @@ export default function OpenCurrentAccountPage() {
   const userId = useAppSelector((state) => state.bank.user.id);
 
   const [gender, setGender] = useState<"male" | "female">("male");
+
   const [createAccount, { isLoading }] = useCreateAccountMutation();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -41,6 +42,7 @@ export default function OpenCurrentAccountPage() {
 
     try {
       await createAccount(requestBody).unwrap();
+
       alert(t("openCurrentAccountPage.success"));
       navigate(-1);
     } catch (error: unknown) {
@@ -65,7 +67,7 @@ export default function OpenCurrentAccountPage() {
       <Box className={layoutStyles.stack}>
         <PageHeader onBackClick={() => navigate(-1)} />
 
-        <AccountStepper />
+        <AccountStepper currentStep={0} />
 
         <Box className={styles.layoutGrid}>
           <Box component="form" onSubmit={handleSubmit} className={styles.formSection}>
