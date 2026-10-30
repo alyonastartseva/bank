@@ -9,14 +9,18 @@ import type { SelectChangeEvent } from '@mui/material';
 import type {
   Account,
 } from "@/entities/account/model/types.ts";
+import {
+  useGetCashFlowQuery
+} from "@/entities/transaction/api/transaction.api.ts";
+
 interface StatisticChartProps {
   accountId?: string;
   balance?: { currency: string; balance: number };
-  isLoading?: boolean;
-  error?: unknown;
+  isLoadingBalnce?: boolean;
+  errorBalance?: unknown;
   onRefresh?: () => void;
   accountList: Account[];
-  setFirstNetworkAccountId: (id: string) => void;
+  setActiveNetworkAccountId: (id: string) => void;
 }
 
 const useDataTransaction = () => {
@@ -38,25 +42,48 @@ const useDataTransaction = () => {
 
 export default function StatisticChart({
   balance,
-  isLoading = false,
-  error,
+  isLoadingBalnce = false,
+  errorBalance,
   accountId,
   accountList,
-  setFirstNetworkAccountId,
+  setActiveNetworkAccountId,
 }: StatisticChartProps) {
   const data = useDataTransaction();
   const { t } = useTranslation();
   const [selected, setSelected] = React.useState<string>(() => t("data.jan"));
-  const [selectedAccount, setSelectedAccount] = React.useState<string>(accountId || "")
+  const [selectedAccount, setSelectedAccount] = React.useState<string>(accountId || "");
   const selectedIndex = data.months.indexOf(selected);
-  const AccountNumber = accountList.map((account) => {return account.externalId})
+  const AccountNumberList = accountList.map((account) => {return account.externalId});
+  const todayDate = new Date().toISOString().split('T')[0];
+  const pastDate = new Date();
+  pastDate.setMonth(pastDate.getMonth() - 5);
+  const formattedPastDate = pastDate.toISOString().split("T")[0];
+
+  console.log(pastDate);
+
+  const {
+    data: analyticsData,
+    error: analyticsError,
+    isLoading: analyticsLoading,
+    isError,
+    refetch,
+  } = useGetCashFlowQuery({
+    accountId: selectedAccount,
+    from: `${formattedPastDate}T00:00:00Z`,
+    to: `${todayDate}T00:00:00Z`,
+    interval: "MONTH",
+    currency: "RUB",
+    timezone: "Europe/Moscow"
+  });
+  console.log(analyticsData);
+  console.log(AccountNumberList);
 
   const getDisplayBalance = React.useMemo(() => {
-    if (isLoading) {
+    if (isLoadingBalnce) {
       return t("common.loading");
     }
 
-    if (error) {
+    if (errorBalance) {
       return t("transactionLatest.errorMessage");
     }
 
@@ -75,12 +102,12 @@ export default function StatisticChart({
     }
 
     return `${balance.currency || ""} ${balanceValue.toFixed(2)}`;
-  }, [balance, isLoading, error, t]);
+  }, [balance, isLoadingBalnce, errorBalance, t]);
 
   const handleSelectChange = (event: SelectChangeEvent) => {
     const value = event.target.value;
     setSelectedAccount(value);
-    setFirstNetworkAccountId(value);
+    setActiveNetworkAccountId(value);
   }
 
   return (
@@ -107,7 +134,7 @@ export default function StatisticChart({
             className={styles.select}
             onChange={(event) => handleSelectChange(event)}
           >
-            {AccountNumber.map((id) => (
+            {AccountNumberList.map((id) => (
               <MenuItem value={id}>{id}</MenuItem>
             ))}
           </Select>
@@ -156,14 +183,13 @@ export default function StatisticChart({
           yAxis={[
             {
               min: 0,
-              max: 10,
               disableLine: true,
               disableTicks: true,
               tickLabelStyle: { display: "none" },
             },
           ]}
           grid={{ horizontal: false, vertical: true }}
-          margin={{ top: -20, right: 15, bottom: -10, left: -30 }}
+          margin={{ top: -10, right: 20, bottom: -10, left: -20 }}
         />
       </Box>
 

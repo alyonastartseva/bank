@@ -21,19 +21,19 @@ export default function StatisticsPage() {
   });
 
   const accountList = accountsData?.content || [];
-  const [firstNetworkAccountId, setFirstNetworkAccountId] = useState<string>(
+  const [activeNetworkAccountId, setActiveNetworkAccountId] = useState<string>(
     localStorage.getItem("lastAccountId") ??
     searchParams.get("accountId") ??
     ""
   );
 
   useEffect(() => {
-    if (!firstNetworkAccountId && accountList.length > 0) {
-      setFirstNetworkAccountId(accountList[0].externalId);
+    if (!activeNetworkAccountId && accountList.length > 0) {
+      setActiveNetworkAccountId(accountList[0].externalId);
     }
-  }, [accountList, firstNetworkAccountId]);
+  }, [accountList, activeNetworkAccountId]);
 
-  const accountId = firstNetworkAccountId;
+  const accountId = activeNetworkAccountId;
 
   useEffect(() => {
     if (accountId) {
@@ -44,12 +44,11 @@ export default function StatisticsPage() {
 
   const {
     data: balance,
-    isLoading,
-    error,
+    isLoading: isLoadingBalnce,
+    error: errorBalance,
     refetch,
   } = useGetBalanceQuery(accountId, {
     skip: !accountId,
-    pollingInterval: 30000,
   });
 
 
@@ -66,12 +65,12 @@ export default function StatisticsPage() {
       <Box className={layoutStyles.container}>
         <div className={layoutStyles.stack}>
           <StatisticChart
-            setFirstNetworkAccountId={setFirstNetworkAccountId}
+            setActiveNetworkAccountId={setActiveNetworkAccountId}
             accountList={accountList}
             accountId={accountId}
             balance={balanceData}
-            isLoading={isAccountsLoading || isLoading}
-            error={error}
+            isLoadingBalnce={isAccountsLoading || isLoadingBalnce}
+            errorBalance={errorBalance}
             onRefresh={refetch}
           />
           {isDesktop ? <TransactionTable /> : <TransactionList />}

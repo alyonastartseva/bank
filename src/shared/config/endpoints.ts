@@ -30,6 +30,7 @@ export const API_ENDPOINTS = {
     GET_BY_ID: (id: string) => API_BASE_URLS.TRANSACTIONS + `/transactions/${id}`,
     POST: API_BASE_URLS.TRANSACTIONS + "/transactions",
     UPDATE_BY_ID: (id: string) => API_BASE_URLS.TRANSACTIONS + `/transactions/${id}`,
+    GET_ANALYTICS: API_BASE_URLS.TRANSACTIONS + "/transactions/analytics/cash-flow",
   },
   SETTINGS: {
     GET_BY_ID: (userId: number) => API_BASE_URLS.SETTINGS + `/settings/${userId}`,

@@ -107,19 +107,19 @@
   stroke-width: 3.2;
 }
 
-.chart :global(.MuiMarkElement-root) {
+.chart :global(.MuiLineChart-markAnimate) {
   stroke: var(--color-bg);
   stroke-width: 2.5;
   fill: var(--color-primary);
   r: 6;
 }
 
-.chart :global(.MuiAreaElement-root) {
+.chart :global(.MuiLineChart-area) {
   fill: var(--color-chart-area);
   opacity: 1;
 }
 
-.chart :global(.MuiChartsGrid-verticalLine) {
+.chart :global(.MuiChartsGrid-line) {
   stroke: var(--color-chart-grid);
 }
 
