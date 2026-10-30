@@ -30,7 +30,7 @@ export const CloseCardModal = ({
   const { t } = useTranslation();
   const [errorText, setErrorText] = useState<string | null>(null);
 
-  const [successText, setSuccessText] = useState<string | null>(null)
+  const [successText, setSuccessText] = useState<string | null>(null);
 
   const [closeCard, { isLoading }] = useCloseCardMutation();
 
@@ -52,7 +52,6 @@ export const CloseCardModal = ({
       setSuccessText(t("infoCard.closeCard.success"));
 
       if (onSuccess) onSuccess();
-
     } catch (error: unknown) {
       console.error("Не удалось закрыть карту:", error);
 
@@ -69,11 +68,7 @@ export const CloseCardModal = ({
   };
 
   return (
-    <Dialog
-      open={open}
-      onClose={handleClose}
-      aria-labelledby="close-card-dialog-title"
-    >
+    <Dialog open={open} onClose={handleClose} aria-labelledby="close-card-dialog-title">
       <DialogTitle id="close-card-dialog-title" className={styles.title}>
         {t("infoCard.closeCard.modalTitle")}
       </DialogTitle>

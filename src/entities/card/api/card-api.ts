@@ -57,7 +57,7 @@ export const cardApi = baseApi.injectEndpoints({
 
     closeCard: build.mutation<CloseCardResponse, string>({
       query: (cardId) => ({
-        url: `${API_ENDPOINTS.CARD.GET(cardId)}/close`,
+        url: API_ENDPOINTS.CARD.CLOSE(cardId),
         method: "POST",
       }),
       invalidatesTags: (_, __, cardId) => [

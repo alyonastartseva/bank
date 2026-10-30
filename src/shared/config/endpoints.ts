@@ -24,6 +24,7 @@ export const API_ENDPOINTS = {
     BLOCK: (id: string) => API_BASE_URLS.CARDS + `/${id}/block`, // блокировка карты (POST)
     UNBLOCK: (id: string) => API_BASE_URLS.CARDS + `/${id}/unblock`, // разблокировка карты (POST)
     ME: API_BASE_URLS.CARDS + `/me`, // получение карт по текущему пользователю (GET)
+    CLOSE: (id: string) => API_BASE_URLS.CARDS + `/${id}/close`, // закрытие карты (POST)
   },
   TRANSACTIONS: {
     GET: API_BASE_URLS.TRANSACTIONS + "/transactions",
