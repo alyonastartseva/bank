@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { InputField } from "@/shared/ui/InputField/InputField";
 import { PersonalDataSection } from "./components/PersonalDataSection/PersonalDataSection";
 import { AccountStepper } from "./components/AccountStepper/AccountStepper";
+import type { PersonalFormData } from "./components/PersonalDataSection/PersonalDataSection";
 
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
@@ -131,6 +132,18 @@ export default function OpenCurrentAccountPage() {
 
   const [gender, setGender] = useState<"male" | "female">("male");
   const [currentStep, setCurrentStep] = useState(0);
+  const [formData, setFormData] = useState<PersonalFormData>({
+    lastName: "",
+    firstName: "",
+    middleName: "",
+    birthDate: "",
+    phone: "",
+    email: "",
+  });
+
+  const handleFieldChange = (field: keyof PersonalFormData) => (value: string) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+  };
 
   return (
     <div className={styles.pageContainer}>
@@ -149,13 +162,28 @@ export default function OpenCurrentAccountPage() {
               </span>
             </Box>
 
-            <PersonalDataSection gender={gender} setGender={setGender} />
+            <PersonalDataSection
+              formData={formData}
+              onFieldChange={handleFieldChange}
+              gender={gender}
+              setGender={setGender}
+            />
 
             <AddressSection />
 
             <button
               className={styles.submitButton}
-              onClick={() => setCurrentStep(currentStep + 1)}
+              onClick={() => {
+                const empty = Array.from(
+                  document.querySelectorAll<HTMLInputElement>("input")
+                ).filter((input) => !input.value.trim());
+
+                if (empty.length > 0) {
+                  empty[0].focus();
+                  return;
+                }
+                setCurrentStep(currentStep + 1);
+              }}
             >
               {t("openCurrentAccountPage.submitButton")}{" "}
               <ArrowForwardIcon fontSize="small" />
