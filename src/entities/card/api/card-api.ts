@@ -6,6 +6,7 @@ import type {
   IssueCardRequest,
   GetMyCardsQueryParams,
   Card,
+  CloseCardResponse,
 } from "../model/types";
 
 export const cardApi = baseApi.injectEndpoints({
@@ -53,7 +54,23 @@ export const cardApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: [{ type: "Card", id: "LIST" }],
     }),
+
+    closeCard: build.mutation<CloseCardResponse, string>({
+      query: (cardId) => ({
+        url: API_ENDPOINTS.CARD.CLOSE(cardId),
+        method: "POST",
+      }),
+      invalidatesTags: (_, __, cardId) => [
+        { type: "Card", id: "LIST" },
+        { type: "Card", id: cardId },
+      ],
+    }),
   }),
 });
 
-export const { useGetMyCardsQuery, useIssueCardMutation, useGetCardByIdQuery } = cardApi;
+export const {
+  useGetMyCardsQuery,
+  useIssueCardMutation,
+  useGetCardByIdQuery,
+  useCloseCardMutation,
+} = cardApi;

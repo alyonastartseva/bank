@@ -380,7 +380,21 @@
     "currency": "Währung",
     "status": "Status",
     "available": "Verfügbar",
-    "ownFunds": "Eigene Mittel"
+    "ownFunds": "Eigene Mittel",
+    "closeCard": {
+      "primary": "Karte kündigen",
+      "secondary": "Dieser Vorgang ist unwiderruflich",
+      "modalTitle": "Karte kündigen?",
+      "modalDescription": "Die Karte wird dauerhaft gesperrt. Es ist nicht möglich, sie wiederherzustellen oder diesen Vorgang rückgängig zu machen.",
+      "cancel": "Abbrechen",
+      "confirm": "Ja, kündigen",
+      "success": "Karte erfolgreich gekündigt",
+      "errors": {
+        "default": "Beim Kündigen der Karte ist ein Fehler aufgetreten. Bitte versuchen Sie es später noch einmal.",
+        "404": "Karte nicht gefunden oder gehört einem anderen Benutzer.",
+        "409": "Diese Karte wurde bereits gekündigt."
+      }
+    }
   },
   "cardSettings": {
     "title": "Karteneinstellungen",

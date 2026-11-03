@@ -426,7 +426,21 @@
     "currency": "Currency",
     "status": "Status",
     "available": "Available",
-    "ownFunds": "Own funds"
+    "ownFunds": "Own funds",
+    "closeCard": {
+      "primary": "Close card",
+      "secondary": "This action is irreversible",
+      "modalTitle": "Close card?",
+      "modalDescription": "The card will be closed permanently. It will be impossible to restore it or undo this action.",
+      "cancel": "Cancel",
+      "confirm": "Yes, close",
+      "success": "Card successfully closed",
+      "errors": {
+        "default": "An error occurred while closing the card. Please try again later.",
+        "404": "Card not found or belongs to another user.",
+        "409": "This card has already been closed."
+      }
+    }
   },
   "cardSettings": {
     "title": "Card Settings",
