@@ -30,7 +30,8 @@ vi.mock("@/widgets/profile-header/ui/ProfileHeader.tsx", () => ({
 }));
 
 vi.mock("@/entities/account/api/account-api.ts", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@/entities/account/api/account-api.ts")>();
+  const actual =
+    await importOriginal<typeof import("@/entities/account/api/account-api.ts")>();
   return {
     ...actual,
     useGetMyAccountsQuery: vi.fn(),
@@ -39,7 +40,10 @@ vi.mock("@/entities/account/api/account-api.ts", async (importOriginal) => {
 });
 
 vi.mock("@/entities/transaction/api/transaction.api.ts", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@/entities/transaction/api/transaction.api.ts")>();
+  const actual =
+    await importOriginal<
+      typeof import("@/entities/transaction/api/transaction.api.ts")
+    >();
   return {
     ...actual,
     useGetTransactionsQuery: vi.fn(),
@@ -53,7 +57,9 @@ vi.mock("@/shared/ui/InternalTransactions.tsx", () => ({
       {transactions?.map((t) => (
         <div key={t.id} data-testid="transaction-item">
           <span>**** {String(t.targetAccountId || "").slice(-4)}</span>
-          <span>{t.amount.toFixed(2)} {t.currency}</span>
+          <span>
+            {t.amount.toFixed(2)} {t.currency}
+          </span>
         </div>
       ))}
     </div>
@@ -62,7 +68,9 @@ vi.mock("@/shared/ui/InternalTransactions.tsx", () => ({
 
 const mockUseGetMyAccountsQuery = vi.mocked(useGetMyAccountsQuery);
 const mockUseGetTransactionsQuery = vi.mocked(useGetTransactionsQuery);
-const mockUseTransferBetweenAccountsMutation = vi.mocked(useTransferBetweenAccountsMutation);
+const mockUseTransferBetweenAccountsMutation = vi.mocked(
+  useTransferBetweenAccountsMutation
+);
 
 describe("Тестирование контента и отображения UI InternalTransferPage", () => {
   beforeEach(() => {
@@ -74,7 +82,7 @@ describe("Тестирование контента и отображения UI
     ]);
   });
 
-  it("3. Корректно рендерит заголовки страницы переводов и заголовки блоков 'Мои счета', 'Быстрые переводы' и 'Последние переводы' при успешном ответе сервера", () => {
+  it("1. Корректно рендерит заголовки страницы переводов и заголовки блоков 'Мои счета', 'Быстрые переводы' и 'Последние переводы' при успешном ответе сервера", () => {
     mockUseGetMyAccountsQuery.mockReturnValue({
       data: mockAccounts,
       isLoading: false,
@@ -100,7 +108,7 @@ describe("Тестирование контента и отображения UI
     expect(screen.getByText("Быстрые переводы")).toBeInTheDocument();
   });
 
-  it("6. Отображение контента: успешно выводит список транзакций в блоке 'Последние переводы' при корректных данных от API", () => {
+  it("2. Отображение контента: успешно выводит список транзакций в блоке 'Последние переводы' при корректных данных от API", () => {
     mockUseGetMyAccountsQuery.mockReturnValue({
       data: mockAccounts,
       isLoading: false,

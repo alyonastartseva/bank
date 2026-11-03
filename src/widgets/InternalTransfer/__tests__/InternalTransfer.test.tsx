@@ -55,7 +55,6 @@ describe("Тестирование UI виджета формы InternalTransfer
     await user.click(submitButton);
 
     expect(mockSubmitHandler).toHaveBeenCalledTimes(1);
-
   });
 
   it("2. Валидация суммы перевода: кнопка 'Перевести' остается заблокированной, если сумма превышает доступный баланс счета списания и корректо реагирует при верхних граничных значениях", async () => {
@@ -150,9 +149,9 @@ describe("Тестирование UI виджета формы InternalTransfer
 
     const fromCollapseContainer = fromStageContainer!.querySelector(".MuiCollapse-root");
 
-    const fromDropdownButtons = within(fromCollapseContainer as HTMLElement).queryAllByRole(
-      "button"
-    );
+    const fromDropdownButtons = within(
+      fromCollapseContainer as HTMLElement
+    ).queryAllByRole("button");
 
     const forbiddenOptionInFrom = fromDropdownButtons.find((element) =>
       element.textContent?.includes("5222")
@@ -181,7 +180,6 @@ describe("Тестирование UI виджета формы InternalTransfer
     );
 
     expect(forbiddenOptionInTo).toBeUndefined();
-
   });
 
   it("5. Состояние отправки: блокирует кнопку 'Перевести' и меняет её текст на 'Переводим...' после нажатия", () => {
@@ -213,7 +211,7 @@ describe("Тестирование UI виджета формы InternalTransfer
         accountNumber: "6333",
         userId: 1,
         initialBalance: 350,
-        balance: 350.00,
+        balance: 350.0,
         currency: "RUB",
         status: "active" as const,
         createdAt: "",
@@ -240,9 +238,9 @@ describe("Тестирование UI виджета формы InternalTransfer
 
     const fromCollapseContainer = fromStageContainer!.querySelector(".MuiCollapse-root");
 
-    const fromTargetDropdownButton = within(fromCollapseContainer as HTMLElement).getByRole(
-      "button", { name: /6333/, }
-    );
+    const fromTargetDropdownButton = within(
+      fromCollapseContainer as HTMLElement
+    ).getByRole("button", { name: /6333/ });
 
     await user.click(fromTargetDropdownButton);
 
