@@ -1,6 +1,6 @@
 import React from "react";
 import { Divider } from "@mui/material";
-import type { DividerProps } from "@mui/material/Divider/Divider";
+import type { DividerProps } from "@mui/material/Divider";
 
 const ListDivider = (props: DividerProps) => (
   <Divider {...props} sx={{ bgcolor: "var(--color-default-bg)" }} />

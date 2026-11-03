@@ -3,6 +3,8 @@ import NfcIcon from "@mui/icons-material/Nfc";
 
 import homeIcon from "@/shared/icons/home.svg";
 import myCardsIcon from "@/shared/icons/myCards.svg";
+import savingsIcon from "@/shared/icons/savings.svg";
+import savingsActiveIcon from "@/shared/icons/savingsIsActive.svg";
 import statisticsIcon from "@/shared/icons/statistics.svg";
 import settingsIcon from "@/shared/icons/settings.svg";
 import logoutIcon from "@/shared/icons/out.svg";
@@ -36,6 +38,12 @@ const useNavItems = () => {
       activeIcon: myCardsActiveIcon,
     },
     {
+      path: AppRoutes.ACCOUNTS,
+      label: t("accountsPage.title"),
+      icon: savingsIcon,
+      activeIcon: savingsActiveIcon,
+    },
+    {
       path: AppRoutes.STATISTICS,
       label: t("statistics.title"),
       icon: statisticsIcon,
@@ -46,6 +54,12 @@ const useNavItems = () => {
       label: t("settings.title"),
       icon: settingsIcon,
       activeIcon: settingsActiveIcon,
+    },
+    {
+      path: AppRoutes.INTERNAL_TRANSFER,
+      label: t("a2a.title"),
+      icon: myCardsIcon,
+      activeIcon: myCardsActiveIcon,
     },
   ];
 };
@@ -74,8 +88,7 @@ export function Navigation({ variant = "default" }: NavigationProps) {
   const { pathname } = useLocation();
   const isOpenAccountActive = pathname === AppRoutes.OPEN_ACCOUNT;
 
-  const login = JSON.parse(String(localStorage.getItem("bank_user")));
-  const { signOut } = useAuth(login);
+  const { signOut } = useAuth();
   const navItems = useNavItems();
   const logoutItem = useLogoutItem();
   return (

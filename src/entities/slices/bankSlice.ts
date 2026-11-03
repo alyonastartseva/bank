@@ -63,9 +63,15 @@ const bankSlice = createSlice({
     addToken: (state, action: PayloadAction<string>) => {
       state.token = action.payload;
     },
+    setAuthSession: (state, action: PayloadAction<{ token: string; user: User }>) => {
+      state.token = action.payload.token;
+      state.user = action.payload.user;
+      state.isAuth = true;
+    },
     clearUserData: (state) => {
       state.user = initialUser;
       state.token = "";
+      state.isAuth = false;
     },
     changeShowPassword: (state) => {
       state.showPassword = !state.showPassword;
@@ -85,6 +91,7 @@ const bankSlice = createSlice({
 export const {
   addUser,
   addToken,
+  setAuthSession,
   clearUserData,
   changeShowPassword,
   changeAuthStatus,

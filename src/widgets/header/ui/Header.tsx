@@ -5,7 +5,7 @@ import useMediaQuery from "@mui/material/useMediaQuery";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import IconButton from "@mui/material/IconButton";
-import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
+import PersonOutlineIcon from "@mui/icons-material/PersonOutlined";
 import NotificationsNoneIcon from "@mui/icons-material/NotificationsNone";
 import styles from "./Header.module.css";
 import goBackIcon from "@/shared/icons/go-back.svg";
@@ -60,7 +60,7 @@ export function Header() {
             <IconButton onClick={() => navigate(-1)}>
               <ArrowBackIosOutlinedIcon />
             </IconButton>
-            <Typography variant="h6" fontWeight={600} color="textPrimary">
+            <Typography variant="h6" sx={{ fontWeight: 600 }} color="textPrimary">
               {t(config.titleKey)}
             </Typography>
           </Stack>

@@ -1,55 +1,27 @@
 import { useState, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { Avatar, AvatarGroup, Box, Button, IconButton } from "@mui/material";
+import { Box } from "@mui/material";
 import PercentOutlinedIcon from "@mui/icons-material/PercentOutlined";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import ScheduleOutlinedIcon from "@mui/icons-material/ScheduleOutlined";
-import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
-import AccountBalanceWalletIcon from "@mui/icons-material/AccountBalanceWallet";
 import styles from "./BankTransferForm.module.css";
-import { cardMock } from "@/widgets/card/cardMock";
-import type { cardType } from "@/shared/types/cardType";
-import { formatAmount, parseAmount } from "@/shared/ui/Input/masks";
-import { useDebitMutation } from "@/entities/account/api/account-api";
-import { CurrencySelectModal } from "@/features/select-currency";
 import type { CurrencyCode } from "@/entities/currency";
-
-const cards: (cardType & { balance: string })[] = [
-  { ...cardMock, balance: "2 458,65" },
-  {
-    id: "card-2",
-    number: "5412751234567890",
-    holder: "AR Jonson",
-    expiryDate: "12/2028",
-    cvv: "123",
-    brand: "mastercard",
-    balance: "1 200,00",
-  },
-  {
-    id: "card-3",
-    number: "4000123412341234",
-    holder: "AR Jonson",
-    expiryDate: "08/2029",
-    cvv: "456",
-    brand: "mastercard",
-    balance: "5 430,00",
-  },
-];
-
-const lastDigits = (cardNumber: string) => {
-  const digits = cardNumber.replace(/\s/g, "");
-  return digits.slice(-4);
-};
+import { parseAmount } from "@/shared/ui/Input/masks";
+import { TransferCardSelector } from "@/shared/ui/TransferCardSelector";
+import { transferCards, type TransferCard } from "@/shared/constants/transferCards";
+import { TransferOptionRow } from "@/shared/ui/TransferOptionRow";
+import { TransferRecipientReceives } from "@/shared/ui/TransferRecipientReceives";
+import { CurrencySelectModal } from "@/features/select-currency";
+import { TransferAmountField } from "@/shared/ui/TransferAmountField";
+import { useDebitMutation } from "@/entities/account/api/account-api";
 
 const iconSx = { fill: "var(--color-text-secondary)", width: 24 };
 
 export const BankTransferForm = () => {
   const { t } = useTranslation();
   const [bankTransfer, { isLoading }] = useDebitMutation();
-
   const [transferError, setTransferError] = useState<string>("");
-  const [selectedCard, setSelectedCard] = useState(cards[0]);
-  const [showCardSelector, setShowCardSelector] = useState(false);
+  const [selectedCard, setSelectedCard] = useState<TransferCard>(transferCards[0]);
   const [amount, setAmount] = useState("36.00");
   const [isModal, setIsModal] = useState(false);
   const [currency, setCurrency] = useState<CurrencyCode>("USD");
@@ -106,91 +78,23 @@ export const BankTransferForm = () => {
     <form onSubmit={handleSubmit}>
       <div className={styles.contentWrapper}>
         {/* Спишется с */}
-        <Box
-          className={styles.cardBlock}
-          sx={{ cursor: "pointer" }}
-          onClick={() => setShowCardSelector(!showCardSelector)}
-        >
-          <span className={styles.blockLabel}>{t("bankTransfer.fromCard")}</span>
-
-          <div className={styles.cardSelectorRow}>
-            <Box className={styles.brandLogo}>
-              <AvatarGroup sx={{ gap: "1px" }}>
-                <Avatar sx={{ bgcolor: "#eb0a24" }} />
-                <Avatar sx={{ bgcolor: "#F79F1A" }} />
-              </AvatarGroup>
-            </Box>
-
-            <div className={styles.cardSelectorInfo}>
-              <div className={styles.cardBrandRow}>
-                <span className={styles.cardBrandName}>Mastercard</span>
-                <span className={styles.cardLastDigits}>
-                  &#8226;&#8226;&#8226;&#8226; {lastDigits(selectedCard.number)}
-                </span>
-              </div>
-            </div>
-
-            <span className={styles.cardBalance}>{selectedCard.balance} USD</span>
-
-            <IconButton sx={{ padding: 0, flexShrink: 0 }}>
-              <KeyboardArrowDownIcon
-                sx={{
-                  fill: "var(--color-text-secondary)",
-                  fontSize: 24,
-                  transform: showCardSelector ? "rotate(180deg)" : "rotate(0deg)",
-                  transition: "transform 0.2s",
-                }}
-              />
-            </IconButton>
-          </div>
-
-          {showCardSelector && (
-            <div className={styles.cardList}>
-              {cards.map((card) => (
-                <div
-                  key={card.id}
-                  className={`${styles.cardListItem} ${
-                    selectedCard.id === card.id ? styles.cardListItemSelected : ""
-                  }`}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setSelectedCard(card);
-                    setShowCardSelector(false);
-                  }}
-                >
-                  <span className={styles.cardBrandName}>
-                    Mastercard &#8226;&#8226;&#8226;&#8226; {lastDigits(card.number)}
-                  </span>
-                  <span className={styles.cardBalance}>{card.balance} USD</span>
-                </div>
-              ))}
-            </div>
-          )}
-        </Box>
+        <TransferCardSelector
+          cards={transferCards}
+          selectedCard={selectedCard}
+          onSelect={setSelectedCard}
+          label={t("bankTransfer.fromCard")}
+          variant="compact"
+        />
 
         {/* Введите сумму */}
-        <Box className={styles.cardBlock}>
-          <div className={styles.amountHeader}>
-            <span className={styles.blockLabel}>{t("bankTransfer.enterAmount")}</span>
-            <Button
-              sx={{ fontSize: "inherit", textTransform: "none" }}
-              onClick={() => setIsModal(true)}
-              className={styles.changeCurrencyLink}
-            >
-              {t("bankTransfer.changeCurrency")}?
-            </Button>
-          </div>
-          <div className={styles.amountRow}>
-            <span className={styles.currencyLabel}>{currency}</span>
-            <input
-              type="text"
-              className={styles.amountInput}
-              value={formatAmount(amount)}
-              onChange={handleAmountChange}
-              inputMode="decimal"
-            />
-          </div>
-        </Box>
+        <TransferAmountField
+          label={t("bankTransfer.enterAmount")}
+          changeCurrencyLabel={t("bankTransfer.changeCurrency")}
+          currency={currency}
+          amount={amount}
+          onChangeCurrency={() => setIsModal(true)}
+          onAmountChange={handleAmountChange}
+        />
 
         {isModal && (
           <CurrencySelectModal
@@ -268,64 +172,33 @@ export const BankTransferForm = () => {
         </Box>
 
         {/* комиссия */}
-        <Box className={styles.cardBlock}>
-          <div className={styles.optionRow}>
-            <PercentOutlinedIcon sx={iconSx} />
-            <div className={styles.optionContent}>
-              <p>{t("bankTransfer.commission")}</p>
-            </div>
-            <span className={styles.commissionValue}>5,00 USD</span>
+        <TransferOptionRow
+          icon={<PercentOutlinedIcon sx={iconSx} />}
+          title={t("bankTransfer.commission")}
+          value="5,00 USD"
+          valueTone="muted"
+          trailing={
             <KeyboardArrowDownIcon
               sx={{ fill: "var(--color-text-secondary)", fontSize: 24 }}
             />
-          </div>
-        </Box>
+          }
+        />
 
         {/* Получатель получит */}
-        <Box className={styles.cardBlock}>
-          <div className={styles.optionRow}>
-            <AccountBalanceWalletIcon sx={iconSx} />
-            <div className={styles.optionContent}>
-              <p>{t("bankTransfer.recipientReceives")}</p>
-              <div className={`${styles.amountRow} ${styles.amountRowSpaced}`}>
-                <span className={styles.currencyLabel}>USD</span>
-                <span className={styles.amountInput}>{recipientAmount}</span>
-              </div>
-              <span className={styles.commissionNote}>
-                {t("bankTransfer.withCommission")}
-              </span>
-            </div>
-            <IconButton sx={{ flexShrink: 0, padding: 0 }}>
-              <InfoOutlinedIcon
-                sx={{
-                  fill: "#1a73e8",
-                  width: 22,
-                  cursor: "pointer",
-                }}
-              />
-            </IconButton>
-          </div>
-        </Box>
+        <TransferRecipientReceives
+          title={t("bankTransfer.recipientReceives")}
+          currency={currency}
+          amount={recipientAmount}
+          note={t("bankTransfer.withCommission")}
+        />
 
         {/* Срок зачисления */}
-        <Box className={styles.cardBlock}>
-          <div className={styles.optionRow}>
-            <ScheduleOutlinedIcon sx={iconSx} />
-            <div className={styles.optionContent}>
-              <p>{t("bankTransfer.term")}</p>
-              <span className={styles.termValue}>{t("bankTransfer.termValue")}</span>
-            </div>
-            <IconButton sx={{ flexShrink: 0, padding: 0 }}>
-              <InfoOutlinedIcon
-                sx={{
-                  fill: "#1a73e8",
-                  width: 22,
-                  cursor: "pointer",
-                }}
-              />
-            </IconButton>
-          </div>
-        </Box>
+        <TransferOptionRow
+          icon={<ScheduleOutlinedIcon sx={iconSx} />}
+          title={t("bankTransfer.term")}
+          description={t("bankTransfer.termValue")}
+          showInfo
+        />
       </div>
 
       {transferError && <p className={styles.errorMessage}>{transferError}</p>}

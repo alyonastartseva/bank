@@ -390,7 +390,21 @@
     "currency": "Devise",
     "status": "Statut",
     "available": "Disponible",
-    "ownFunds": "Fonds propres"
+    "ownFunds": "Fonds propres",
+    "closeCard": {
+      "primary": "Résilier la carte",
+      "secondary": "Cette action est irréversible",
+      "modalTitle": "Résilier la carte ?",
+      "modalDescription": "La carte sera fermée définitivement. Il sera impossible de la restaurer ou d'annuler cette action.",
+      "cancel": "Annuler",
+      "confirm": "Oui, résilier",
+      "success": "Carte résiliée avec succès",
+      "errors": {
+        "default": "Une erreur est survenue lors de la résiliation de la carte. Veuillez réessayer plus tard.",
+        "404": "Carte introuvable ou appartient à un autre utilisateur.",
+        "409": "Cette carte a déjà été résiliée."
+      }
+    }
   },
   "cardSettings": {
     "title": "Paramètres de la carte",

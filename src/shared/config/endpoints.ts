@@ -7,6 +7,9 @@ enum API_BASE_URLS {
 }
 
 export const API_ENDPOINTS = {
+  AUTH: {
+    LOGIN: "/account-service/api/auth/login",
+  },
   ACCOUNT: {
     GET_BY_ID: (id: string) => API_BASE_URLS.ACCOUNT + `/accounts/${id}`,
     GET_BALANCE: (id: string) => API_BASE_URLS.ACCOUNT + `/accounts/${id}/balance`,
@@ -16,6 +19,7 @@ export const API_ENDPOINTS = {
     DEBIT: API_BASE_URLS.ACCOUNT + "/accounts/debit",
     CREDIT: API_BASE_URLS.ACCOUNT + "/accounts/credit",
     COMPENSATE: API_BASE_URLS.ACCOUNT + "/accounts/compensate",
+    TRANSFERS: API_BASE_URLS.ACCOUNT + "/accounts/transfers",
   },
   CARD: {
     POST: API_BASE_URLS.CARDS, // выпуск карты
@@ -23,6 +27,7 @@ export const API_ENDPOINTS = {
     BLOCK: (id: string) => API_BASE_URLS.CARDS + `/${id}/block`, // блокировка карты (POST)
     UNBLOCK: (id: string) => API_BASE_URLS.CARDS + `/${id}/unblock`, // разблокировка карты (POST)
     ME: API_BASE_URLS.CARDS + `/me`, // получение карт по текущему пользователю (GET)
+    CLOSE: (id: string) => API_BASE_URLS.CARDS + `/${id}/close`, // закрытие карты (POST)
   },
   TRANSACTIONS: {
     GET: API_BASE_URLS.TRANSACTIONS + "/transactions",

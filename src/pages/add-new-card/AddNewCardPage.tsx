@@ -7,32 +7,26 @@ import { cardMock } from "@/widgets/card/cardMock";
 import { DecorativeEllipse } from "@/shared/ui/decorative-ellipse/DecorativeEllipse";
 import layoutStyles from "@/shared/styles/pageLayout.module.css";
 import styles from "./AddNewCardPage.module.css";
-import { useCreateAccountMutation } from "@/entities/account/api/account-api";
-import React, { useState } from "react";
-
-export const getAccountTypeFromCardNumber = (
-  cardNumber: string
-): "CHECKING" | "SAVINGS" | "DEPOSIT" | "CREDIT" => {
-  const firstDigit = cardNumber.replace(/\s/g, "")[0];
-  const typeMap: Record<string, "CHECKING" | "SAVINGS" | "DEPOSIT" | "CREDIT"> = {
-    "4": "CHECKING",
-    "5": "SAVINGS",
-    "6": "DEPOSIT",
-    "3": "CREDIT",
-  };
-  return typeMap[firstDigit] || "CHECKING";
-};
+import { useGetMyAccountsQuery } from "@/entities/account/api/account-api";
+import { useIssueCardMutation } from "@/entities/card/api/card-api";
+import React, { useRef, useState } from "react";
+import { mapCardToUi } from "@/entities/card/model/adapters";
+import type { IssueCardResponse } from "@/entities/card/model/types";
 
 const AddNewCardPage = () => {
-  const user = JSON.parse(localStorage.getItem("bank_user") || "{}");
-  const USER_ID = user?.phoneNumber || 1;
   const { formData, errors, handleChange, submitForm } = useCardForm();
   const { t } = useTranslation();
   const navigate = useNavigate();
   const theme = useTheme();
   const isDesktop = useMediaQuery(theme.breakpoints.up("lg"));
 
-  const [createAccount, { isLoading }] = useCreateAccountMutation();
+  const { data: accountsResponse } = useGetMyAccountsQuery();
+  const accountId = accountsResponse?.content?.[0]?.externalId;
+
+  const [issueCard, { isLoading }] = useIssueCardMutation();
+  const [issuedCard, setIssuedCard] = useState<IssueCardResponse | null>(null);
+  const idempotencyKeyRef = useRef(crypto.randomUUID());
+
   const [snackbar, setSnackbar] = useState<{
     open: boolean;
     message: string;
@@ -46,49 +40,47 @@ const AddNewCardPage = () => {
   const handleSubmit = async (e?: React.FormEvent<HTMLFormElement>) => {
     e?.preventDefault();
 
+    if (!accountId) {
+      setSnackbar({
+        open: true,
+        message: t("errors.accountNotFound"),
+        severity: "error",
+      });
+      return;
+    }
+
     submitForm(async (data) => {
-      console.log("Card data:", data);
-
-      // TODO поменять на реального пользователя
       try {
-        const accountData = {
-          userId: USER_ID,
-          initialBalance: 1000,
-          currency: "RUB" as const,
-          accountType: getAccountTypeFromCardNumber(data.cardNumber),
-        };
+        const result = await issueCard({
+          body: {
+            accountId,
+            holderName: data.cardholderName,
+          },
+          idempotencyKey: idempotencyKeyRef.current,
+        }).unwrap();
 
-        console.log("Creating account with userId:", USER_ID);
-        const result = await createAccount(accountData).unwrap();
-
-        const accountId = result.externalId || result.id || String(result.accountId);
-
-        localStorage.setItem("lastAccountId", accountId);
-
-        console.log("Account created:", result);
+        setIssuedCard(result);
 
         setSnackbar({
           open: true,
-          message: `Счет успешно создан! ID: ${accountId}`,
+          message: t("addNewCard.cardAdded"),
           severity: "success",
         });
-
-        setTimeout(() => {
-          navigate(`/statistics?accountId=${accountId}`);
-        }, 1500);
       } catch (error) {
-        console.error("Failed to create account:", error);
-
-        let errorMessage = t("errors.createAccountFailed") || "Ошибка при создании счета";
+        let errorMessage = t("errors.issueCardFailed");
 
         if (error && typeof error === "object") {
           const err = error as {
-            data?: { message?: string; error?: string };
+            data?: { message?: string; error?: string } | string;
             message?: string;
             status?: number;
           };
 
-          if (err.data?.message) {
+          if (typeof err.data === "string") {
+            if (err.data) {
+              errorMessage = err.data;
+            }
+          } else if (err.data?.message) {
             errorMessage = err.data.message;
           } else if (err.data?.error) {
             errorMessage = err.data.error;
@@ -96,10 +88,12 @@ const AddNewCardPage = () => {
             errorMessage = err.message;
           }
 
-          if (err.status === 409) {
-            errorMessage = "У пользователя уже 5 счетов";
+          if (err.status === 403) {
+            errorMessage = t("errors.accountNotOwned");
           } else if (err.status === 404) {
-            errorMessage = "Пользователь не найден";
+            errorMessage = t("errors.accountNotFound");
+          } else if (err.status === 409) {
+            errorMessage = t("errors.idempotencyConflict");
           }
         }
 
@@ -123,14 +117,17 @@ const AddNewCardPage = () => {
           <div className={styles.stack}>
             <div className={styles.cardWrapper}>
               <DecorativeEllipse round />
-              <CardComponent card={cardMock} />
+              <CardComponent
+                card={issuedCard ? mapCardToUi(issuedCard) : cardMock}
+                showCvv={!!issuedCard}
+              />
             </div>
             <AddCardForm
               formData={formData}
               errors={errors}
               handleChange={handleChange}
               onSubmit={handleSubmit}
-              hideButton={isDesktop || isLoading}
+              hideButton={isDesktop || isLoading || !!issuedCard}
             />
           </div>
           {isDesktop && (
@@ -145,7 +142,7 @@ const AddNewCardPage = () => {
               <button
                 className={styles.submitButton}
                 onClick={() => handleSubmit()}
-                disabled={isLoading}
+                disabled={isLoading || !!issuedCard}
               >
                 {isLoading ? t("common.loading") : t("addNewCard.addButton")}
               </button>

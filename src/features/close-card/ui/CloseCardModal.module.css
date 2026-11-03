@@ -1,0 +1,16 @@
+.title {
+  text-align: center;
+}
+
+.alertContainer {
+  margin-top: 16px;
+}
+
+.actions {
+  padding: 16px;
+  gap: 8px;
+}
+
+.cancelButton {
+  color: var(--color-text-muted);
+}

@@ -1,4 +1,3 @@
-import { ProfileHeader } from "@/widgets/profile-header/ui/ProfileHeader";
 import { Container, Box } from "@mui/material";
 import styles from "./TopUpPage.module.css";
 import { TopUpCardSwiper } from "@/widgets/top-up-card-swiper/TopUpCardSwiper";
@@ -18,11 +17,8 @@ const TopUpPage = () => {
 
   return (
     <Container className={styles.pageContainer}>
-      <ProfileHeader />
-
       <Box className={styles.content}>
         <Box className={styles.heading}>
-          <h2 className={styles.topupTitle}>{t("topUp.title")}</h2>
           <p className={styles.text}>{t("topUp.subtitle")}</p>
         </Box>
         <Box className={styles.swiperContainer}>
