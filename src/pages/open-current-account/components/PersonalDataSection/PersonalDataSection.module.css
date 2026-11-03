@@ -24,8 +24,8 @@
 
 .genderToggle {
   display: flex;
-  background-color: #f9f9fa;
-  border: 1px solid #dcdcdc;
+  background-color: var(--color-bg-secondary, #f9f9fa);
+  border: 1px solid var(--color-border, #dcdcdc);
   border-radius: 12px;
   height: 48px;
   overflow: hidden;
@@ -36,7 +36,7 @@
   flex: 1;
   background: transparent;
   border: none;
-  color: rgba(0, 0, 0, 0.6);
+  color: var(--color-text-secondary, rgba(0, 0, 0, 0.6));
   font-size: 14px;
   border-radius: 8px;
   cursor: pointer;
@@ -44,8 +44,8 @@
 }
 
 .activeGender {
-  background-color: #2b5bf4;
-  color: #fff;
+  background-color: var(--color-primary, #2b5bf4);
+  color: var(--color-text-on-primary, #fff);
   font-weight: 500;
 }
 

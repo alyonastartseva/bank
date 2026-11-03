@@ -14,6 +14,7 @@ import ShieldOutlinedIcon from "@mui/icons-material/ShieldOutlined";
 import FlashOnOutlinedIcon from "@mui/icons-material/FlashOnOutlined";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
+import { AppRoutes } from "@/shared/config/routes.ts";
 
 import styles from "./OpenAccountPage.module.css";
 import layoutStyles from "@/shared/styles/pageLayout.module.css";
@@ -25,6 +26,7 @@ const accountOptions = [
     description: "accountOptions.current.description",
     icon: <AccountBalanceWalletIcon className={styles.iconBlue} />,
     bgClass: styles.bgBlue,
+    route: AppRoutes.OPEN_CURRENT_ACCOUNT,
   },
   {
     id: "cumulative",
@@ -107,7 +109,7 @@ export default function OpenAccountPage() {
                   className={`${styles.accountCard} ${acc.id === selectedAccountId ? styles.active : styles.accountCard}`}
                   onClick={() => {
                     handleCardClick(acc.id);
-                    console.log("Выбран счет:", acc.id);
+                    if ("route" in acc && acc.route) navigate(acc.route);
                   }}
                 >
                   <Box className={`${styles.iconWrapper} ${acc.bgClass}`}>{acc.icon}</Box>

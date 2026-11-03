@@ -404,7 +404,15 @@
     },
     "submitButton": "Next",
     "sidebarTitle": "Your data is secure",
-    "sidebarDesc": "We guarantee complete confidentiality and security of your information."
+    "sidebarDesc": "We guarantee complete confidentiality and security of your information.",
+
+    "success": "Account successfully created",
+    "errors": {
+      "validation": "Input validation error",
+      "userNotFound": "User not found",
+      "accountLimit": "Conflict: account limit exceeded",
+      "network": "Failed to connect to the server"
+    }
   },
 
   "advantages": {
@@ -733,21 +741,21 @@
     }
   },
   "accountOpeningSuccess": {
-  "back": "Back to accounts",
-  "title": "Your current account has been created!",
-  "description": "You can now use your account, add funds, and make transfers.",
-  "accountDetails": "New account details",
-  "accountName": "Current account",
-  "available": "Available",
-  "currency": "Currency",
-  "accountType": "Account type",
-  "current": "Current",
-  "status": "Status",
-  "active": "Active",
-  "blocked": "Blocked",
-  "notificationTitle": "You have successfully opened a current account!",
-  "notificationDescription": "All account information is available in the My Accounts section.",
-  "myAccounts": "Go to my accounts",
-  "topUp": "Top up account"
-}
+    "back": "Back to accounts",
+    "title": "Your current account has been created!",
+    "description": "You can now use your account, add funds, and make transfers.",
+    "accountDetails": "New account details",
+    "accountName": "Current account",
+    "available": "Available",
+    "currency": "Currency",
+    "accountType": "Account type",
+    "current": "Current",
+    "status": "Status",
+    "active": "Active",
+    "blocked": "Blocked",
+    "notificationTitle": "You have successfully opened a current account!",
+    "notificationDescription": "All account information is available in the My Accounts section.",
+    "myAccounts": "Go to my accounts",
+    "topUp": "Top up account"
+  }
 }
