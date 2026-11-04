@@ -12,6 +12,7 @@ import type {
 import {
   useGetCashFlowQuery
 } from "@/entities/transaction/api/transaction.api.ts";
+import {useMemo, useState} from "react";
 
 interface StatisticChartProps {
   accountId?: string;
@@ -23,21 +24,41 @@ interface StatisticChartProps {
   setActiveNetworkAccountId: (id: string) => void;
 }
 
-const useDataTransaction = () => {
-  const { t } = useTranslation();
-  const dataTransaction = [
-    { month: t("data.oct"), spendings: 2.2 },
-    { month: t("data.nov"), spendings: 5.3 },
-    { month: t("data.dec"), spendings: 3.0 },
-    { month: t("data.jan"), spendings: 6.8 },
-    { month: t("data.feb"), spendings: 4.2 },
-    { month: t("data.mar"), spendings: 8.6 },
-  ];
+interface TransactionTimelineItem {
+  periodStart: string;
+  income: number;
+  expense: number;
+  netChange: number;
+}
 
-  const months = dataTransaction.map((x) => x.month);
-  const seriesData = dataTransaction.map((x) => x.spendings);
+interface UseDataTransactionArg {
+  timeline?: TransactionTimelineItem[];
+}
 
-  return { months, seriesData };
+const useDataTransaction = ({ timeline }: UseDataTransactionArg) => {
+
+  const { i18n } = useTranslation();
+  const data = useMemo(() => {
+    const language = i18n.resolvedLanguage ?? "en";
+    const locale = language === "jp" ? "ja-JP" : language;
+
+    return (timeline ?? []).map((item: TransactionTimelineItem) => {
+      const month = item.periodStart.slice(0, 7);
+      const [year, monthNumber] = month.split("-").map(Number);
+      const date = new Date(year, monthNumber - 1, 1);
+      const monthLabel = new Intl.DateTimeFormat(locale, {
+        month: "short",
+      }).format(date);
+
+      return {
+        ...item,
+        month,
+        monthLabel,
+      };
+    });
+
+  }, [timeline, i18n.resolvedLanguage]);
+  return { data };
 };
 
 export default function StatisticChart({
@@ -48,18 +69,14 @@ export default function StatisticChart({
   accountList,
   setActiveNetworkAccountId,
 }: StatisticChartProps) {
-  const data = useDataTransaction();
-  const { t } = useTranslation();
-  const [selected, setSelected] = React.useState<string>(() => t("data.jan"));
+  const { t, i18n } = useTranslation();
+  const [selectedIndex, setSelectedIndex] = useState(4);
   const [selectedAccount, setSelectedAccount] = React.useState<string>(accountId || "");
-  const selectedIndex = data.months.indexOf(selected);
   const AccountNumberList = accountList.map((account) => {return account.externalId});
   const todayDate = new Date().toISOString().split('T')[0];
   const pastDate = new Date();
   pastDate.setMonth(pastDate.getMonth() - 5);
   const formattedPastDate = pastDate.toISOString().split("T")[0];
-
-  console.log(pastDate);
 
   const {
     data: analyticsData,
@@ -75,6 +92,10 @@ export default function StatisticChart({
     currency: "RUB",
     timezone: "Europe/Moscow"
   });
+  const { data } = useDataTransaction({
+    timeline: analyticsData?.timeline,
+  });
+  console.log("data:", data);
   console.log(analyticsData);
   console.log(AccountNumberList);
 
@@ -109,6 +130,12 @@ export default function StatisticChart({
     setSelectedAccount(value);
     setActiveNetworkAccountId(value);
   }
+
+  const maxValue = Math.max(
+    ...data.map((item) => item.income),
+    0
+  );
+  const yAxisMax = maxValue === 0 ? 1 : maxValue * 1.2;
 
   return (
     <Box className={styles.root}>
@@ -162,53 +189,59 @@ export default function StatisticChart({
       <Box className={styles.chartWrap}>
         <LineChart
           className={styles.chart}
+          dataset={data}
           series={[
             {
               type: "line",
-              data: data.seriesData,
+              dataKey: "income",
               curve: "catmullRom",
-              showMark: ({ index }) => index === selectedIndex,
               area: true,
+              showMark: ({ index }) => index === selectedIndex,
             },
           ]}
+
           xAxis={[
             {
               scaleType: "point",
-              data: data.months,
+              dataKey: "monthLabel",
               tickLabelStyle: { display: "none" },
               disableTicks: true,
               disableLine: true,
             },
           ]}
+
           yAxis={[
             {
-              min: 0,
+              min: -1,
+              max: yAxisMax,
               disableLine: true,
               disableTicks: true,
               tickLabelStyle: { display: "none" },
             },
           ]}
           grid={{ horizontal: false, vertical: true }}
-          margin={{ top: -10, right: 20, bottom: -10, left: -20 }}
         />
       </Box>
 
       <Box className={styles.months}>
-        {data.months.map((m) => {
-          const isActive = m === selected;
+        {data.map((m, index) => {
+          const isActive = index === selectedIndex;
 
           return (
             <Box
-              key={m}
-              onClick={() => setSelected(m)}
+              key={m.month}
+              onClick={() => setSelectedIndex(index)}
               role="button"
               tabIndex={0}
               onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") setSelected(m);
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setSelectedIndex(index);
+                }
               }}
               className={`${styles.month} ${isActive ? styles.monthActive : ""}`}
             >
-              {m}
+              {m.monthLabel}
             </Box>
           );
         })}

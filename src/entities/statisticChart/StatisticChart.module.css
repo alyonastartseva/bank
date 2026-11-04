@@ -111,7 +111,6 @@
   stroke: var(--color-bg);
   stroke-width: 2.5;
   fill: var(--color-primary);
-  r: 6;
 }
 
 .chart :global(.MuiLineChart-area) {
