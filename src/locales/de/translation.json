@@ -734,5 +734,17 @@
       "annualRate": "Jahreszinssatz",
       "paymentDate": "bis 12.10.2027"
     }
+  },
+  "cardScanner": {
+    "title": "Karte scannen",
+    "description": "Halte deine Karte vor die Kamera, sodass die Kartennummer gut sichtbar ist.",
+    "cameraError": "Die Kamera konnte nicht geöffnet werden. Bitte überprüfe die Kameraberechtigungen.",
+    "cameraNotReady": "Die Kamera ist noch nicht bereit. Bitte versuche es gleich noch einmal.",
+    "scanNotRecognized": "Die Kartennummer konnte nicht erkannt werden. Ändere die Position der Karte und versuche es erneut.",
+    "scanError": "Beim Scannen der Karte ist ein Fehler aufgetreten.",
+    "loading": "Kartennummer wird erkannt...",
+    "cancel": "Abbrechen",
+    "scan": "Scannen",
+    "scanning": "Wird gescannt..."
   }
 }
