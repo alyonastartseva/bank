@@ -4,7 +4,7 @@ import Typography from "@mui/material/Typography";
 import { LineChart } from "@mui/x-charts/LineChart";
 import styles from "./StatisticChart.module.css";
 import { useTranslation } from "react-i18next";
-import {MenuItem, Select} from "@mui/material";
+import {MenuItem, Select, useMediaQuery} from "@mui/material";
 import type { SelectChangeEvent } from '@mui/material';
 import type {
   Account,
@@ -70,6 +70,7 @@ export default function StatisticChart({
   setActiveNetworkAccountId,
 }: StatisticChartProps) {
   const { t } = useTranslation();
+  const isDesktop = useMediaQuery("(min-width: 426px)");
   const [selectedIndex, setSelectedIndex] = useState(4);
   const [selectedAccount, setSelectedAccount] = React.useState<string>(accountId || "");
   const AccountNumberList = accountList.map((account) => {return account.externalId});
@@ -89,6 +90,9 @@ export default function StatisticChart({
   {
     skip: !selectedAccount,
   });
+
+  console.log(analyticsData);
+
   const { data } = useDataTransaction({
     timeline: analyticsData?.timeline,
   });
@@ -147,9 +151,13 @@ export default function StatisticChart({
           {t("accountsManagement.balance")}
         </Typography>
         <Box className={styles.containerFlex}>
-          <Typography variant="body2" className={styles.labelAccount}>
-            {t("accountsManagement.accountNumber")}:
-          </Typography>
+          {
+            isDesktop &&
+            <Typography variant="body2" className={styles.labelAccount}>
+              {t("accountsManagement.accountNumber")}:
+            </Typography>
+          }
+
           <Select
             value={selectedAccount}
             className={styles.select}
