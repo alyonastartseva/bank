@@ -133,9 +133,7 @@ export const CardScanner = ({ open, onClose, onScan }: CardScannerProps) => {
       <DialogTitle>{t("cardScanner.title")}</DialogTitle>
 
       <DialogContent>
-        <p className={styles.description}>
-          {t("cardScanner.description")}
-        </p>
+        <p className={styles.description}>{t("cardScanner.description")}</p>
 
         {cameraError ? (
           <Alert severity="error">{cameraError}</Alert>
@@ -170,9 +168,7 @@ export const CardScanner = ({ open, onClose, onScan }: CardScannerProps) => {
           onClick={handleScan}
           disabled={Boolean(cameraError) || isScanning}
         >
-          {isScanning
-              ? t("cardScanner.scanning")
-              : t("cardScanner.scan")}
+          {isScanning ? t("cardScanner.scanning") : t("cardScanner.scan")}
         </Button>
       </DialogActions>
     </Dialog>
