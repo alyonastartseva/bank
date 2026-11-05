@@ -36,8 +36,8 @@ interface UseDataTransactionArg {
 }
 
 const useDataTransaction = ({ timeline }: UseDataTransactionArg) => {
-
   const { i18n } = useTranslation();
+
   const data = useMemo(() => {
     const language = i18n.resolvedLanguage ?? "en";
     const locale = language === "jp" ? "ja-JP" : language;
@@ -69,7 +69,7 @@ export default function StatisticChart({
   accountList,
   setActiveNetworkAccountId,
 }: StatisticChartProps) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const [selectedIndex, setSelectedIndex] = useState(4);
   const [selectedAccount, setSelectedAccount] = React.useState<string>(accountId || "");
   const AccountNumberList = accountList.map((account) => {return account.externalId});
@@ -78,26 +78,20 @@ export default function StatisticChart({
   pastDate.setMonth(pastDate.getMonth() - 5);
   const formattedPastDate = pastDate.toISOString().split("T")[0];
 
-  const {
-    data: analyticsData,
-    error: analyticsError,
-    isLoading: analyticsLoading,
-    isError,
-    refetch,
-  } = useGetCashFlowQuery({
+  const { data: analyticsData } = useGetCashFlowQuery({
     accountId: selectedAccount,
     from: `${formattedPastDate}T00:00:00Z`,
     to: `${todayDate}T00:00:00Z`,
     interval: "MONTH",
     currency: "RUB",
     timezone: "Europe/Moscow"
+  },
+  {
+    skip: !selectedAccount,
   });
   const { data } = useDataTransaction({
     timeline: analyticsData?.timeline,
   });
-  console.log("data:", data);
-  console.log(analyticsData);
-  console.log(AccountNumberList);
 
   const getDisplayBalance = React.useMemo(() => {
     if (isLoadingBalnce) {
@@ -162,7 +156,7 @@ export default function StatisticChart({
             onChange={(event) => handleSelectChange(event)}
           >
             {AccountNumberList.map((id) => (
-              <MenuItem value={id}>{id}</MenuItem>
+              <MenuItem key={id} value={id}>{id}</MenuItem>
             ))}
           </Select>
         </Box>
@@ -176,7 +170,7 @@ export default function StatisticChart({
               fontSize: "28px",
               fontWeight: 600,
             },
-            "@media (min-width: 1025px)": {
+            "@media (min-width: 1068px)": {
               fontSize: "42px",
               fontWeight: 600,
             },
@@ -190,6 +184,12 @@ export default function StatisticChart({
         <LineChart
           className={styles.chart}
           dataset={data}
+          margin={{
+            top: 10,
+            bottom: 10,
+            left: 5,
+            right: 5,
+          }}
           series={[
             {
               type: "line",
@@ -229,7 +229,7 @@ export default function StatisticChart({
 
           return (
             <Box
-              key={m.month}
+              key={m.periodStart}
               onClick={() => setSelectedIndex(index)}
               role="button"
               tabIndex={0}
