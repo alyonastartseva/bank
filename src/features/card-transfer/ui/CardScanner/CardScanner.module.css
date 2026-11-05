@@ -1,0 +1,47 @@
+
+.description {
+    margin: 0 0 16px;
+    color: var(--color-text-secondary);
+    font-size: 14px;
+}
+
+.cameraWrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #111;
+}
+
+.video {
+    display: block;
+    width: 100%;
+    max-height: 360px;
+    object-fit: cover;
+}
+
+.scanFrame {
+    position: absolute;
+    top: 50%;
+    left: 5%;
+    width: 90%;
+    height: 35%;
+    transform: translateY(-50%);
+    border: 2px solid #1a73e8;
+    border-radius: 12px;
+    pointer-events: none;
+    box-shadow: 0 0 0 1000px rgb(0 0 0 / 25%);
+}
+
+.error {
+    margin-top: 16px;
+}
+
+.loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+    font-size: 14px;
+}
