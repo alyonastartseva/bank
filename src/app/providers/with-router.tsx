@@ -79,7 +79,7 @@ const router = createBrowserRouter([
       { path: AppRoutes.OPEN_CURRENT_ACCOUNT, element: <OpenCurrentAccountPage /> },
       { path: AppRoutes.INTERNAL_TRANSFER, element: <InternalTransferPage /> },
       { path: AppRoutes.OPEN_ACCOUNT, element: <OpenAccountPage /> },
-      { path: AppRoutes.ACCOUNT_OPENING_SUCCESS, element: <AccountOpeningSuccessPage />, },
+      { path: AppRoutes.ACCOUNT_OPENING_SUCCESS, element: <AccountOpeningSuccessPage /> },
       {
         path: AppRoutes.CARD,
         element: <CardPage />,
