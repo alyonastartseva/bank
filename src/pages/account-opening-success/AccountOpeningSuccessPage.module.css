@@ -6,7 +6,6 @@
   color: var(--color-text-primary);
 }
 
-
 .pageHeader {
   display: flex;
   align-items: center;
@@ -138,7 +137,6 @@
   color: var(--color-text-secondary);
 }
 
-
 .accountCard {
   width: 100%;
   overflow: hidden;
@@ -207,7 +205,6 @@
   white-space: nowrap;
 }
 
-
 .accountDetails {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -261,7 +258,6 @@
   overflow-wrap: anywhere;
 }
 
-
 .notification {
   display: flex;
   align-items: flex-start;
@@ -311,7 +307,6 @@
   line-height: 1.6 !important;
   color: var(--color-text-secondary);
 }
-
 
 .actions {
   display: flex;

@@ -9,15 +9,15 @@ import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutlined";
 import styles from "../../AccountOpeningSuccessPage.module.css";
 
 interface CreatedAccount {
-    accountNumber: string;
-    balance: number;
-    currency: string;
-    accountType: "current";
-    status: "active" | "blocked";
+  accountNumber: string;
+  balance: number;
+  currency: string;
+  accountType: "current";
+  status: "active" | "blocked";
 }
 
 interface CreatedAccountCardProps {
-    account: CreatedAccount;
+  account: CreatedAccount;
 }
 
 export const CreatedAccountCard = ({ account }: CreatedAccountCardProps) => {

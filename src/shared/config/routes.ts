@@ -20,8 +20,6 @@ export enum AppRoutes {
   PASSPORT_DATA = "/passport-data",
   SAVING_ACCOUNT_TERMS = "/saving-account-terms",
 
-  OPEN_CURRENT_ACCOUNT = "/open-current-account",
-
   // Приватные (только Header)
   PROFILE = "/profile",
   EDIT_PROFILE = "/edit-profile",
