@@ -138,7 +138,6 @@ export const CardTransferForm = () => {
         onClose={() => setIsScannerOpen(false)}
         onScan={(number) => {
           setCardNumber(number);
-
           if (number.length === 16 && validateCard(number).isValid) {
             setRecipientName("AR Jonson");
           } else {
