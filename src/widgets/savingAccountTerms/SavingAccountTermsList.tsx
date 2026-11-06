@@ -62,13 +62,13 @@ const SavingAccountTermsList = ({
           >
             <Stack
               direction="row"
-              alignItems="center"
+              sx={{ alignItems: "center" }}
               spacing="16px"
               className={styles.summaryStack}
             >
               <Badge className={styles.iconBadge}>{iconMap[item.id] || null}</Badge>
 
-              <Stack spacing="4px" alignItems="flex-start" className={styles.textBlock}>
+              <Stack spacing="4px" sx={{ alignItems: "flex-start" }} className={styles.textBlock}>
                 <Typography
                   className={styles.termTitle}
                   style={{ fontWeight: isDesktop ? "600" : "500" }}

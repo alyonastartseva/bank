@@ -4,7 +4,8 @@ import userEvent from "@testing-library/user-event";
 import { BrowserRouter, useNavigate } from "react-router-dom";
 import AddNewCardPage from "@/pages/add-new-card/AddNewCardPage";
 import * as cardForm from "@/features/add-card/model/useCardForm";
-import { useCreateAccountMutation } from "@/entities/account/api/account-api";
+import { useGetMyAccountsQuery } from "@/entities/account/api/account-api";
+import { useIssueCardMutation } from "@/entities/card/api/card-api";
 
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({
@@ -16,9 +17,13 @@ vi.mock("react-i18next", () => ({
         "addNewCard.cardNumber": "Номер карты",
         "addNewCard.expiryDate": "Срок действия",
         "addNewCard.CVV": "4-значный CVV",
+        "addNewCard.cardAdded": "Карта добавлена",
         "common.loading": "Загрузка...",
         "errors.createAccountFailed": "Ошибка при создании счета",
         "errors.maxAccountsReached": "Достигнуто максимальное количество счетов (5)",
+        "errors.accountNotOwned": "Счёт принадлежит другому пользователю",
+        "errors.accountNotFound": "Счёт не найден",
+        "errors.idempotencyConflict": "Конфликт запроса",
         "accountsManagement.balance": "Баланс",
       };
       return translations[key] || key;
@@ -28,7 +33,11 @@ vi.mock("react-i18next", () => ({
 }));
 
 vi.mock("@/entities/account/api/account-api", () => ({
-  useCreateAccountMutation: vi.fn(),
+  useGetMyAccountsQuery: vi.fn(),
+}));
+
+vi.mock("@/entities/card/api/card-api", () => ({
+  useIssueCardMutation: vi.fn(),
 }));
 
 vi.mock("@/features/add-card/model/useCardForm", () => ({
@@ -43,31 +52,35 @@ vi.mock("react-router-dom", async () => {
   };
 });
 
-const mockUseCreateAccountMutation = vi.mocked(useCreateAccountMutation);
+const mockUseGetMyAccountsQuery = vi.mocked(useGetMyAccountsQuery);
+const mockUseIssueCardMutation = vi.mocked(useIssueCardMutation);
 const mockUseCardForm = vi.mocked(cardForm.useCardForm);
 const mockUseNavigate = vi.mocked(useNavigate);
 
 describe("AddNewCardPage", () => {
-  const mockCreateAccount = vi.fn();
+  const mockIssueCard = vi.fn();
   const mockSubmitForm = vi.fn();
   const mockNavigate = vi.fn();
 
   beforeEach(() => {
     vi.clearAllMocks();
 
-    mockUseCreateAccountMutation.mockReturnValue([
-      mockCreateAccount,
+    mockUseGetMyAccountsQuery.mockReturnValue({
+      data: {
+        content: [{ externalId: "test-account-id" }],
+      },
+    } as unknown as ReturnType<typeof useGetMyAccountsQuery>);
+
+    mockUseIssueCardMutation.mockReturnValue([
+      mockIssueCard,
       { isLoading: false, reset: vi.fn() },
-    ]);
+    ] as unknown as ReturnType<typeof useIssueCardMutation>);
 
     mockUseNavigate.mockReturnValue(mockNavigate);
 
     mockUseCardForm.mockReturnValue({
       formData: {
         cardholderName: "Test User",
-        cardNumber: "4111111111111111",
-        expiryDate: "12/25",
-        cvv: "123",
       },
       errors: {},
       handleChange: vi.fn(),
@@ -75,23 +88,32 @@ describe("AddNewCardPage", () => {
     });
   });
 
-  it("вызывает createAccount с правильными данными и переходит на статистику", async () => {
+  it("выпускает карту для счёта и показывает сообщение об успехе", async () => {
     const user = userEvent.setup();
-    const mockData = { externalId: "test-123", id: "test-123" };
+    const mockData = {
+      cardId: "card-123",
+      accountId: "test-account-id",
+      maskedPan: "**** **** **** 1111",
+      last4: "1111",
+      holderName: "Test User",
+      expiryMonth: 12,
+      expiryYear: 2030,
+      status: "ACTIVE",
+      type: "DEBIT",
+      paymentSystem: "VISA",
+      createdAt: "2026-01-01T00:00:00Z",
+    };
 
     const createSuccess = () => {
       const promise = Promise.resolve(mockData);
       Object.assign(promise, { unwrap: () => Promise.resolve(mockData) });
       return promise;
     };
-    mockCreateAccount.mockImplementation(createSuccess);
+    mockIssueCard.mockImplementation(createSuccess);
 
     mockSubmitForm.mockImplementation((callback) => {
       callback({
         cardholderName: "Test User",
-        cardNumber: "4111111111111111",
-        expiryDate: "12/25",
-        cvv: "123",
       });
     });
 
@@ -104,42 +126,32 @@ describe("AddNewCardPage", () => {
     await user.click(screen.getByRole("button", { name: /Добавить карту/i }));
 
     await waitFor(() => {
-      expect(mockCreateAccount).toHaveBeenCalledWith({
-        userId: "1",
-        initialBalance: 1000,
-        currency: "RUB",
-        accountType: "CHECKING",
+      expect(mockIssueCard).toHaveBeenCalledWith({
+        body: {
+          accountId: "test-account-id",
+          holderName: "Test User",
+        },
+        idempotencyKey: expect.any(String),
       });
     });
 
-    await waitFor(
-      () => {
-        expect(mockNavigate).toHaveBeenCalledWith("/statistics?accountId=test-123");
-      },
-      { timeout: 2000 }
-    );
+    expect(await screen.findByText("Карта добавлена")).toBeInTheDocument();
   });
 
-  it("показывает ошибку 409 (лимит счетов)", async () => {
+  it("показывает ошибку 409 при конфликте запроса", async () => {
     const user = userEvent.setup();
-    const error = {
-      status: 409,
-      data: { message: "User has reached maximum number of accounts: 5" },
-    };
+    const error = { status: 409 };
 
     const createError = () => {
       const promise = Promise.reject(error);
       Object.assign(promise, { unwrap: () => Promise.reject(error) });
       return promise;
     };
-    mockCreateAccount.mockImplementation(createError);
+    mockIssueCard.mockImplementation(createError);
 
     mockSubmitForm.mockImplementation((callback) => {
       callback({
         cardholderName: "Test User",
-        cardNumber: "4111111111111111",
-        expiryDate: "12/25",
-        cvv: "123",
       });
     });
 
@@ -152,7 +164,7 @@ describe("AddNewCardPage", () => {
     await user.click(screen.getByRole("button", { name: /Добавить карту/i }));
 
     await waitFor(() => {
-      expect(screen.getByText(/У пользователя уже 5 счетов/i)).toBeInTheDocument();
+      expect(screen.getByText("Конфликт запроса")).toBeInTheDocument();
     });
   });
 
@@ -165,14 +177,11 @@ describe("AddNewCardPage", () => {
       Object.assign(promise, { unwrap: () => Promise.reject(error) });
       return promise;
     };
-    mockCreateAccount.mockImplementation(createError);
+    mockIssueCard.mockImplementation(createError);
 
     mockSubmitForm.mockImplementation((callback) => {
       callback({
         cardholderName: "Test User",
-        cardNumber: "4111111111111111",
-        expiryDate: "12/25",
-        cvv: "123",
       });
     });
 
@@ -185,7 +194,7 @@ describe("AddNewCardPage", () => {
     await user.click(screen.getByRole("button", { name: /Добавить карту/i }));
 
     await waitFor(() => {
-      expect(screen.getByText(/Пользователь не найден/i)).toBeInTheDocument();
+      expect(screen.getByText("Счёт не найден")).toBeInTheDocument();
     });
   });
 });

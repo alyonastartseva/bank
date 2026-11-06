@@ -13,14 +13,14 @@ const InfoToKnow = ({ title, description }: InfoToKnowProps) => {
     <Stack
       direction="row"
       spacing="16px"
-      alignItems="center"
+      sx={{ alignItems: "center" }}
       className={styles.infoContainer}
     >
       <Badge className={styles.iconBadge}>
         <InfoOutlinedIcon className={styles.infoIcon} aria-hidden="true" />
       </Badge>
 
-      <Stack spacing="4px" alignItems="flex-start" className={styles.textBlock}>
+      <Stack spacing="4px" sx={{ alignItems: "flex-start" }} className={styles.textBlock}>
         <Typography className={styles.infoTitle}>{title}</Typography>
         <Typography className={styles.infoDescription}>{description}</Typography>
       </Stack>

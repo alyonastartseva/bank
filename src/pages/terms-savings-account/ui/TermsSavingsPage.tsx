@@ -33,11 +33,11 @@ const TermsSavingsPage = () => {
 
   return (
     <div className={classNames(styles.page, !isDesktop && styles.mobilePage)}>
-      <Stack spacing={2} alignItems="flex-start" className={styles.topSectionWrapper}>
+      <Stack spacing={2} sx={{ alignItems: "flex-start" }} className={styles.topSectionWrapper}>
         <Stack
           direction="row"
           spacing={2}
-          alignItems="center"
+          sx={{ alignItems: "center" }}
           className={styles.headerWrapper}
         >
           {isDesktop && (
@@ -55,7 +55,7 @@ const TermsSavingsPage = () => {
           </Box>
         </Stack>
 
-        <Stack spacing={0.5} alignItems="flex-start" className={styles.heroBanner}>
+        <Stack spacing={0.5} sx={{ alignItems: "flex-start" }} className={styles.heroBanner}>
           <Typography className={styles.pageTitle}>
             {t("savingsConditions.title")}
           </Typography>
