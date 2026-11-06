@@ -130,9 +130,7 @@ export const CardScanner = ({ open, onClose, onScan }: CardScannerProps) => {
 
   return (
     <Dialog open={open} onClose={onClose} fullWidth maxWidth="sm">
-      <DialogTitle>
-        {t("cardScanner.title")}
-      </DialogTitle>
+      <DialogTitle>{t("cardScanner.title")}</DialogTitle>
 
       <DialogContent>
         <p className={styles.description}>{t("cardScanner.description")}</p>
