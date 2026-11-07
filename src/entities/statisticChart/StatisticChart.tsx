@@ -12,7 +12,7 @@ import type {
 import {
   useGetCashFlowQuery
 } from "@/entities/transaction/api/transaction.api.ts";
-import {useMemo, useState} from "react";
+import {useEffect, useMemo, useState} from "react";
 
 interface StatisticChartProps {
   accountId?: string;
@@ -72,17 +72,27 @@ export default function StatisticChart({
   const { t } = useTranslation();
   const isDesktop = useMediaQuery("(min-width: 426px)");
   const [selectedIndex, setSelectedIndex] = useState(4);
-  const [selectedAccount, setSelectedAccount] = React.useState<string>(accountId || "");
+  const selectedAccount = accountId ?? "";
   const AccountNumberList = accountList.map((account) => {return account.externalId});
-  const todayDate = new Date().toISOString().split('T')[0];
-  const pastDate = new Date();
-  pastDate.setMonth(pastDate.getMonth() - 5);
-  const formattedPastDate = pastDate.toISOString().split("T")[0];
+
+  const { from, to } = useMemo(() => {
+
+    const todayDate = new Date();
+    const pastDate = new Date(todayDate);
+
+    pastDate.setDate(1);
+    pastDate.setMonth(pastDate.getMonth() - 5);
+
+    return {
+      from: pastDate.toISOString(),
+      to: todayDate.toISOString(),
+    };
+  }, []);
 
   const { data: analyticsData } = useGetCashFlowQuery({
     accountId: selectedAccount,
-    from: `${formattedPastDate}T00:00:00Z`,
-    to: `${todayDate}T00:00:00Z`,
+    from,
+    to,
     interval: "MONTH",
     currency: "RUB",
     timezone: "Europe/Moscow"
@@ -90,8 +100,6 @@ export default function StatisticChart({
   {
     skip: !selectedAccount,
   });
-
-  console.log(analyticsData);
 
   const { data } = useDataTransaction({
     timeline: analyticsData?.timeline,
@@ -125,8 +133,9 @@ export default function StatisticChart({
 
   const handleSelectChange = (event: SelectChangeEvent) => {
     const value = event.target.value;
-    setSelectedAccount(value);
-    setActiveNetworkAccountId(value);
+    if(value) {
+      setActiveNetworkAccountId(value);
+    }
   }
 
   const maxValue = Math.max(
