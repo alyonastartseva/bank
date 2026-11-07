@@ -364,7 +364,15 @@
     },
     "submitButton": "次へ",
     "sidebarTitle": "お客様の情報は厳重に保護されています",
-    "sidebarDesc": "当社はお客様のプライバシーと情報の安全性を完全に保証します。"
+    "sidebarDesc": "当社はお客様のプライバシーと情報の安全性を完全に保証します。",
+
+    "success": "口座は正常に作成されました！",
+    "errors": {
+      "validation": "入力データの検証エラーです。情報をご確認のうえ、もう一度お試しください。",
+      "userNotFound": "ユーザーが見つかりません。ログインしているかご確認いただくか、後ほどお試しください。",
+      "accountLimit": "口座数の上限を超えました。この種類の口座はこれ以上開設できません。",
+      "serverUnavailable": "サーバーに接続できませんでした。インターネット接続をご確認いただくか、後ほどお試しください。"
+    }
   },
   "advantages": {
     "reliable": {
@@ -385,7 +393,21 @@
     "currency": "通貨",
     "status": "ステータス",
     "available": "利用可能額",
-    "ownFunds": "自己資金"
+    "ownFunds": "自己資金",
+    "closeCard": {
+      "primary": "カードを解約する",
+      "secondary": "この操作は取り消せません",
+      "modalTitle": "カードを解約しますか？",
+      "modalDescription": "カードは永久に解約されます。復元することや、この操作を取り消すことはできません。",
+      "cancel": "キャンセル",
+      "confirm": "解約する",
+      "success": "カードの解約が完了しました",
+      "errors": {
+        "default": "カードの解約中にエラーが発生しました。しばらく経ってからもう一度お試しください。",
+        "404": "カードが見つからないか、他のユーザーのカードです。",
+        "409": "このカードは既に解約されています。"
+      }
+    }
   },
   "cardSettings": {
     "title": "カード設定",
@@ -420,6 +442,64 @@
       "description": "ビジネスの財務を便利に管理"
     }
   },
+  "passportDataPage": {
+    "title": "当座口座を開設する",
+    "subtitle": "パスポート情報を入力してください。情報が身分証明書と一致していることを確認してください。",
+    "formTitle": "パスポート情報",
+    "stepBadge": "ステップ 2 / 3",
+    "russianPassport": "ロシア連邦パスポート",
+
+    "fields": {
+      "series": "パスポートのシリーズと番号",
+      "issueDate": "発行日",
+      "issuedBy": "発行機関",
+      "departmentCode": "部署コード",
+      "expiryDate": "有効期限",
+      "birthPlace": "出生地",
+      "uploadTitle": "パスポート（スキャンまたは写真）"
+    },
+
+    "placeholders": {
+      "series": "0000 000000",
+      "issueDate": "DD.MM.YYYY",
+      "issuedBy": "例: モスクワ市内務総局",
+      "departmentCode": "000-000",
+      "expiryDate": "DD.MM.YYYY",
+      "birthPlace": "例: モスクワ市"
+    },
+
+    "upload": {
+      "title": "パスポートの写真またはスキャンをアップロード",
+      "subtitle": "形式: JPG, PNG, PDF。最大10MB"
+    },
+
+    "security": {
+      "title": "データの安全性",
+      "subtitle": "当社は最新の暗号化技術を使用し、お客様の個人情報を安全に保護します。"
+    },
+
+    "button": {
+      "back": "戻る",
+      "continue": "続行"
+    }
+  },
+
+  "security": {
+    "title": "データの安全性",
+    "subtitle": "最新の暗号化技術を使用し、お客様の個人情報を安全に保護します。"
+  },
+
+  "button": {
+    "back": "戻る",
+    "continue": "次へ"
+  },
+
+  "steps": {
+    "personalData": "個人情報",
+    "passportData": "パスポート情報",
+    "confirmation": "確認"
+  },
+
   "topUp": {
     "title": "チャージ",
     "subtitle": "カードのチャージ方法を選択し、金額を入力してください",

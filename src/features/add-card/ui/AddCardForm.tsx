@@ -2,16 +2,9 @@ import { useTranslation } from "react-i18next";
 import plusIcon from "@/shared/icons/plus.svg";
 import styles from "./AddCardForm.module.css";
 import type { CardFormData } from "../model/types";
-import {
-  CardNumberInput,
-  ExpiryInput,
-  RequiredTextInput,
-} from "@/shared/ui/Input/presets";
+import { RequiredTextInput } from "@/shared/ui/Input/presets";
 import AccountCircleOutlinedIcon from "@mui/icons-material/AccountCircleOutlined";
 import { validateName } from "@/shared/ui/Input/validators.ts";
-import { validateCVV, validateExpiryDate } from "@/features/add-card/model/validation.ts";
-import { PaymentOutlined } from "@mui/icons-material";
-import { CvvInput } from "@/shared/ui/Input/presets/CvvInput.tsx";
 
 type Props = {
   formData: CardFormData;
@@ -48,51 +41,6 @@ export const AddCardForm = ({
           error={!!errors.cardholderName}
           helperText={errors.cardholderName || ""}
           required
-        />
-      </div>
-
-      {/* Row: Expiry Date + CVV */}
-      <div className={styles.row}>
-        <div className={styles.field}>
-          <ExpiryInput
-            id="expiryDate"
-            name="expiryDate"
-            label={t("addNewCard.expiryDate")}
-            placeholder="MM/YY"
-            value={formData.expiryDate}
-            onChange={(e) => handleChange("expiryDate", e)}
-            validate={validateExpiryDate}
-            error={!!errors.expiryDate}
-            helperText={errors.expiryDate || ""}
-          />
-        </div>
-
-        <div className={styles.field}>
-          <CvvInput
-            id="cvv"
-            name="cvv"
-            label={t("addNewCard.CVV")}
-            placeholder="1234"
-            value={formData.cvv}
-            onChange={(e) => handleChange("cvv", e)}
-            validate={validateCVV}
-            error={!!errors.cvv}
-            helperText={errors.cvv || ""}
-          />
-        </div>
-      </div>
-
-      {/* Card Number */}
-      <div className={styles.field}>
-        <CardNumberInput
-          id="cardNumber"
-          name="cardNumber"
-          label={t("addNewCard.cardNumber")}
-          value={formData.cardNumber}
-          onChange={(e) => handleChange("cardNumber", e)}
-          startAdornment={<PaymentOutlined sx={iconSx} />}
-          error={!!errors.cardNumber}
-          helperText={errors.cardNumber || ""}
         />
       </div>
 

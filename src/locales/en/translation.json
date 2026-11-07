@@ -211,6 +211,10 @@
     "title": "Monthly spending limit",
     "amount": "Amount"
   },
+  "cards": {
+    "loadError": "Failed to load cards",
+    "empty": "You don't have any cards yet"
+  },
   "addNewCard": {
     "title": "Add New Card",
     "cardholderName": "Cardholder Name",
@@ -350,7 +354,11 @@
     "blockAccountFailed": "Failed to block account",
     "balanceLoadFailed": "Failed to load balance",
     "unknown": "An unknown error occurred",
-    "maxAccountsReached": "Maximum number of accounts reached (5)"
+    "maxAccountsReached": "Maximum number of accounts reached (5)",
+    "issueCardFailed": "Failed to issue card",
+    "accountNotFound": "No account found to issue a card",
+    "accountNotOwned": "Account belongs to another user",
+    "idempotencyConflict": "Idempotency key already used with a different body or account is inactive"
   },
   "common": {
     "loading": "Loading...",
@@ -401,7 +409,15 @@
     },
     "submitButton": "Next",
     "sidebarTitle": "Your data is secure",
-    "sidebarDesc": "We guarantee complete confidentiality and security of your information."
+    "sidebarDesc": "We guarantee complete confidentiality and security of your information.",
+
+    "success": "Account successfully created",
+    "errors": {
+      "validation": "Input validation error",
+      "userNotFound": "User not found",
+      "accountLimit": "Conflict: account limit exceeded",
+      "network": "Failed to connect to the server"
+    }
   },
   "advantages": {
     "reliable": {
@@ -422,7 +438,21 @@
     "currency": "Currency",
     "status": "Status",
     "available": "Available",
-    "ownFunds": "Own funds"
+    "ownFunds": "Own funds",
+    "closeCard": {
+      "primary": "Close card",
+      "secondary": "This action is irreversible",
+      "modalTitle": "Close card?",
+      "modalDescription": "The card will be closed permanently. It will be impossible to restore it or undo this action.",
+      "cancel": "Cancel",
+      "confirm": "Yes, close",
+      "success": "Card successfully closed",
+      "errors": {
+        "default": "An error occurred while closing the card. Please try again later.",
+        "404": "Card not found or belongs to another user.",
+        "409": "This card has already been closed."
+      }
+    }
   },
   "cardSettings": {
     "title": "Card Settings",
@@ -457,6 +487,55 @@
       "description": "Conveniently manage your business finances"
     }
   },
+
+  "passportDataPage": {
+    "title": "Open a current account",
+    "subtitle": "Fill in your passport details. Make sure the information matches your document.",
+    "formTitle": "Passport Details",
+    "stepBadge": "Step 2 of 3",
+    "russianPassport": "Russian Federation Passport",
+
+    "fields": {
+      "series": "Passport Series and Number",
+      "issueDate": "Date of Issue",
+      "issuedBy": "Issued By",
+      "departmentCode": "Department Code",
+      "expiryDate": "Expiry Date",
+      "birthPlace": "Place of Birth",
+      "uploadTitle": "Passport (scan or photo)"
+    },
+
+    "placeholders": {
+      "series": "0000 000000",
+      "issueDate": "DD.MM.YYYY",
+      "issuedBy": "Example: Department of Internal Affairs of Russia for Moscow",
+      "departmentCode": "000-000",
+      "expiryDate": "DD.MM.YYYY",
+      "birthPlace": "Example: Moscow"
+    },
+
+    "upload": {
+      "title": "Upload a photo or scan of your passport",
+      "subtitle": "Format: JPG, PNG, PDF. Size up to 10 MB"
+    },
+
+    "security": {
+      "title": "Data Security",
+      "subtitle": "We use modern encryption technologies and securely protect your personal data."
+    },
+
+    "button": {
+      "back": "Back",
+      "continue": "Continue"
+    }
+  },
+
+  "steps": {
+    "personalData": "Personal data",
+    "passportData": "Passport data",
+    "confirmation": "Confirmation"
+  },
+
   "copy": "Copy",
   "copied": "Copied!",
   "show": "Show",
@@ -702,5 +781,23 @@
       "annualRate": "Annual rate",
       "paymentDate": "until 12.10.2027"
     }
+  },
+  "accountOpeningSuccess": {
+    "back": "Back to accounts",
+    "title": "Your current account has been created!",
+    "description": "You can now use your account, add funds, and make transfers.",
+    "accountDetails": "New account details",
+    "accountName": "Current account",
+    "available": "Available",
+    "currency": "Currency",
+    "accountType": "Account type",
+    "current": "Current",
+    "status": "Status",
+    "active": "Active",
+    "blocked": "Blocked",
+    "notificationTitle": "You have successfully opened a current account!",
+    "notificationDescription": "All account information is available in the My Accounts section.",
+    "myAccounts": "Go to my accounts",
+    "topUp": "Top up account"
   }
 }

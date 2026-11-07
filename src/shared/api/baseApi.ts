@@ -1,27 +1,65 @@
 import type { RootState } from "@/app/store/store";
+import { clearUserData } from "@/entities/slices/bankSlice";
+
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import type { BaseQueryFn, FetchArgs, FetchBaseQueryError } from "@reduxjs/toolkit/query";
 
 const API_BASE_URL = import.meta.env.DEV ? "" : import.meta.env.VITE_API_BASE_URL;
 
+const rawBaseQuery = fetchBaseQuery({
+  baseUrl: API_BASE_URL,
+
+  prepareHeaders: (headers, { getState, endpoint }) => {
+    headers.set("Content-Type", "application/json");
+    headers.set("Accept", "*/*");
+
+    if (endpoint === "login") {
+      return headers;
+    }
+
+    const state = getState() as RootState;
+
+    const token = state.bank.token || localStorage.getItem("bank_token");
+
+    headers.set("X-User-Id", "1");
+    headers.set("X-User-Type", "USER");
+
+    if (token) {
+      headers.set("Authorization", `Bearer ${token}`);
+    }
+
+    return headers;
+  },
+});
+
+const baseQueryWithAuth: BaseQueryFn<
+  string | FetchArgs,
+  unknown,
+  FetchBaseQueryError
+> = async (args, api, extraOptions) => {
+  const stateBeforeRequest = api.getState() as RootState;
+  const tokenBeforeRequest = stateBeforeRequest.bank.token;
+
+  const result = await rawBaseQuery(args, api, extraOptions);
+
+  if (result.error?.status === 401 && api.endpoint !== "login" && tokenBeforeRequest) {
+    const currentState = api.getState() as RootState;
+    const currentToken = currentState.bank.token;
+
+    if (currentToken === tokenBeforeRequest) {
+      api.dispatch(clearUserData());
+      api.dispatch(baseApi.util.resetApiState());
+    }
+  }
+
+  return result;
+};
+
 export const baseApi = createApi({
   reducerPath: "userApi",
-  baseQuery: fetchBaseQuery({
-    baseUrl: API_BASE_URL,
 
-    prepareHeaders: (headers, { getState }) => {
-      const state = getState() as RootState;
-      const token = state.bank.token || localStorage.getItem("bank_token");
-      headers.set("Content-Type", "application/json");
-      headers.set("Accept", "*/*");
-      headers.set("X-User-Id", "1");
-      headers.set("X-User-Type", "USER");
+  baseQuery: baseQueryWithAuth,
 
-      if (token) {
-        headers.set("Authorization", `Bearer ${token}`);
-      }
-      return headers;
-    },
-  }),
   tagTypes: [
     "User",
     "Settings",
@@ -31,5 +69,6 @@ export const baseApi = createApi({
     "Balance",
     "Card",
   ],
+
   endpoints: () => ({}),
 });

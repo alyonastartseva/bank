@@ -17,6 +17,7 @@ export enum AppRoutes {
   OPEN_CURRENT_ACCOUNT = "/open-current-account",
   INTERNAL_TRANSFER = "/internal-transfer",
   OPEN_ACCOUNT = "/open-account",
+  PASSPORT_DATA = "/passport-data",
   SAVING_ACCOUNT_INTEREST = "/saving-account-interest",
   SAVING_ACCOUNT_TERMS = "/saving-account-terms",
 
@@ -40,4 +41,5 @@ export enum AppRoutes {
   PHONE_TRANSFER = "/phone-transfer",
   INFO_CARD = "/info-card",
   LOAN_APPLICATION = "/loan",
+  ACCOUNT_OPENING_SUCCESS = "/open-account/success",
 }

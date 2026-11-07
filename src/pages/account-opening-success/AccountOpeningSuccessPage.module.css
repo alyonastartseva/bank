@@ -1,0 +1,479 @@
+.pageContainer {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0 24px 40px;
+  color: var(--color-text-primary);
+}
+
+.pageHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.backButton {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  color: var(--color-text-primary) !important;
+  background-color: var(--color-item-bg) !important;
+}
+
+.content {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.successSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.successIllustration {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 170px;
+  height: 140px;
+  margin: 0 auto 12px;
+}
+
+.successOuterCircle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 106px;
+  height: 106px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 102, 255, 0.65);
+  background: linear-gradient(145deg, #00398d, #00265f);
+  box-shadow: 0 0 35px rgba(0, 102, 255, 0.12);
+}
+
+.successInnerCircle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(145deg, #1687ff, #0052f5);
+}
+
+.successCheckIcon {
+  width: 44px !important;
+  height: 44px !important;
+}
+
+.particle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--color-primary);
+  border-radius: 2px;
+  transform: rotate(35deg);
+  opacity: 0.8;
+}
+
+.particle1 {
+  top: 25px;
+  left: 20px;
+}
+
+.particle2 {
+  top: 12px;
+  left: 48px;
+  width: 6px;
+  height: 6px;
+  opacity: 0.4;
+}
+
+.particle3 {
+  top: 22px;
+  right: 30px;
+}
+
+.particle4 {
+  top: 64px;
+  right: 10px;
+  width: 6px;
+  height: 6px;
+}
+
+.particle5 {
+  bottom: 20px;
+  left: 27px;
+}
+
+.particle6 {
+  bottom: 18px;
+  right: 28px;
+  opacity: 0.5;
+}
+
+.successTitle {
+  max-width: 560px;
+  margin-bottom: 12px !important;
+  font-family: var(--font-main);
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  color: var(--color-text-primary);
+}
+
+.successDescription {
+  max-width: 520px;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+  color: var(--color-text-secondary);
+}
+
+.accountCard {
+  width: 100%;
+  overflow: hidden;
+  margin-bottom: 20px;
+  background-color: var(--color-paper-bg);
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--radius-sm);
+}
+
+.accountMain {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: center;
+  padding: 20px;
+}
+
+.accountIcon {
+  grid-row: 1 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #1687ff, #0052f5);
+  color: #fff;
+}
+
+.accountIcon svg {
+  width: 32px;
+  height: 32px;
+}
+
+.accountInfo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 4px;
+}
+
+.accountName {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  color: var(--color-text-primary);
+}
+
+.accountNumber {
+  font-size: 14px !important;
+  color: var(--color-text-secondary);
+}
+
+.available {
+  display: none;
+  font-size: 14px !important;
+  color: var(--color-text-secondary);
+}
+
+.accountBalance {
+  grid-column: 2;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.accountDetails {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 18px 10px;
+  border-top: 1px solid var(--color-divider);
+}
+
+.detailItem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.detailIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--color-item-bg);
+  color: var(--color-primary);
+}
+
+.detailIcon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.detailInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.detailLabel {
+  font-size: 11px !important;
+  line-height: 1.3 !important;
+  color: var(--color-text-secondary);
+}
+
+.detailValue {
+  font-size: 12px !important;
+  line-height: 1.3 !important;
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.notification {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--radius-sm);
+  background: var(--color-paper-bg);
+}
+
+.notificationIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--color-item-bg);
+  color: var(--color-primary);
+}
+
+.notificationIcon svg {
+  width: 30px;
+  height: 30px;
+}
+
+.notificationContent {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding-top: 4px;
+}
+
+.notificationTitle {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+  color: var(--color-text-primary);
+}
+
+.notificationDescription {
+  font-size: 12px !important;
+  line-height: 1.6 !important;
+  color: var(--color-text-secondary);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.primaryButton,
+.secondaryButton {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 16px !important;
+  border-radius: 10px !important;
+  font-family: var(--font-main) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.primaryButton {
+  order: -1;
+  background-color: var(--color-primary) !important;
+  border: 1px solid var(--color-primary) !important;
+  color: #fff !important;
+}
+
+.primaryButton:hover {
+  background-color: var(--color-primary-hover) !important;
+}
+
+.secondaryButton {
+  border: 1px solid var(--color-primary) !important;
+  background: transparent !important;
+  color: var(--color-text-primary) !important;
+}
+
+.secondaryButton:hover {
+  background: var(--color-hover-bg) !important;
+}
+
+@media (min-width: 720px) {
+  .pageContainer {
+    padding: 0 36px 40px;
+  }
+
+  .pageHeader {
+    margin-bottom: 30px;
+  }
+
+  .content {
+    max-width: 1100px;
+  }
+
+  .successSection {
+    margin-bottom: 28px;
+  }
+
+  .successTitle {
+    font-size: 28px !important;
+  }
+
+  .successDescription {
+    font-size: 16px !important;
+  }
+
+  .accountMain {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 24px 34px;
+  }
+
+  .accountIcon {
+    width: 76px;
+    height: 76px;
+  }
+
+  .accountName {
+    font-size: 18px !important;
+  }
+
+  .available {
+    display: block;
+  }
+
+  .accountBalance {
+    margin-left: auto;
+    font-size: 24px !important;
+  }
+
+  .accountDetails {
+    gap: 20px;
+    padding: 24px 34px;
+  }
+
+  .detailItem {
+    justify-content: flex-start;
+    gap: 12px;
+  }
+
+  .detailIcon {
+    width: 46px;
+    height: 46px;
+  }
+
+  .detailLabel,
+  .detailValue {
+    font-size: 14px !important;
+  }
+
+  .notification {
+    align-items: center;
+    padding: 24px 28px;
+    margin-bottom: 36px;
+  }
+
+  .notificationIcon {
+    width: 64px;
+    height: 64px;
+  }
+
+  .notificationDescription {
+    font-size: 13px !important;
+  }
+
+  .actions {
+    flex-direction: row;
+    gap: 14px;
+  }
+
+  .primaryButton {
+    order: 0;
+  }
+}
+
+@media (max-width: 359px) {
+  .accountMain {
+    grid-template-columns: 60px minmax(0, 1fr);
+    gap: 10px;
+    padding: 16px 12px;
+  }
+
+  .accountIcon {
+    width: 54px;
+    height: 54px;
+  }
+
+  .accountDetails {
+    padding: 14px 6px;
+    gap: 2px;
+  }
+
+  .detailItem {
+    flex-direction: column;
+    text-align: center;
+    gap: 6px;
+  }
+
+  .detailLabel {
+    font-size: 10px !important;
+  }
+
+  .detailValue {
+    font-size: 11px !important;
+  }
+}

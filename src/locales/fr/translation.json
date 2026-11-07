@@ -364,7 +364,15 @@
     },
     "submitButton": "Suivant",
     "sidebarTitle": "Vos données sont protégées",
-    "sidebarDesc": "Nous garantissons une confidentialité et une sécurité totales de vos informations."
+    "sidebarDesc": "Nous garantissons une confidentialité et une sécurité totales de vos informations.",
+
+    "success": "Compte créé avec succès",
+    "errors": {
+      "validation": "Erreur de validation des données",
+      "userNotFound": "Utilisateur introuvable",
+      "accountLimit": "Conflit : limite de comptes dépassée",
+      "network": "Impossible de contacter le serveur"
+    }
   },
   "advantages": {
     "reliable": {
@@ -385,7 +393,21 @@
     "currency": "Devise",
     "status": "Statut",
     "available": "Disponible",
-    "ownFunds": "Fonds propres"
+    "ownFunds": "Fonds propres",
+    "closeCard": {
+      "primary": "Résilier la carte",
+      "secondary": "Cette action est irréversible",
+      "modalTitle": "Résilier la carte ?",
+      "modalDescription": "La carte sera fermée définitivement. Il sera impossible de la restaurer ou d'annuler cette action.",
+      "cancel": "Annuler",
+      "confirm": "Oui, résilier",
+      "success": "Carte résiliée avec succès",
+      "errors": {
+        "default": "Une erreur est survenue lors de la résiliation de la carte. Veuillez réessayer plus tard.",
+        "404": "Carte introuvable ou appartient à un autre utilisateur.",
+        "409": "Cette carte a déjà été résiliée."
+      }
+    }
   },
   "cardSettings": {
     "title": "Paramètres de la carte",
@@ -420,6 +442,54 @@
       "description": "Gérez facilement les finances de votre entreprise"
     }
   },
+  "passportDataPage": {
+    "title": "Ouvrir un compte courant",
+    "subtitle": "Remplissez vos données de passeport. Assurez-vous que les informations correspondent à votre document.",
+    "formTitle": "Données du passeport",
+    "stepBadge": "Étape 2 sur 3",
+    "russianPassport": "Passeport de la Fédération de Russie",
+
+    "fields": {
+      "series": "Série et numéro du passeport",
+      "issueDate": "Date de délivrance",
+      "issuedBy": "Délivré par",
+      "departmentCode": "Code du département",
+      "expiryDate": "Date d'expiration",
+      "birthPlace": "Lieu de naissance",
+      "uploadTitle": "Passeport (scan ou photo)"
+    },
+
+    "placeholders": {
+      "series": "0000 000000",
+      "issueDate": "JJ.MM.AAAA",
+      "issuedBy": "Exemple : UMVD de Russie pour la ville de Moscou",
+      "departmentCode": "000-000",
+      "expiryDate": "JJ.MM.AAAA",
+      "birthPlace": "Exemple : Moscou"
+    },
+
+    "upload": {
+      "title": "Téléchargez une photo ou un scan du passeport",
+      "subtitle": "Format : JPG, PNG, PDF. Taille maximale : 10 Mo"
+    },
+
+    "security": {
+      "title": "Sécurité de vos données",
+      "subtitle": "Nous utilisons des technologies de cryptage modernes et protégeons de manière fiable vos données personnelles."
+    },
+
+    "button": {
+      "back": "Retour",
+      "continue": "Continuer"
+    }
+  },
+
+  "steps": {
+    "personalData": "Données personnelles",
+    "passportData": "Données du passeport",
+    "confirmation": "Confirmation"
+  },
+
   "copy": "Copier",
   "copied": "Copié !",
   "show": "Afficher",

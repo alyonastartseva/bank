@@ -4,6 +4,8 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { InputField } from "@/shared/ui/InputField/InputField";
 import { PersonalDataSection } from "./components/PersonalDataSection/PersonalDataSection";
+import { AccountStepper } from "./components/AccountStepper/AccountStepper";
+import type { PersonalFormData } from "./components/PersonalDataSection/PersonalDataSection";
 
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
@@ -13,7 +15,7 @@ import DomainOutlinedIcon from "@mui/icons-material/DomainOutlined";
 import MeetingRoomOutlinedIcon from "@mui/icons-material/MeetingRoomOutlined";
 import ShieldOutlinedIcon from "@mui/icons-material/ShieldOutlined";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
-import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutlined";
+import CheckCircleOutlinedIcon from "@mui/icons-material/CheckCircleOutlined";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 
 import styles from "./OpenCurrentAccountPage.module.css";
@@ -33,7 +35,7 @@ const advantages = [
   {
     title: "advantages.convenient.title",
     description: "advantages.convenient.description",
-    icon: <CheckCircleOutlineIcon className={styles.iconBlue} />,
+    icon: <CheckCircleOutlinedIcon className={styles.iconBlue} />,
   },
 ];
 
@@ -48,34 +50,6 @@ function PageHeader({ onBackClick }: { onBackClick: () => void }) {
         <h1 className={styles.pageTitle}>{t("openCurrentAccountPage.title")}</h1>
         <p className={styles.pageSubtitle}>{t("openCurrentAccountPage.subtitle")}</p>
       </Box>
-    </Box>
-  );
-}
-
-function AccountStepper() {
-  const { t } = useTranslation();
-  return (
-    <Box className={styles.stepperContainer}>
-      <div className={styles.step}>
-        <div className={`${styles.stepCircle} ${styles.activeStep}`}>1</div>
-        <span className={`${styles.stepLabel} ${styles.activeLabel}`}>
-          {t("openCurrentAccountPage.steps.personalData")}
-        </span>
-      </div>
-      <div className={styles.stepLine}></div>
-      <div className={styles.step}>
-        <div className={styles.stepCircle}>2</div>
-        <span className={styles.stepLabel}>
-          {t("openCurrentAccountPage.steps.passportData")}
-        </span>
-      </div>
-      <div className={styles.stepLine}></div>
-      <div className={styles.step}>
-        <div className={styles.stepCircle}>3</div>
-        <span className={styles.stepLabel}>
-          {t("openCurrentAccountPage.steps.confirmation")}
-        </span>
-      </div>
     </Box>
   );
 }
@@ -157,13 +131,26 @@ export default function OpenCurrentAccountPage() {
   const { t } = useTranslation();
 
   const [gender, setGender] = useState<"male" | "female">("male");
+  const [currentStep, setCurrentStep] = useState(0);
+  const [formData, setFormData] = useState<PersonalFormData>({
+    lastName: "",
+    firstName: "",
+    middleName: "",
+    birthDate: "",
+    phone: "",
+    email: "",
+  });
+
+  const handleFieldChange = (field: keyof PersonalFormData) => (value: string) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+  };
 
   return (
     <div className={styles.pageContainer}>
       <Box className={layoutStyles.stack}>
         <PageHeader onBackClick={() => navigate(-1)} />
 
-        <AccountStepper />
+        <AccountStepper currentStep={currentStep} />
 
         <Box className={styles.layoutGrid}>
           <Box className={styles.formSection}>
@@ -175,11 +162,29 @@ export default function OpenCurrentAccountPage() {
               </span>
             </Box>
 
-            <PersonalDataSection gender={gender} setGender={setGender} />
+            <PersonalDataSection
+              formData={formData}
+              onFieldChange={handleFieldChange}
+              gender={gender}
+              setGender={setGender}
+            />
 
             <AddressSection />
 
-            <button className={styles.submitButton}>
+            <button
+              className={styles.submitButton}
+              onClick={() => {
+                const empty = Array.from(
+                  document.querySelectorAll<HTMLInputElement>("input")
+                ).filter((input) => !input.value.trim());
+
+                if (empty.length > 0) {
+                  empty[0].focus();
+                  return;
+                }
+                setCurrentStep(currentStep + 1);
+              }}
+            >
               {t("openCurrentAccountPage.submitButton")}{" "}
               <ArrowForwardIcon fontSize="small" />
             </button>
