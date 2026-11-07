@@ -80,13 +80,19 @@
     "title": "Statistics"
   },
   "data": {
-    "title": "Data",
-    "oct": "Oct",
-    "nov": "Nov",
-    "dec": "Dec",
+    "title": "Date",
     "jan": "Jan",
     "feb": "Feb",
-    "mar": "Mar"
+    "mar": "Mar",
+    "apr": "Apr",
+    "may": "May",
+    "jun": "Jun",
+    "jul": "Jul",
+    "aug": "Aug",
+    "sep": "Sep",
+    "oct": "Oct",
+    "nov": "Nov",
+    "dec": "Dec"
   },
   "language": {
     "title": "Language",
@@ -358,7 +364,6 @@
     "loading": "Loading...",
     "retry": "Retry"
   },
-
   "openCurrentAccountPage": {
     "title": "Open a current account",
     "subtitle": "Please fill in your personal data to open a current account.\nThis will take no more than 5 minutes.",
@@ -414,7 +419,6 @@
       "network": "Failed to connect to the server"
     }
   },
-
   "advantages": {
     "reliable": {
       "description": "Data is transmitted via a secure channel"
@@ -577,7 +581,6 @@
     "subtitle": "Choose a card top-up method and enter the amount",
     "selectCard": "Select a card to top up",
     "continue": "Continue",
-
     "methods": {
       "title": "Top-up method",
       "fromCard": {
@@ -704,6 +707,45 @@
     },
     "info": {
       "notice": "The final terms will be provided after the bank reviews your application"
+    }
+  },
+  "savingsInterest": {
+    "title": "Savings Account Interest",
+    "subtitle": "Earn interest on your savings account balance. Interest is calculated daily and paid into your account monthly.",
+    "summary": {
+      "rateLabel": "Current interest rate",
+      "rateValue": "up to 6.5%",
+      "ratePeriod": "per annum",
+      "accrualLabel": "Interest accrual",
+      "accrualValue": "Daily",
+      "paymentPeriod": "Paid monthly"
+    },
+    "chart": {
+      "title": "How your earnings grow",
+      "period": {
+        "threeMonths": "3 months",
+        "sixMonths": "6 months",
+        "twelveMonths": "12 months"
+      }
+    },
+    "income": {
+      "title": "Estimated earnings",
+      "description": "Based on {{amount}} {{currency}} at an annual interest rate of {{rate}}",
+      "period": "per month"
+    },
+    "history": {
+      "title": "Interest Payment History",
+      "viewAll": "View all payments",
+      "columns": {
+        "date": "Date",
+        "amount": "Interest earned",
+        "rate": "Interest rate"
+      }
+    },
+    "info": {
+      "title": "Good to know",
+      "description": "Interest is calculated on your daily account balance. The higher your balance and the longer you save, the more you earn.",
+      "more": "Learn more about the terms"
     }
   },
   "accountsPage": {

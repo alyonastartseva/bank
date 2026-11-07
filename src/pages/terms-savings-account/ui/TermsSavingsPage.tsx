@@ -10,6 +10,7 @@ import SavingAccountTermsSummary from "@/widgets/savingAccountTermsSummary/Savin
 import SavingAccountTermsList from "@/widgets/savingAccountTerms/SavingAccountTermsList";
 import InfoToKnow from "@/shared/ui/InfoToKnow/InfoToKnow";
 import styles from "./TermsSavingsPage.module.css";
+import  InfoOutlinedIcon  from "@mui/icons-material/InfoOutlined";
 
 const TermsSavingsPage = () => {
   const { t } = useTranslation();
@@ -33,11 +34,10 @@ const TermsSavingsPage = () => {
 
   return (
     <div className={classNames(styles.page, !isDesktop && styles.mobilePage)}>
-      <Stack spacing={2} alignItems="flex-start" className={styles.topSectionWrapper}>
+      <Stack spacing={2} className={styles.topSectionWrapper}>
         <Stack
           direction="row"
           spacing={2}
-          alignItems="center"
           className={styles.headerWrapper}
         >
           {isDesktop && (
@@ -55,7 +55,7 @@ const TermsSavingsPage = () => {
           </Box>
         </Stack>
 
-        <Stack spacing={0.5} alignItems="flex-start" className={styles.heroBanner}>
+        <Stack spacing={0.5} className={styles.heroBanner}>
           <Typography className={styles.pageTitle}>
             {t("savingsConditions.title")}
           </Typography>
@@ -82,6 +82,9 @@ const TermsSavingsPage = () => {
       <InfoToKnow
         title={t("savingsConditions.alert.title")}
         description={t("savingsConditions.alert.desc")}
+        variantBadge={"iconBadgeBlue"}
+        Icon={InfoOutlinedIcon}
+        variantButton={"NONE"}
       />
     </div>
   );
