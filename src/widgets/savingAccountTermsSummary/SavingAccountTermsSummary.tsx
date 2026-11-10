@@ -10,11 +10,17 @@ const SavingAccountTermsSummary = () => {
 
   return (
     <Stack direction={{ xs: "column", sm: "row" }} className={styles.summaryBlock}>
-      <Stack direction="row" sx={{ alignItems: "center" }} className={styles.summarySection}>
+      <Stack
+        direction="row"
+        className={styles.summarySection}
+      >
         <Badge className={styles.percentBadge}>
           <PercentOutlinedIcon className={styles.percentIcon} aria-hidden="true" />
         </Badge>
-        <Stack spacing={0.25} sx={{ alignItems: "flex-start" }} className={styles.textBlock}>
+        <Stack
+          spacing={0.25}
+          className={styles.textBlock}
+        >
           <Typography className={styles.rateLabel}>
             {t("savingsConditions.summary.rateLabel")}
           </Typography>
@@ -34,11 +40,17 @@ const SavingAccountTermsSummary = () => {
         aria-hidden="true"
       />
 
-      <Stack direction="row" sx={{ alignItems: "center" }} className={styles.summarySection}>
+      <Stack
+        direction="row"
+        className={styles.summarySection}
+      >
         <Badge className={styles.calendarBadge}>
           <CalendarTodayOutlinedIcon className={styles.calendarIcon} aria-hidden="true" />
         </Badge>
-        <Stack spacing={0.25} sx={{ alignItems: "flex-start" }} className={styles.textBlock}>
+        <Stack
+          spacing={0.25}
+          className={styles.textBlock}
+        >
           <Typography className={styles.periodLabel}>
             {t("savingsConditions.summary.periodLabel")}
           </Typography>
