@@ -12,7 +12,10 @@ import type {
 import {
   useGetCashFlowQuery
 } from "@/entities/transaction/api/transaction.api.ts";
-import {useEffect, useMemo, useState} from "react";
+import {useMemo, useState} from "react";
+import {
+  useDataTransaction
+} from "@/entities/statisticChart/hooks/useDataTransaction.tsx";
 
 interface StatisticChartProps {
   accountId?: string;
@@ -23,43 +26,6 @@ interface StatisticChartProps {
   accountList: Account[];
   setActiveNetworkAccountId: (id: string) => void;
 }
-
-interface TransactionTimelineItem {
-  periodStart: string;
-  income: number;
-  expense: number;
-  netChange: number;
-}
-
-interface UseDataTransactionArg {
-  timeline?: TransactionTimelineItem[];
-}
-
-const useDataTransaction = ({ timeline }: UseDataTransactionArg) => {
-  const { i18n } = useTranslation();
-
-  const data = useMemo(() => {
-    const language = i18n.resolvedLanguage ?? "en";
-    const locale = language === "jp" ? "ja-JP" : language;
-
-    return (timeline ?? []).map((item: TransactionTimelineItem) => {
-      const month = item.periodStart.slice(0, 7);
-      const [year, monthNumber] = month.split("-").map(Number);
-      const date = new Date(year, monthNumber - 1, 1);
-      const monthLabel = new Intl.DateTimeFormat(locale, {
-        month: "short",
-      }).format(date);
-
-      return {
-        ...item,
-        month,
-        monthLabel,
-      };
-    });
-
-  }, [timeline, i18n.resolvedLanguage]);
-  return { data };
-};
 
 export default function StatisticChart({
   balance,
