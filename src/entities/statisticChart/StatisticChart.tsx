@@ -4,52 +4,84 @@ import Typography from "@mui/material/Typography";
 import { LineChart } from "@mui/x-charts/LineChart";
 import styles from "./StatisticChart.module.css";
 import { useTranslation } from "react-i18next";
+import {MenuItem, Select, useMediaQuery} from "@mui/material";
+import type { SelectChangeEvent } from '@mui/material';
+import type {
+  Account,
+} from "@/entities/account/model/types.ts";
+import {
+  useGetCashFlowQuery
+} from "@/entities/transaction/api/transaction.api.ts";
+import {useMemo, useState} from "react";
+import {
+  useDataTransaction
+} from "@/entities/statisticChart/hooks/useDataTransaction.tsx";
+
 interface StatisticChartProps {
   accountId?: string;
   balance?: { currency: string; balance: number };
-  isLoading?: boolean;
-  error?: unknown;
+  isLoadingBalnce?: boolean;
+  errorBalance?: unknown;
   onRefresh?: () => void;
+  accountList: Account[];
+  setActiveNetworkAccountId: (id: string) => void;
 }
-
-const useDataTransaction = () => {
-  const { t } = useTranslation();
-  const dataTransaction = [
-    { month: t("data.oct"), spendings: 2.2 },
-    { month: t("data.nov"), spendings: 5.3 },
-    { month: t("data.dec"), spendings: 3.0 },
-    { month: t("data.jan"), spendings: 6.8 },
-    { month: t("data.feb"), spendings: 4.2 },
-    { month: t("data.mar"), spendings: 8.6 },
-  ];
-
-  const months = dataTransaction.map((x) => x.month);
-  const seriesData = dataTransaction.map((x) => x.spendings);
-
-  return { months, seriesData };
-};
 
 export default function StatisticChart({
   balance,
-  isLoading = false,
-  error,
+  isLoadingBalnce = false,
+  errorBalance,
+  accountId,
+  accountList,
+  setActiveNetworkAccountId,
 }: StatisticChartProps) {
-  const data = useDataTransaction();
   const { t } = useTranslation();
-  const [selected, setSelected] = React.useState<string>(() => t("data.jan"));
-  const selectedIndex = data.months.indexOf(selected);
+  const isDesktop = useMediaQuery("(min-width: 426px)");
+  const [selectedIndex, setSelectedIndex] = useState(4);
+  const selectedAccount = accountId ?? "";
+  const AccountNumberList = accountList.map((account) => {return account.externalId});
+
+  const { from, to } = useMemo(() => {
+
+    const todayDate = new Date();
+    const pastDate = new Date(todayDate);
+
+    pastDate.setDate(1);
+    pastDate.setMonth(pastDate.getMonth() - 5);
+
+    return {
+      from: pastDate.toISOString(),
+      to: todayDate.toISOString(),
+    };
+  }, []);
+
+  const { data: analyticsData } = useGetCashFlowQuery({
+    accountId: selectedAccount,
+    from,
+    to,
+    interval: "MONTH",
+    currency: "RUB",
+    timezone: "Europe/Moscow"
+  },
+  {
+    skip: !selectedAccount,
+  });
+
+  const { data } = useDataTransaction({
+    timeline: analyticsData?.timeline,
+  });
 
   const getDisplayBalance = React.useMemo(() => {
-    if (isLoading) {
-      return t("common.loading") || "Загрузка...";
+    if (isLoadingBalnce) {
+      return t("common.loading");
     }
 
-    if (error) {
-      return "Ошибка загрузки";
+    if (errorBalance) {
+      return t("transactionLatest.errorMessage");
     }
 
     if (!balance) {
-      return "$8,545.00";
+      return t("transactionLatest.errorMessage");
     }
 
     const balanceValue = balance.balance;
@@ -63,7 +95,20 @@ export default function StatisticChart({
     }
 
     return `${balance.currency || ""} ${balanceValue.toFixed(2)}`;
-  }, [balance, isLoading, error, t]);
+  }, [balance, isLoadingBalnce, errorBalance, t]);
+
+  const handleSelectChange = (event: SelectChangeEvent) => {
+    const value = event.target.value;
+    if(value) {
+      setActiveNetworkAccountId(value);
+    }
+  }
+
+  const maxValue = Math.max(
+    ...data.map((item) => item.income),
+    0
+  );
+  const yAxisMax = maxValue === 0 ? 1 : maxValue * 1.2;
 
   return (
     <Box className={styles.root}>
@@ -80,6 +125,24 @@ export default function StatisticChart({
         >
           {t("accountsManagement.balance")}
         </Typography>
+        <Box className={styles.containerFlex}>
+          {
+            isDesktop &&
+            <Typography variant="body2" className={styles.labelAccount}>
+              {t("accountsManagement.accountNumber")}:
+            </Typography>
+          }
+
+          <Select
+            value={selectedAccount}
+            className={styles.select}
+            onChange={(event) => handleSelectChange(event)}
+          >
+            {AccountNumberList.map((id) => (
+              <MenuItem key={id} value={id}>{id}</MenuItem>
+            ))}
+          </Select>
+        </Box>
 
         <Typography
           className={styles.balance}
@@ -90,7 +153,7 @@ export default function StatisticChart({
               fontSize: "28px",
               fontWeight: 600,
             },
-            "@media (min-width: 1025px)": {
+            "@media (min-width: 1068px)": {
               fontSize: "42px",
               fontWeight: 600,
             },
@@ -103,54 +166,65 @@ export default function StatisticChart({
       <Box className={styles.chartWrap}>
         <LineChart
           className={styles.chart}
+          dataset={data}
+          margin={{
+            top: 10,
+            bottom: 10,
+            left: 5,
+            right: 5,
+          }}
           series={[
             {
               type: "line",
-              data: data.seriesData,
+              dataKey: "income",
               curve: "catmullRom",
-              showMark: ({ index }) => index === selectedIndex,
               area: true,
+              showMark: ({ index }) => index === selectedIndex,
             },
           ]}
+
           xAxis={[
             {
               scaleType: "point",
-              data: data.months,
+              dataKey: "monthLabel",
               tickLabelStyle: { display: "none" },
               disableTicks: true,
               disableLine: true,
             },
           ]}
+
           yAxis={[
             {
-              min: 0,
-              max: 10,
+              min: -1,
+              max: yAxisMax,
               disableLine: true,
               disableTicks: true,
               tickLabelStyle: { display: "none" },
             },
           ]}
           grid={{ horizontal: false, vertical: true }}
-          margin={{ top: -20, right: 15, bottom: -10, left: -30 }}
         />
       </Box>
 
       <Box className={styles.months}>
-        {data.months.map((m) => {
-          const isActive = m === selected;
+        {data.map((m, index) => {
+          const isActive = index === selectedIndex;
 
           return (
             <Box
-              key={m}
-              onClick={() => setSelected(m)}
+              key={m.periodStart}
+              onClick={() => setSelectedIndex(index)}
               role="button"
               tabIndex={0}
               onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") setSelected(m);
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setSelectedIndex(index);
+                }
               }}
               className={`${styles.month} ${isActive ? styles.monthActive : ""}`}
             >
-              {m}
+              {m.monthLabel}
             </Box>
           );
         })}

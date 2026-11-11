@@ -1,90 +1,103 @@
 .root {
-  width: 100%;
-  background: var(--color-bg);
-  border-radius: var(--radius-sm);
-  color: var(--color-text-primary);
-  overflow: hidden;
   display: grid;
-  grid-template-areas:
+    grid-template-areas:
     "balance"
     "chart"
     "months";
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-text-primary);
+  background: var(--color-bg);
+  border-radius: var(--radius-sm);
+  box-sizing: border-box;
 }
 
-@media (min-width: 426px) {
-  .root {
-    padding: 20px;
-    border: 1px solid var(--color-border);
-    grid-template-areas:
-      "balance months"
-      "chart chart";
-    grid-template-columns: 1fr auto;
-    align-items: center;
-  }
-}
-
-.label {
-  opacity: 0.6;
-  font-size: var(--font-sm);
-  color: var(--color-text-secondary);
-}
+/* Balance */
 
 .balanceBlock {
   grid-area: balance;
+  min-width: 0;
   text-align: center;
 }
 
-@media (min-width: 426px) {
-  .balanceBlock {
-    text-align: left;
-  }
+.label,
+.labelAccount {
+  color: var(--color-text-secondary);
+  font-size: var(--font-sm);
+  opacity: 0.6;
 }
 
 .balance {
-  letter-spacing: -1px;
   margin-top: 4px;
   margin-bottom: 12px;
   color: var(--color-text-primary);
+  letter-spacing: -1px;
 }
+
+/* Account selector */
+
+.containerFlex {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.select {
+  width: 150px;
+  max-width: 60%;
+  height: 36px;
+}
+
+/* Chart */
 
 .chartWrap {
-  height: 210px;
-  width: 100%;
   grid-area: chart;
+  width: 100%;
+  min-width: 0;
+  height: 210px;
+  overflow: hidden;
 }
 
-@media (min-width: 426px) {
-  .chartWrap {
-    height: 300px;
-  }
+.chart {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
 }
 
-@media (min-width: 1025px) {
-  .chartWrap {
-    height: 350px;
-  }
-}
+/* Months */
 
 .months {
-  margin-top: 0;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 6px;
-  padding: 0 4px;
   grid-area: months;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 .month {
-  cursor: pointer;
-  user-select: none;
-  padding: 6px 10px;
-  border-radius: 8px;
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 6px 4px;
+  color: var(--color-text-secondary);
   font-size: 13px;
   font-weight: 500;
-  color: var(--color-text-secondary);
+  white-space: nowrap;
   background: transparent;
-  transition: 0.15s ease;
+  border-radius: 8px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s ease, color 0.15s ease;
 }
 
 .month:hover {
@@ -92,8 +105,6 @@
 }
 
 .monthActive {
-  padding-left: 14px;
-  padding-right: 14px;
   color: var(--color-bg);
   background: var(--color-primary);
 }
@@ -102,23 +113,131 @@
   background: var(--color-primary);
 }
 
+/* Chart elements */
+
 .chart :global(.MuiLineElement-root) {
   stroke: var(--color-primary);
   stroke-width: 3.2;
 }
 
-.chart :global(.MuiMarkElement-root) {
+.chart :global(.MuiLineChart-markAnimate) {
+  fill: var(--color-primary);
   stroke: var(--color-bg);
   stroke-width: 2.5;
-  fill: var(--color-primary);
-  r: 6;
 }
 
-.chart :global(.MuiAreaElement-root) {
+.chart :global(.MuiLineChart-area) {
   fill: var(--color-chart-area);
   opacity: 1;
 }
 
-.chart :global(.MuiChartsGrid-verticalLine) {
+.chart :global(.MuiChartsGrid-line) {
   stroke: var(--color-chart-grid);
 }
+
+/* Small mobile */
+
+@media (max-width: 375px) {
+  .root {
+    padding: 8px 4px;
+  }
+
+  .chartWrap {
+    height: 190px;
+  }
+
+  .months {
+    gap: 0;
+  }
+
+  .month {
+    padding: 6px 2px;
+    font-size: 11px;
+  }
+
+  .monthActive {
+    padding-right: 4px;
+    padding-left: 4px;
+  }
+
+  .containerFlex {
+    gap: 4px;
+  }
+
+  .select {
+    width: 130px;
+    max-width: 55%;
+  }
+}
+
+/* Mobile */
+
+@media (min-width: 376px) and (max-width: 425px) {
+  .root {
+    padding: 12px 8px;
+  }
+
+  .chartWrap {
+    height: 210px;
+  }
+
+  .month {
+    padding: 6px 4px;
+    font-size: 12px;
+  }
+}
+
+/* Tablet */
+
+@media (min-width: 426px) {
+
+  .balanceBlock {
+    text-align: left;
+  }
+
+  .containerFlex {
+    justify-content: flex-start;
+  }
+
+  .chartWrap {
+    height: 220px;
+  }
+
+  .months {
+    gap: 4px;
+  }
+
+  .month {
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+}
+
+/* Desktop */
+
+@media (min-width: 768px) {
+  .root {
+    padding: 20px;
+  }
+
+  .chartWrap {
+    height: 250px;
+  }
+
+  .months {
+    gap: 6px;
+  }
+}
+
+@media (min-width: 940px) {
+  .root {
+    grid-template-areas:
+    "balance months"
+    "chart chart";
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    padding: 16px;
+    border: 1px solid var(--color-border);
+  }
+}
+
