@@ -735,5 +735,17 @@
       "annualRate": "Taux annuel",
       "paymentDate": "jusqu’au 12.10.2027"
     }
+  },
+  "cardScanner": {
+    "title": "Scanner la carte",
+    "description": "Placez votre carte devant la caméra afin que son numéro soit bien visible.",
+    "cameraError": "Impossible d'accéder à la caméra. Vérifiez les autorisations d'utilisation.",
+    "cameraNotReady": "La caméra n'est pas encore prête. Veuillez réessayer dans un instant.",
+    "scanNotRecognized": "Impossible de reconnaître le numéro de la carte. Modifiez sa position et réessayez.",
+    "scanError": "Une erreur s'est produite lors de la reconnaissance de la carte.",
+    "loading": "Reconnaissance du numéro de carte...",
+    "cancel": "Annuler",
+    "scan": "Scanner",
+    "scanning": "Numérisation..."
   }
 }

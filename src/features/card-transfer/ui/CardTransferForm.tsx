@@ -13,6 +13,7 @@ import { TransferCardSelector } from "@/shared/ui/TransferCardSelector";
 import { transferCards, type TransferCard } from "@/shared/constants/transferCards";
 import { TransferOptionRow } from "@/shared/ui/TransferOptionRow";
 import { useDebitMutation } from "@/entities/account/api/account-api";
+import { CardScanner } from "./CardScanner/CardScanner";
 
 const iconSx = { fill: "var(--color-text-secondary)", width: 24 };
 
@@ -23,6 +24,7 @@ export const CardTransferForm = () => {
   const [selectedCard, setSelectedCard] = useState<TransferCard>(transferCards[0]);
   const [cardNumber, setCardNumber] = useState("");
   const [recipientName, setRecipientName] = useState("");
+  const [isScannerOpen, setIsScannerOpen] = useState(false);
 
   const handleCardNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const raw = e.target.value;
@@ -85,7 +87,12 @@ export const CardTransferForm = () => {
                 inputMode="numeric"
               />
             </div>
-            <IconButton sx={{ flexShrink: 0, padding: 0 }}>
+            <IconButton
+              type="button"
+              onClick={() => setIsScannerOpen(true)}
+              sx={{ flexShrink: 0, padding: 0 }}
+              aria-label="Сканировать карту"
+            >
               <CropFreeIcon sx={{ fill: "#1a73e8", width: 28 }} />
             </IconButton>
           </div>
@@ -125,6 +132,21 @@ export const CardTransferForm = () => {
       <button disabled={isLoading} type="submit" className={styles.sendButton}>
         {t("cardTransfer.transferMoney")}
       </button>
+
+      {isScannerOpen && (
+        <CardScanner
+          open={isScannerOpen}
+          onClose={() => setIsScannerOpen(false)}
+          onScan={(number) => {
+            setCardNumber(number);
+            if (number.length === 16 && validateCard(number).isValid) {
+              setRecipientName("AR Jonson");
+            } else {
+              setRecipientName("");
+            }
+          }}
+        />
+      )}
     </form>
   );
 };
