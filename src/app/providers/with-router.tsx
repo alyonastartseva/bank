@@ -46,6 +46,7 @@ import CardManagementPage from "@/pages/card-management/CardManagementPage.tsx";
 import InternalTransferPage from "@/pages/internal-transfer/InternalTransferPage.tsx";
 import SavingAccountInterestPage from "@/pages/savings-account-interest";
 import TermsSavingsPage from "@/pages/terms-savings-account/ui/TermsSavingsPage";
+import SavingsAccountPage from "@/pages/savings-account/SavingsAccountPage";
 
 const router = createBrowserRouter([
   // ========== ПУБЛИЧНЫЕ РОУТЫ (без layout) ==========
@@ -113,6 +114,7 @@ const router = createBrowserRouter([
       { path: AppRoutes.LOAN_APPLICATION, element: <LoanApplicationPage /> },
       { path: AppRoutes.TRANSACTION_DETAILS, element: <TransactionDetails /> },
       { path: AppRoutes.SAVING_ACCOUNT_TERMS, element: <TermsSavingsPage /> },
+      { path: AppRoutes.SAVINGS_ACCOUNT, element: <SavingsAccountPage /> },
     ],
   },
 

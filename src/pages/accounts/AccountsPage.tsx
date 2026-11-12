@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import cardIcon from "@/shared/icons/card.svg";
 import { useGetMyAccountsQuery } from "@/entities/account/api/account-api";
+import type { AccountCardData } from "@/shared/types/account";
 import { AppRoutes } from "@/shared/config/routes";
 import { ProfileHeader } from "@/widgets/profile-header/ui/ProfileHeader";
 import { AccountsOverview } from "@/widgets/accounts-overview";
@@ -20,7 +21,7 @@ const AccountsPage = () => {
   const { data, isLoading, isError } = useGetMyAccountsQuery();
 
   const accountItems = useMemo(() => {
-    const apiItems = (data?.content ?? [])
+    const apiItems: AccountCardData[] = (data?.content ?? [])
       .filter((account) => account.status === "active")
       .map((account) => ({
         id: account.id,
