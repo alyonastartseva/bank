@@ -213,7 +213,10 @@
   },
   "cards": {
     "loadError": "Failed to load cards",
-    "empty": "You don't have any cards yet"
+    "empty": "You don't have any cards yet",
+    "unblock": "Unblock card",
+    "unblockSuccess": "Card successfully unblocked",
+    "unblockError": "Failed to unblock card"
   },
   "addNewCard": {
     "title": "Add New Card",
@@ -430,7 +433,7 @@
       "description": "We use modern encryption methods"
     }
   },
-  "infoCard": {
+   "infoCard": {
     "title": "Information about card",
     "showDetails": "show details",
     "noShowDetails": "Hide details",
@@ -451,6 +454,19 @@
         "default": "An error occurred while closing the card. Please try again later.",
         "404": "Card not found or belongs to another user.",
         "409": "This card has already been closed."
+      }
+    },
+    "unblockCard": {
+      "primary": "Unblock card",
+      "secondary": "Remove restrictions on operations",
+      "modalTitle": "Unblock card?",
+      "modalDescription": "Are you sure you want to unblock this card? After this, you will be able to make payments again.",
+      "cancel": "Cancel",
+      "confirm": "Unblock",
+      "errors": {
+        "default": "An error occurred while unblocking the card. Please try again later.",
+        "404": "Card not found.",
+        "409": "Conflict: the card cannot be unblocked."
       }
     }
   },
