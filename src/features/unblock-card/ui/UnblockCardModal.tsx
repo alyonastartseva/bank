@@ -50,8 +50,11 @@ export const UnblockCardModal = ({
       setSuccessText(t("cards.unblockSuccess"));
 
       if (onSuccess) onSuccess();
+      setTimeout(() => {
+        onClose(); 
+      }, 1500); 
+
     } catch (error: unknown) {
-      console.error("Не удалось разблокировать карту:", error);
 
       const serverError = error as { status?: number };
 

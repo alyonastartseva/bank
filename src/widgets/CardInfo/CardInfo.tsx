@@ -46,9 +46,6 @@ const CardInfo = ({ card }: ICardInfoProps) => {
 
   const handleSuccessUnblock = () => {
     setIsUnblockedSuccess(true);
-    setTimeout(() => {
-      navigate("/my-cards");
-    }, 1500);
   };
 
   return (
