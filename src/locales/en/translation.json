@@ -799,5 +799,70 @@
     "notificationDescription": "All account information is available in the My Accounts section.",
     "myAccounts": "Go to my accounts",
     "topUp": "Top up account"
+  },
+  "savingsAccount": "Savings account",
+  "savingsAccountPage": {
+    "back": "Back",
+    "title": "Savings account",
+    "description": "Save money and earn interest. You choose the term and the top-up amount.",
+    "tabs": {
+      "label": "Account sections",
+      "overview": "Overview",
+      "topUp": "Top up",
+      "terms": "Terms"
+    },
+    "account": {
+      "title": "Savings account",
+      "number": "•••• 4721",
+      "balance": "5,420.00 USD",
+      "rateLabel": "Interest rate",
+      "rate": "up to 6.5% p.a.",
+      "termLabel": "Term",
+      "term": "unlimited",
+      "more": "Details"
+    },
+    "chart": {
+      "title": "Savings dynamics",
+      "periodLabel": "Period",
+      "sixMonths": "Last 6 months",
+      "year": "Last year",
+      "months": {
+        "apr": "Apr",
+        "may": "May",
+        "jun": "Jun",
+        "jul": "Jul",
+        "aug": "Aug",
+        "sep": "Sep",
+        "oct": "Oct",
+        "nov": "Nov",
+        "dec": "Dec",
+        "jan": "Jan",
+        "feb": "Feb",
+        "mar": "Mar"
+      }
+    },
+    "details": {
+      "title": "Account details",
+      "accountNumber": "Account number",
+      "currency": "Currency",
+      "rate": "Interest rate",
+      "openingDate": "Opening date",
+      "status": "Status",
+      "active": "Active",
+      "copy": "Copy account number"
+    },
+    "operations": {
+      "title": "Recent operations",
+      "all": "All",
+      "topUp": "Top up",
+      "interest": "Interest",
+      "transfer": "Transfer to current account"
+    },
+    "actions": {
+      "topUp": "Top up account"
+    },
+    "topUpMessage": "Choose a convenient way to top up your savings account.",
+    "termsMessage": "Interest rate up to 6.5% p.a. Funds are held for an unlimited term.",
+    "backToOverview": "Back to overview"
   }
 }

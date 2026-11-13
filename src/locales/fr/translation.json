@@ -735,5 +735,70 @@
       "annualRate": "Taux annuel",
       "paymentDate": "jusqu’au 12.10.2027"
     }
+  },
+  "savingsAccount": "Compte épargne",
+  "savingsAccountPage": {
+    "back": "Retour",
+    "title": "Compte épargne",
+    "description": "Épargnez et gagnez des intérêts. Vous choisissez la durée et le montant du versement.",
+    "tabs": {
+      "label": "Sections du compte",
+      "overview": "Aperçu",
+      "topUp": "Recharger",
+      "terms": "Conditions"
+    },
+    "account": {
+      "title": "Compte épargne",
+      "number": "•••• 4721",
+      "balance": "5 420,00 USD",
+      "rateLabel": "Taux d’intérêt",
+      "rate": "jusqu’à 6,5% par an",
+      "termLabel": "Durée",
+      "term": "illimitée",
+      "more": "Détails"
+    },
+    "chart": {
+      "title": "Évolution de l’épargne",
+      "periodLabel": "Période",
+      "sixMonths": "6 derniers mois",
+      "year": "Dernière année",
+      "months": {
+        "apr": "Avr",
+        "may": "Mai",
+        "jun": "Juin",
+        "jul": "Juil",
+        "aug": "Août",
+        "sep": "Sept",
+        "oct": "Oct",
+        "nov": "Nov",
+        "dec": "Déc",
+        "jan": "Jan",
+        "feb": "Fév",
+        "mar": "Mars"
+      }
+    },
+    "details": {
+      "title": "Détails du compte",
+      "accountNumber": "Numéro de compte",
+      "currency": "Devise",
+      "rate": "Taux d’intérêt",
+      "openingDate": "Date d’ouverture",
+      "status": "Statut",
+      "active": "Actif",
+      "copy": "Copier le numéro"
+    },
+    "operations": {
+      "title": "Opérations récentes",
+      "all": "Toutes",
+      "topUp": "Versement",
+      "interest": "Intérêts",
+      "transfer": "Virement vers le compte courant"
+    },
+    "actions": {
+      "topUp": "Recharger le compte"
+    },
+    "topUpMessage": "Choisissez un moyen pratique de recharger votre compte épargne.",
+    "termsMessage": "Taux jusqu’à 6,5% par an. Durée de conservation illimitée.",
+    "backToOverview": "Retour à l’aperçu"
   }
 }
