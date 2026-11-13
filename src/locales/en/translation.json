@@ -864,5 +864,48 @@
     "topUpMessage": "Choose a convenient way to top up your savings account.",
     "termsMessage": "Interest rate up to 6.5% p.a. Funds are held for an unlimited term.",
     "backToOverview": "Back to overview"
+  },
+  "savingsTopUp": {
+    "nav": "My accounts",
+    "back": "Back",
+    "title": "Top up savings account",
+    "description": "Choose a top-up method and enter the amount. Funds will be credited instantly or within a few minutes.",
+    "account": {
+      "title": "Savings account",
+      "number": "•••• 4721",
+      "balance": "5,420.00 USD",
+      "rateLabel": "Interest rate",
+      "rate": "up to 6.5% per year"
+    },
+    "methods": {
+      "title": "Choose a top-up method",
+      "items": {
+        "card": "From bank card/account",
+        "account": "By account number",
+        "sbp": "Via SBP",
+        "cash": "Cash at bank"
+      }
+    },
+    "amount": {
+      "title": "Top-up amount",
+      "hint": "Minimum top-up amount — 100 USD"
+    },
+    "source": {
+      "title": "Choose top-up source",
+      "card": "Bank card",
+      "number": "•••• 1234",
+      "add": "Add a new card"
+    },
+    "submit": "Top up",
+    "info": {
+      "secure": {
+        "title": "Secure top-up",
+        "text": "All operations are protected by modern data encryption technologies."
+      },
+      "fast": {
+        "title": "Funds are credited instantly",
+        "text": "The top-up is completed within a few minutes after the operation is confirmed."
+      }
+    }
   }
 }

@@ -810,5 +810,48 @@
     "topUpMessage": "貯蓄口座への入金方法を選択してください。",
     "termsMessage": "金利は年最大6.5%。預入期間は無期限です。",
     "backToOverview": "概要に戻る"
+  },
+  "savingsTopUp": {
+    "nav": "マイアカウント",
+    "back": "戻る",
+    "title": "貯蓄口座に入金",
+    "description": "入金方法と金額を選択してください。資金は即時、または数分以内に入金されます。",
+    "account": {
+      "title": "貯蓄口座",
+      "number": "•••• 4721",
+      "balance": "5,420.00 USD",
+      "rateLabel": "金利",
+      "rate": "年6.5%まで"
+    },
+    "methods": {
+      "title": "入金方法を選択",
+      "items": {
+        "card": "銀行カード・口座から",
+        "account": "口座番号で",
+        "sbp": "SBP経由",
+        "cash": "銀行で現金入金"
+      }
+    },
+    "amount": {
+      "title": "入金額",
+      "hint": "最低入金額 — 100 USD"
+    },
+    "source": {
+      "title": "入金元を選択",
+      "card": "銀行カード",
+      "number": "•••• 1234",
+      "add": "新しいカードを追加"
+    },
+    "submit": "入金する",
+    "info": {
+      "secure": {
+        "title": "安全な入金",
+        "text": "すべての操作は最新のデータ暗号化技術で保護されています。"
+      },
+      "fast": {
+        "title": "即時入金",
+        "text": "操作の確認後、数分以内に入金が完了します。"
+      }
+    }
   }
 }

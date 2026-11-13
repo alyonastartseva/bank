@@ -799,5 +799,48 @@
     "topUpMessage": "Wählen Sie eine bequeme Methode zur Einzahlung.",
     "termsMessage": "Zinssatz bis zu 6,5% p.a. Die Laufzeit ist unbefristet.",
     "backToOverview": "Zur Übersicht"
+  },
+  "savingsTopUp": {
+    "nav": "Meine Konten",
+    "back": "Zurück",
+    "title": "Sparkonto aufladen",
+    "description": "Wählen Sie eine Auflademethode und geben Sie den Betrag ein. Das Geld wird sofort oder innerhalb weniger Minuten gutgeschrieben.",
+    "account": {
+      "title": "Sparkonto",
+      "number": "•••• 4721",
+      "balance": "5.420,00 USD",
+      "rateLabel": "Zinssatz",
+      "rate": "bis zu 6,5 % pro Jahr"
+    },
+    "methods": {
+      "title": "Auflademethode auswählen",
+      "items": {
+        "card": "Von Bankkarte/Konto",
+        "account": "Nach Kontonummer",
+        "sbp": "Per SBP",
+        "cash": "Bar in der Bank"
+      }
+    },
+    "amount": {
+      "title": "Aufladebetrag",
+      "hint": "Mindestbetrag — 100 USD"
+    },
+    "source": {
+      "title": "Quelle auswählen",
+      "card": "Bankkarte",
+      "number": "•••• 1234",
+      "add": "Neue Karte hinzufügen"
+    },
+    "submit": "Aufladen",
+    "info": {
+      "secure": {
+        "title": "Sicheres Aufladen",
+        "text": "Alle Vorgänge sind durch moderne Datenverschlüsselung geschützt."
+      },
+      "fast": {
+        "title": "Gutschrift erfolgt sofort",
+        "text": "Die Aufladung wird innerhalb weniger Minuten nach der Bestätigung abgeschlossen."
+      }
+    }
   }
 }

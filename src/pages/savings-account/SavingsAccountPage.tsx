@@ -114,7 +114,7 @@ const SavingsAccountPage = () => {
           </span>
           {t("savingsAccountPage.tabs.overview")}
         </button>
-        <Link to={AppRoutes.TOP_UP} className={styles.tabLink}>
+        <Link to={AppRoutes.TOP_UP_SAVINGS_ACCOUNT} className={styles.tabLink}>
           <span>
             <Add />
           </span>
@@ -163,7 +163,7 @@ const SavingsAccountPage = () => {
             onOpen={() => navigate(AppRoutes.TRANSACTION_HISTORY)}
           />
         </div>
-        <Link to={AppRoutes.TOP_UP} className={styles.primary}>
+        <Link to={AppRoutes.TOP_UP_SAVINGS_ACCOUNT} className={styles.primary}>
           {t("savingsAccountPage.actions.topUp")} <ArrowForward />
         </Link>
       </>

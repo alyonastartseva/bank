@@ -28,6 +28,7 @@ import LanguagePage from "@/pages/language/LanguagePage";
 import ChangePasswordPage from "@/pages/change-password/ChangePasswordPage";
 import TermsPage from "@/pages/terms/ui/TermsPage.tsx";
 import TopUpPage from "@/pages/top-up/TopUpPage";
+import SavingsAccountTopUpPage from "@/pages/savings-account-top-up/SavingsAccountTopUpPage";
 
 import TransactionDetails from "@/pages/transactionDetails/ui/TransactionDetails";
 import AccountsManagementPage from "@/pages/accounts-management/AccountsManagementPage";
@@ -76,6 +77,10 @@ const router = createBrowserRouter([
       { path: AppRoutes.HOME, element: <HomePage /> },
       { path: AppRoutes.STATISTICS, element: <StatisticsPage /> },
       { path: AppRoutes.MY_CARDS, element: <MyCardsPage /> },
+      {
+        path: AppRoutes.TOP_UP_SAVINGS_ACCOUNT,
+        element: <SavingsAccountTopUpPage />,
+      },
       { path: AppRoutes.ACCOUNTS, element: <AccountsPage /> },
       { path: AppRoutes.SETTINGS, element: <SettingsPage /> },
       { path: AppRoutes.OPEN_CURRENT_ACCOUNT, element: <OpenCurrentAccountPage /> },
