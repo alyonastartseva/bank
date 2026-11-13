@@ -5,6 +5,7 @@ import cardIcon from "@/shared/icons/card.svg";
 import { useGetMyAccountsQuery } from "@/entities/account/api/account-api";
 import type { AccountCardData } from "@/shared/types/account";
 import { AppRoutes } from "@/shared/config/routes";
+import type { AccountCardData } from "@/shared/types/account";
 import { ProfileHeader } from "@/widgets/profile-header/ui/ProfileHeader";
 import { AccountsOverview } from "@/widgets/accounts-overview";
 import {

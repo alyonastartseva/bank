@@ -18,14 +18,17 @@
 }
 
 .topSectionWrapper {
+  align-items: flex-start;
   width: 100%;
 }
 
 .headerWrapper {
+  align-items: center;
   width: 100%;
 }
 
 .heroBanner {
+  align-items: flex-start;
   width: 100%;
   background: transparent;
 }
