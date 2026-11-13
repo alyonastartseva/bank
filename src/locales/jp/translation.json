@@ -77,13 +77,19 @@
     "title": "統計"
   },
   "data": {
-    "title": "Data",
-    "oct": "10月",
-    "nov": "11月",
-    "dec": "12月",
+    "title": "日付",
     "jan": "1月",
     "feb": "2月",
-    "mar": "3月"
+    "mar": "3月",
+    "apr": "4月",
+    "may": "5月",
+    "jun": "6月",
+    "jul": "7月",
+    "aug": "8月",
+    "sep": "9月",
+    "oct": "10月",
+    "nov": "11月",
+    "dec": "12月"
   },
   "language": {
     "title": "言語",
@@ -313,7 +319,6 @@
     "loading": "読み込み中...",
     "retry": "再試行"
   },
-
   "openCurrentAccountPage": {
     "title": "当座口座を開設",
     "subtitle": "当座口座を開設するため、個人情報を入力してください。\n5分程度で完了します。",
@@ -369,7 +374,6 @@
       "serverUnavailable": "サーバーに接続できませんでした。インターネット接続をご確認いただくか、後ほどお試しください。"
     }
   },
-
   "advantages": {
     "reliable": {
       "description": "データは安全な通信経路を通じて送信されます"
@@ -501,7 +505,6 @@
     "subtitle": "カードのチャージ方法を選択し、金額を入力してください",
     "selectCard": "チャージするカードを選択してください",
     "continue": "続ける",
-
     "methods": {
       "title": "チャージ方法",
       "fromCard": {
@@ -670,6 +673,45 @@
       "notice": "正式な融資条件は、銀行によるお申し込みの審査後にご案内いたします"
     }
   },
+  "savingsInterest": {
+    "title": "普通預金口座の利息",
+    "subtitle": "預金口座の残高に応じて利息を受け取ることができます。利息は毎日計算され、毎月口座に支払われます。",
+    "summary": {
+      "rateLabel": "現在の金利",
+      "rateValue": "最大6.5%",
+      "ratePeriod": "年利",
+      "accrualLabel": "利息の計算",
+      "accrualValue": "毎日",
+      "paymentPeriod": "毎月支払い"
+    },
+    "chart": {
+      "title": "利息収入の推移",
+      "period": {
+        "threeMonths": "3か月",
+        "sixMonths": "6か月",
+        "twelveMonths": "12か月"
+      }
+    },
+    "income": {
+      "title": "予想利息収入",
+      "description": "預金額 {{amount}} {{currency}}、年利 {{rate}} の場合",
+      "period": "月あたり"
+    },
+    "history": {
+      "title": "利息支払い履歴",
+      "viewAll": "すべての履歴を見る",
+      "columns": {
+        "date": "日付",
+        "amount": "利息額",
+        "rate": "金利"
+      }
+    },
+    "info": {
+      "title": "知っておきたいこと",
+      "description": "利息は毎日の口座残高に基づいて計算されます。預金額が多く、預金期間が長いほど、より多くの利息を受け取ることができます。",
+      "more": "条件について詳しく見る"
+    }
+  },
   "accountsPage": {
     "title": "マイアカウント",
     "subtitle": "アカウント、預金、その他の商品を管理します",
@@ -703,5 +745,70 @@
       "annualRate": "年利",
       "paymentDate": "2027年10月12日まで"
     }
+  },
+  "savingsAccount": "貯蓄口座",
+  "savingsAccountPage": {
+    "back": "戻る",
+    "title": "貯蓄口座",
+    "description": "お金を貯めながら利息を受け取れます。期間と入金額は自由に選べます。",
+    "tabs": {
+      "label": "口座セクション",
+      "overview": "概要",
+      "topUp": "入金",
+      "terms": "条件"
+    },
+    "account": {
+      "title": "貯蓄口座",
+      "number": "•••• 4721",
+      "balance": "5,420.00 USD",
+      "rateLabel": "金利",
+      "rate": "年最大6.5%",
+      "termLabel": "期間",
+      "term": "無期限",
+      "more": "詳細"
+    },
+    "chart": {
+      "title": "貯蓄の推移",
+      "periodLabel": "期間",
+      "sixMonths": "過去6か月",
+      "year": "過去1年",
+      "months": {
+        "apr": "4月",
+        "may": "5月",
+        "jun": "6月",
+        "jul": "7月",
+        "aug": "8月",
+        "sep": "9月",
+        "oct": "10月",
+        "nov": "11月",
+        "dec": "12月",
+        "jan": "1月",
+        "feb": "2月",
+        "mar": "3月"
+      }
+    },
+    "details": {
+      "title": "口座詳細",
+      "accountNumber": "口座番号",
+      "currency": "通貨",
+      "rate": "金利",
+      "openingDate": "開設日",
+      "status": "ステータス",
+      "active": "有効",
+      "copy": "口座番号をコピー"
+    },
+    "operations": {
+      "title": "最近の取引",
+      "all": "すべて",
+      "topUp": "入金",
+      "interest": "利息",
+      "transfer": "普通口座へ振替"
+    },
+    "actions": {
+      "topUp": "口座に入金"
+    },
+    "topUpMessage": "貯蓄口座への入金方法を選択してください。",
+    "termsMessage": "金利は年最大6.5%。預入期間は無期限です。",
+    "backToOverview": "概要に戻る"
   }
 }

@@ -1,0 +1,83 @@
+.card {
+  min-width: 0;
+  padding: 6px 12px;
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+}
+
+.cardTitle {
+  display: flex;
+  align-items: center;
+  min-height: 50%;
+  gap: 13px;
+}
+
+.cardTitle h2 {
+  margin: 0;
+  font-size: var(--font-md);
+}
+
+.cardTitle p {
+  margin: 1px 0 2px;
+  color: var(--color-text-secondary);
+  font-size: var(--font-sm);
+}
+
+.cardTitle strong {
+  font-size: clamp(var(--font-lg), 2vw, 1.5rem);
+  line-height: 1.1;
+}
+
+.roundIcon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-paper-bg);
+}
+
+.accountMeta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 10px;
+  padding: 9px 0 16px;
+  border-top: 1px solid var(--color-border-primary);
+  border-bottom: 1px solid var(--color-border-primary);
+}
+
+.accountMeta > div + div {
+  padding-left: 24px;
+  border-left: 1px solid var(--color-border-primary);
+}
+
+.accountMeta span {
+  color: var(--color-text-secondary);
+  font-size: var(--font-sm);
+}
+
+.accountMeta b {
+  display: block;
+  margin-top: 5px;
+  font-size: var(--font-sm);
+}
+
+.detailsLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 0 0;
+  line-height: 1;
+  border: 0;
+  background: transparent;
+  color: var(--color-primary);
+  font-size: var(--font-sm);
+  cursor: pointer;
+}
+
+.detailsLink svg {
+  font-size: var(--font-sm);
+}

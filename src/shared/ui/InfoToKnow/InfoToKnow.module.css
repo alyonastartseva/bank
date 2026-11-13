@@ -8,13 +8,13 @@
   box-sizing: border-box;
 }
 
-@media (min-width: 720px) {
+@media (max-width: 720px) {
   .infoContainer {
     padding: 24px 32px;
   }
 }
 
-.infoContainer .iconBadge {
+.infoContainer .iconBadgeBlue {
   width: 54px;
   height: 54px;
   background-color: var(--color-primary);
@@ -25,9 +25,20 @@
   flex-shrink: 0;
 }
 
+.infoContainer .iconBadgeWhite {
+  width: 54px;
+  height: 54px;
+  background-color: var(--color-paper-bg);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .infoContainer .infoIcon {
-  width: 25px;
-  height: 25px;
+  width: 28px;
+  height: 28px;
   color: var(--color-text-primary);
 }
 
@@ -48,4 +59,9 @@
   font-size: var(--font-sm);
   line-height: 1.4;
   text-align: left;
+}
+
+.infoContainer .btn{
+  text-transform: none;
+  transform: translate(-7px);
 }

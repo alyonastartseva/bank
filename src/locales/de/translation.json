@@ -78,12 +78,18 @@
   },
   "data": {
     "title": "Datum",
-    "oct": "Okt",
-    "nov": "Nov",
-    "dec": "Dez",
     "jan": "Jan",
     "feb": "Feb",
-    "mar": "Mär"
+    "mar": "Mär",
+    "apr": "Apr",
+    "may": "Mai",
+    "jun": "Jun",
+    "jul": "Jul",
+    "aug": "Aug",
+    "sep": "Sep",
+    "oct": "Okt",
+    "nov": "Nov",
+    "dec": "Dez"
   },
   "language": {
     "title": "Sprache",
@@ -312,7 +318,6 @@
     "loading": "Laden...",
     "retry": "Wiederholen"
   },
-
   "openCurrentAccountPage": {
     "title": "Girokonto eröffnen",
     "subtitle": "Bitte geben Sie Ihre persönlichen Daten ein, um ein Girokonto zu eröffnen.\nDies dauert nicht länger als 5 Minuten.",
@@ -367,7 +372,6 @@
       "network": "Verbindung zum Server fehlgeschlagen"
     }
   },
-
   "advantages": {
     "reliable": {
       "description": "Daten werden über einen sicheren Kanal übertragen"
@@ -530,7 +534,6 @@
     "subtitle": "Wählen Sie eine Auflademethode für die Karte und geben Sie den Betrag ein",
     "selectCard": "Wählen Sie eine Karte zum Aufladen",
     "continue": "Weiter",
-
     "methods": {
       "title": "Auflademethode",
       "fromCard": {
@@ -659,6 +662,45 @@
       "notice": "Die endgültigen Konditionen werden Ihnen nach Prüfung Ihres Antrags durch die Bank mitgeteilt"
     }
   },
+  "savingsInterest": {
+    "title": "Zinsen auf dem Sparkonto",
+    "subtitle": "Erhalten Sie Zinsen auf Ihr Sparkontoguthaben. Die Zinsen werden täglich berechnet und monatlich auf Ihr Konto ausgezahlt.",
+    "summary": {
+      "rateLabel": "Aktueller Zinssatz",
+      "rateValue": "bis zu 6,5 %",
+      "ratePeriod": "pro Jahr",
+      "accrualLabel": "Zinsberechnung",
+      "accrualValue": "Täglich",
+      "paymentPeriod": "Monatliche Auszahlung"
+    },
+    "chart": {
+      "title": "Entwicklung Ihrer Zinserträge",
+      "period": {
+        "threeMonths": "3 Monate",
+        "sixMonths": "6 Monate",
+        "twelveMonths": "12 Monate"
+      }
+    },
+    "income": {
+      "title": "Voraussichtlicher Zinsertrag",
+      "description": "Bei einem Guthaben von {{amount}} {{currency}} und einem jährlichen Zinssatz von {{rate}}",
+      "period": "pro Monat"
+    },
+    "history": {
+      "title": "Zinsgutschriften",
+      "viewAll": "Alle Zinsgutschriften",
+      "columns": {
+        "date": "Datum",
+        "amount": "Zinsbetrag",
+        "rate": "Zinssatz"
+      }
+    },
+    "info": {
+      "title": "Gut zu wissen",
+      "description": "Die Zinsen werden auf Grundlage des täglichen Kontoguthabens berechnet. Je höher Ihr Guthaben und je länger Sie sparen, desto höher sind Ihre Zinserträge.",
+      "more": "Mehr zu den Konditionen"
+    }
+  },
   "accountsPage": {
     "title": "Meine Konten",
     "subtitle": "Verwalten Sie Ihre Konten, Einlagen und andere Produkte",
@@ -692,5 +734,70 @@
       "annualRate": "Jahreszinssatz",
       "paymentDate": "bis 12.10.2027"
     }
+  },
+  "savingsAccount": "Sparkonto",
+  "savingsAccountPage": {
+    "back": "Zurück",
+    "title": "Sparkonto",
+    "description": "Sparen Sie Geld und erhalten Sie Zinsen. Sie wählen Laufzeit und Einzahlungsbetrag.",
+    "tabs": {
+      "label": "Kontobereiche",
+      "overview": "Übersicht",
+      "topUp": "Einzahlen",
+      "terms": "Bedingungen"
+    },
+    "account": {
+      "title": "Sparkonto",
+      "number": "•••• 4721",
+      "balance": "5.420,00 USD",
+      "rateLabel": "Zinssatz",
+      "rate": "bis zu 6,5% p.a.",
+      "termLabel": "Laufzeit",
+      "term": "unbefristet",
+      "more": "Details"
+    },
+    "chart": {
+      "title": "Sparentwicklung",
+      "periodLabel": "Zeitraum",
+      "sixMonths": "Letzte 6 Mon.",
+      "year": "Letztes Jahr",
+      "months": {
+        "apr": "Apr",
+        "may": "Mai",
+        "jun": "Jun",
+        "jul": "Jul",
+        "aug": "Aug",
+        "sep": "Sep",
+        "oct": "Okt",
+        "nov": "Nov",
+        "dec": "Dez",
+        "jan": "Jan",
+        "feb": "Feb",
+        "mar": "Mär"
+      }
+    },
+    "details": {
+      "title": "Kontodetails",
+      "accountNumber": "Kontonummer",
+      "currency": "Währung",
+      "rate": "Zinssatz",
+      "openingDate": "Eröffnungsdatum",
+      "status": "Status",
+      "active": "Aktiv",
+      "copy": "Kontonummer kopieren"
+    },
+    "operations": {
+      "title": "Letzte Vorgänge",
+      "all": "Alle",
+      "topUp": "Einzahlung",
+      "interest": "Zinsen",
+      "transfer": "Überweisung auf Girokonto"
+    },
+    "actions": {
+      "topUp": "Konto einzahlen"
+    },
+    "topUpMessage": "Wählen Sie eine bequeme Methode zur Einzahlung.",
+    "termsMessage": "Zinssatz bis zu 6,5% p.a. Die Laufzeit ist unbefristet.",
+    "backToOverview": "Zur Übersicht"
   }
 }

@@ -10,6 +10,7 @@ import SavingAccountTermsSummary from "@/widgets/savingAccountTermsSummary/Savin
 import SavingAccountTermsList from "@/widgets/savingAccountTerms/SavingAccountTermsList";
 import InfoToKnow from "@/shared/ui/InfoToKnow/InfoToKnow";
 import styles from "./TermsSavingsPage.module.css";
+import  InfoOutlinedIcon  from "@mui/icons-material/InfoOutlined";
 
 const TermsSavingsPage = () => {
   const { t } = useTranslation();
@@ -87,6 +88,9 @@ const TermsSavingsPage = () => {
       <InfoToKnow
         title={t("savingsConditions.alert.title")}
         description={t("savingsConditions.alert.desc")}
+        variantBadge={"iconBadgeBlue"}
+        Icon={InfoOutlinedIcon}
+        variantButton={"NONE"}
       />
     </div>
   );

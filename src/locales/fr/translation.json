@@ -77,13 +77,19 @@
     "title": "Statistiques"
   },
   "data": {
-    "title": "date",
+    "title": "Date",
+    "jan": "Janv",
+    "feb": "Févr",
+    "mar": "Mars",
+    "apr": "Avr",
+    "may": "Mai",
+    "jun": "Juin",
+    "jul": "Juil",
+    "aug": "Août",
+    "sep": "Sept",
     "oct": "Oct",
     "nov": "Nov",
-    "dec": "Déc",
-    "jan": "Jan",
-    "feb": "Fév",
-    "mar": "Mar"
+    "dec": "Déc"
   },
   "language": {
     "title": "Langue",
@@ -313,7 +319,6 @@
     "loading": "Chargement...",
     "retry": "Réessayer"
   },
-
   "openCurrentAccountPage": {
     "title": "Ouvrir un compte courant",
     "subtitle": "Veuillez remplir vos données personnelles pour ouvrir un compte courant.\nCela ne prendra pas plus de 5 minutes.",
@@ -369,7 +374,6 @@
       "network": "Impossible de contacter le serveur"
     }
   },
-
   "advantages": {
     "reliable": {
       "description": "Les données sont transmises via un canal sécurisé"
@@ -381,7 +385,6 @@
       "description": "Nous utilisons des méthodes de cryptage modernes"
     }
   },
-
   "infoCard": {
     "title": "Informations sur la carte",
     "showDetails": "Afficher les détails",
@@ -532,7 +535,6 @@
     "subtitle": "Choisissez un mode de rechargement de la carte et saisissez le montant",
     "selectCard": "Sélectionnez une carte à recharger",
     "continue": "Continuer",
-
     "methods": {
       "title": "Mode de rechargement",
       "fromCard": {
@@ -661,6 +663,45 @@
       "notice": "Les conditions définitives vous seront communiquées après l'examen de votre demande par la banque"
     }
   },
+  "savingsInterest": {
+    "title": "Intérêts du compte d'épargne",
+    "subtitle": "Gagnez des intérêts sur le solde de votre compte d'épargne. Les intérêts sont calculés quotidiennement et versés chaque mois sur votre compte.",
+    "summary": {
+      "rateLabel": "Taux d'intérêt actuel",
+      "rateValue": "jusqu'à 6,5 %",
+      "ratePeriod": "par an",
+      "accrualLabel": "Calcul des intérêts",
+      "accrualValue": "Quotidien",
+      "paymentPeriod": "Versement mensuel"
+    },
+    "chart": {
+      "title": "Évolution de vos revenus",
+      "period": {
+        "threeMonths": "3 mois",
+        "sixMonths": "6 mois",
+        "twelveMonths": "12 mois"
+      }
+    },
+    "income": {
+      "title": "Revenus estimés",
+      "description": "Pour un montant de {{amount}} {{currency}} avec un taux d'intérêt annuel de {{rate}}",
+      "period": "par mois"
+    },
+    "history": {
+      "title": "Historique des intérêts",
+      "viewAll": "Voir tous les versements",
+      "columns": {
+        "date": "Date",
+        "amount": "Intérêts perçus",
+        "rate": "Taux d'intérêt"
+      }
+    },
+    "info": {
+      "title": "Bon à savoir",
+      "description": "Les intérêts sont calculés sur le solde quotidien de votre compte. Plus votre solde est élevé et plus vous épargnez longtemps, plus vos revenus augmentent.",
+      "more": "En savoir plus sur les conditions"
+    }
+  },
   "accountsPage": {
     "title": "Mes comptes",
     "subtitle": "Gérez vos comptes, dépôts et autres produits",
@@ -694,5 +735,70 @@
       "annualRate": "Taux annuel",
       "paymentDate": "jusqu’au 12.10.2027"
     }
+  },
+  "savingsAccount": "Compte épargne",
+  "savingsAccountPage": {
+    "back": "Retour",
+    "title": "Compte épargne",
+    "description": "Épargnez et gagnez des intérêts. Vous choisissez la durée et le montant du versement.",
+    "tabs": {
+      "label": "Sections du compte",
+      "overview": "Aperçu",
+      "topUp": "Recharger",
+      "terms": "Conditions"
+    },
+    "account": {
+      "title": "Compte épargne",
+      "number": "•••• 4721",
+      "balance": "5 420,00 USD",
+      "rateLabel": "Taux d’intérêt",
+      "rate": "jusqu’à 6,5% par an",
+      "termLabel": "Durée",
+      "term": "illimitée",
+      "more": "Détails"
+    },
+    "chart": {
+      "title": "Évolution de l’épargne",
+      "periodLabel": "Période",
+      "sixMonths": "6 derniers mois",
+      "year": "Dernière année",
+      "months": {
+        "apr": "Avr",
+        "may": "Mai",
+        "jun": "Juin",
+        "jul": "Juil",
+        "aug": "Août",
+        "sep": "Sept",
+        "oct": "Oct",
+        "nov": "Nov",
+        "dec": "Déc",
+        "jan": "Jan",
+        "feb": "Fév",
+        "mar": "Mars"
+      }
+    },
+    "details": {
+      "title": "Détails du compte",
+      "accountNumber": "Numéro de compte",
+      "currency": "Devise",
+      "rate": "Taux d’intérêt",
+      "openingDate": "Date d’ouverture",
+      "status": "Statut",
+      "active": "Actif",
+      "copy": "Copier le numéro"
+    },
+    "operations": {
+      "title": "Opérations récentes",
+      "all": "Toutes",
+      "topUp": "Versement",
+      "interest": "Intérêts",
+      "transfer": "Virement vers le compte courant"
+    },
+    "actions": {
+      "topUp": "Recharger le compte"
+    },
+    "topUpMessage": "Choisissez un moyen pratique de recharger votre compte épargne.",
+    "termsMessage": "Taux jusqu’à 6,5% par an. Durée de conservation illimitée.",
+    "backToOverview": "Retour à l’aperçu"
   }
 }

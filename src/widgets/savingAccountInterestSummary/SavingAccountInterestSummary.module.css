@@ -1,0 +1,109 @@
+.summaryBlock {
+  width: 100%;
+  background: var(--color-item-bg);
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--radius-md);
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+}
+
+.summarySection {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-right: auto;
+}
+
+.summaryBlock .summaryDivider {
+  height: 70px;
+  border-color: var(--color-border-primary);
+  border-width: 1px;
+}
+
+@media (max-width: 600px) {
+  .summaryBlock {
+    align-items: flex-start;
+    padding: 20px;
+    gap: 16px;
+  }
+
+  .summaryDivider {
+    width: 100%;
+    height: 1px;
+    margin: 8px 0;
+  }
+
+  .summarySection {
+    width: 100%;
+  }
+}
+
+.summarySection .percentBadge {
+  width: 74px;
+  height: 74px;
+  background-color: var(--color-primary);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.percentBadge .percentIcon {
+  width: 44px;
+  height: 44px;
+}
+
+.summarySection .calendarBadge {
+  width: 60px;
+  height: 60px;
+  background-color: var(--color-paper-bg);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.calendarBadge .calendarIcon {
+  width: 30px;
+  height: 30px;
+  color: var(--color-text-primary);
+}
+
+.textBlock {
+  width: 100%;
+}
+
+.textBlock .rateLabel {
+  font-size: var(--font-sm);
+  font-weight: 400;
+  color: var(--color-text-primary);
+}
+
+.textBlock .rateValue {
+  font-size: var(--font-lg);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--color-text-primary);
+}
+
+.textBlock .ratePeriod {
+  font-size: var(--font-sm);
+  color: var(--color-text-primary);
+  font-weight: 400;
+}
+
+.textBlock .periodLabel {
+  font-size: var(--font-sm);
+  font-weight: 400;
+  color: var(--color-text-primary);
+}
+
+.textBlock .periodValue {
+  font-size: var(--font-md);
+  font-weight: 800;
+  color: var(--color-text-primary);
+}
