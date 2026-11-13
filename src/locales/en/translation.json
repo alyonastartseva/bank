@@ -8,6 +8,19 @@
   "iAmNewUser": "I’m a new user.",
   "alreadyHaveAccount": "I'm a new user.",
   "greetings": "Welcome back",
+  "auth": {
+    "signingIn": "Signing in...",
+    "errors": {
+      "invalidCredentials": "Incorrect email or password.",
+      "badRequest": "Please check the entered data.",
+      "forbidden": "Access to the account is denied.",
+      "rateLimited": "Too many sign-in attempts. Please try again later.",
+      "serverError": "The service is temporarily unavailable. Please try again later.",
+      "network": "Could not connect to the server.",
+      "timeout": "The server response timed out.",
+      "unknown": "Could not sign in to your account. Please try again later."
+    }
+  },
   "profile": {
     "title": "Profile",
     "menu": {

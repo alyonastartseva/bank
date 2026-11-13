@@ -8,6 +8,19 @@
   "iAmNewUser": "Ich bin ein neuer Benutzer.",
   "alreadyHaveAccount": "Haben Sie bereits ein Konto?",
   "greetings": "Willkommen zurück",
+  "auth": {
+    "signingIn": "Anmeldung läuft...",
+    "errors": {
+      "invalidCredentials": "Ungültige E-Mail oder Passwort.",
+      "badRequest": "Bitte überprüfen Sie Ihre Eingaben.",
+      "forbidden": "Der Zugriff auf das Konto ist gesperrt.",
+      "rateLimited": "Zu viele Anmeldeversuche. Bitte versuchen Sie es später erneut.",
+      "serverError": "Der Dienst ist vorübergehend nicht verfügbar. Bitte versuchen Sie es später erneut.",
+      "network": "Keine Verbindung zum Server möglich.",
+      "timeout": "Zeitüberschreitung bei der Serverantwort.",
+      "unknown": "Anmeldung nicht möglich. Bitte versuchen Sie es später erneut."
+    }
+  },
   "profile": {
     "title": "Profil",
     "menu": {

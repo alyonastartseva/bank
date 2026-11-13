@@ -1,24 +1,44 @@
-const LOGIN_ERROR_MESSAGES: Record<string, string> = {
-  400: "Проверьте правильность ввёденных данных.",
-  401: "Неверный email или пароль.",
-  403: "Доступ к аккаунту запрещён.",
-  429: "Слишком много попыток входа. Попробуйте позже.",
-  FETCH_ERROR: "Не удалось связаться с сервером.",
-  TIMEOUT_ERROR: "Превышено время ожидания ответа сервера.",
+export type LoginErrorCode =
+  | "invalidCredentials"
+  | "badRequest"
+  | "forbidden"
+  | "rateLimited"
+  | "serverError"
+  | "network"
+  | "timeout"
+  | "unknown";
+
+const STATUS_ERROR_CODES: Record<number, LoginErrorCode> = {
+  400: "badRequest",
+  401: "invalidCredentials",
+  403: "forbidden",
+  429: "rateLimited",
 };
 
-const DEFAULT_LOGIN_ERROR_MESSAGE = "Не удалось войти в аккаунт. Попробуйте позже";
+const STRING_STATUS_ERROR_CODES: Record<string, LoginErrorCode> = {
+  FETCH_ERROR: "network",
+  TIMEOUT_ERROR: "timeout",
+  PARSING_ERROR: "serverError",
+};
 
-export const getLoginErrorMessage = (error: unknown): string => {
+export const getLoginErrorCode = (error: unknown): LoginErrorCode => {
   if (error === null || typeof error !== "object" || !("status" in error)) {
-    return DEFAULT_LOGIN_ERROR_MESSAGE;
+    return "unknown";
   }
 
   const status = error.status;
 
-  if (typeof status !== "number" && typeof status !== "string") {
-    return DEFAULT_LOGIN_ERROR_MESSAGE;
+  if (typeof status === "number") {
+    if (status >= 500) {
+      return "serverError";
+    }
+
+    return STATUS_ERROR_CODES[status] ?? "unknown";
   }
 
-  return LOGIN_ERROR_MESSAGES[String(status)] ?? DEFAULT_LOGIN_ERROR_MESSAGE;
+  if (typeof status === "string") {
+    return STRING_STATUS_ERROR_CODES[status] ?? "unknown";
+  }
+
+  return "unknown";
 };

@@ -8,6 +8,19 @@
   "iAmNewUser": "Je suis un nouvel utilisateur.",
   "alreadyHaveAccount": "Déjà un compte ?",
   "greetings": "Bienvenue à nouveau",
+  "auth": {
+    "signingIn": "Connexion...",
+    "errors": {
+      "invalidCredentials": "E-mail ou mot de passe incorrect.",
+      "badRequest": "Veuillez vérifier les données saisies.",
+      "forbidden": "L'accès au compte est refusé.",
+      "rateLimited": "Trop de tentatives de connexion. Veuillez réessayer plus tard.",
+      "serverError": "Le service est temporairement indisponible. Veuillez réessayer plus tard.",
+      "network": "Impossible de se connecter au serveur.",
+      "timeout": "Délai de réponse du serveur dépassé.",
+      "unknown": "Impossible de se connecter. Veuillez réessayer plus tard."
+    }
+  },
   "profile": {
     "title": "Profil",
     "menu": {
