@@ -1,0 +1,67 @@
+.card {
+  display: grid;
+  grid-template-columns: 58px 1fr 150px;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--top-up-border);
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--top-up-surface-strong), var(--top-up-surface));
+}
+.accountIcon {
+  display: grid;
+  place-items: center;
+  width: 47px;
+  height: 47px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-paper-bg);
+}
+.accountIcon svg {
+  font-size: var(--top-up-icon-account);
+}
+.card strong,
+.card span,
+.card b {
+  display: block;
+}
+.card strong {
+  font-size: var(--font-sm);
+}
+.card span {
+  margin-top: 3px;
+  color: var(--top-up-muted);
+  font-size: var(--font-sm);
+}
+.card b {
+  margin-top: 4px;
+  font-size: var(--font-md);
+}
+.rate {
+  height: 48px;
+  padding-left: 18px;
+  border-left: 1px solid var(--top-up-border);
+}
+.rate span,
+.rate b {
+  font-size: var(--font-sm);
+}
+.rate span {
+  color: var(--top-up-muted);
+}
+.rate b {
+  display: block;
+  margin-top: 5px;
+}
+@media (max-width: 480px) {
+  .card {
+    grid-template-columns: 48px 1fr;
+  }
+  .rate {
+    grid-column: 2;
+    height: auto;
+    padding: 8px 0 0;
+    border-top: 1px solid var(--top-up-border);
+    border-left: 0;
+  }
+}

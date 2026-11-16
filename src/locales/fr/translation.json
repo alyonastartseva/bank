@@ -800,5 +800,48 @@
     "topUpMessage": "Choisissez un moyen pratique de recharger votre compte épargne.",
     "termsMessage": "Taux jusqu’à 6,5% par an. Durée de conservation illimitée.",
     "backToOverview": "Retour à l’aperçu"
+  },
+  "savingsTopUp": {
+    "nav": "Mes comptes",
+    "back": "Retour",
+    "title": "Recharger le compte épargne",
+    "description": "Choisissez une méthode de recharge et indiquez le montant. Les fonds sont crédités instantanément ou en quelques minutes.",
+    "account": {
+      "title": "Compte épargne",
+      "number": "•••• 4721",
+      "balance": "5 420,00 USD",
+      "rateLabel": "Taux d’intérêt",
+      "rate": "jusqu’à 6,5 % par an"
+    },
+    "methods": {
+      "title": "Choisir une méthode de recharge",
+      "items": {
+        "card": "Depuis une carte/compte",
+        "account": "Par numéro de compte",
+        "sbp": "Via SBP",
+        "cash": "En espèces à la banque"
+      }
+    },
+    "amount": {
+      "title": "Montant de la recharge",
+      "hint": "Montant minimum — 100 USD"
+    },
+    "source": {
+      "title": "Choisir la source",
+      "card": "Carte bancaire",
+      "number": "•••• 1234",
+      "add": "Ajouter une nouvelle carte"
+    },
+    "submit": "Recharger",
+    "info": {
+      "secure": {
+        "title": "Recharge sécurisée",
+        "text": "Toutes les opérations sont protégées par des technologies modernes de chiffrement."
+      },
+      "fast": {
+        "title": "Crédit instantané",
+        "text": "La recharge est effectuée en quelques minutes après confirmation de l’opération."
+      }
+    }
   }
 }
