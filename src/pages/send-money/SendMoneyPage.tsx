@@ -176,7 +176,7 @@ export default function SendMoneyPage() {
               <>
                 <Swiper
                   className={styles.cardsSwiper}
-                  spaceBetween={isDesktop ? 0 : 16}
+                  spaceBetween={isDesktop ? 16 : 16}
                   slidesPerView={isDesktop ? 1 : 1.15}
                   centeredSlides={isDesktop}
                   grabCursor
