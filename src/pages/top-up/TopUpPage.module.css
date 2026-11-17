@@ -30,6 +30,7 @@
 .topUpSettings {
   display: flex;
   gap: 16px;
+  width: 100%;
 }
 
 .topUpSettings > :first-child {
@@ -53,6 +54,7 @@
   color: var(--color-text-primary);
   margin: 20px 0;
   cursor: pointer;
+  width: 100%;
 }
 
 @media (max-width: 1024px) {
@@ -63,5 +65,25 @@
   .topUpSettings > :first-child,
   .topUpSettings > :last-child {
     width: 100%;
+  }
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  background-color: var(--color-bg);
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px 0;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .page {
+    max-width: 850px;
+    padding-block: 40px 60px;
+    gap: 40px;
   }
 }
