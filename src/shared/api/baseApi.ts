@@ -21,10 +21,7 @@ const rawBaseQuery = fetchBaseQuery({
 
     const token = state.bank.token || localStorage.getItem("bank_token");
 
-    headers.set("X-User-Id", "1");
-    headers.set("X-User-Type", "USER");
-
-    if (token) {
+    if (token && !headers.has("Authorization")) {
       headers.set("Authorization", `Bearer ${token}`);
     }
 
@@ -42,7 +39,13 @@ const baseQueryWithAuth: BaseQueryFn<
 
   const result = await rawBaseQuery(args, api, extraOptions);
 
-  if (result.error?.status === 401 && api.endpoint !== "login" && tokenBeforeRequest) {
+  const isLoginRequest = [
+    "login",
+    "getCurrentIdentity",
+    "getLoginUser",
+  ].includes(api.endpoint);
+
+  if (result.error?.status === 401 && !isLoginRequest && tokenBeforeRequest) {
     const currentState = api.getState() as RootState;
     const currentToken = currentState.bank.token;
 

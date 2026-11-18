@@ -1,3 +1,5 @@
+import { skipToken } from "@reduxjs/toolkit/query";
+import { useAppSelector } from "@/shared/hooks/hooksReducer";
 import { CircularProgress, Button, Alert } from "@mui/material";
 import AccountCircleOutlinedIcon from "@mui/icons-material/AccountCircleOutlined";
 import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
@@ -21,8 +23,6 @@ import {
   validateRequired,
 } from "@/shared/ui/Input/validators";
 
-const MOCK_USER_ID = 1;
-
 const mockUser = {
   avatar: "https://i.pravatar.cc/70?u=1",
   phone: "+79017126633",
@@ -33,14 +33,21 @@ const mockUser = {
 const EditProfilePage = () => {
   const { t } = useTranslation();
 
-  const { data: user, isLoading: isUserLoading } = useGetUserQuery(MOCK_USER_ID);
+  const currentUserId = useAppSelector((state) => state.bank.user.id);
+
+const userId = typeof currentUserId === "number" && Number.isSafeInteger(currentUserId) &&
+  currentUserId > 0
+    ? currentUserId
+    : undefined;
+
+  const { data: user, isLoading: isUserLoading, } = useGetUserQuery(userId ?? skipToken);
 
   // KYC хуки
   const {
     data: kycStatus,
     refetch: refetchKycStatus,
     error: kycError,
-  } = useGetKycStatusQuery(MOCK_USER_ID);
+  } = useGetKycStatusQuery(userId ?? skipToken);
   const [startKyc, { isLoading: isStarting }] = useStartKycMutation();
   const [uploadDocument, { isLoading: isUploading }] = useUploadDocumentMutation();
 
@@ -120,8 +127,10 @@ const EditProfilePage = () => {
   };
 
   const handleStartKyc = async () => {
+    if (userId === undefined) return;
+
     try {
-      await startKyc(MOCK_USER_ID).unwrap();
+      await startKyc(userId).unwrap();
       refetchKycStatus();
     } catch (err) {
       console.error("Ошибка при старте KYC:", err);
@@ -129,9 +138,10 @@ const EditProfilePage = () => {
   };
 
   const handleFileUpload = async (type: string, file: File | null) => {
-    if (!file) return;
+    if (!file || userId === undefined) return;
+
     try {
-      await uploadDocument({ userId: MOCK_USER_ID, type, file }).unwrap();
+      await uploadDocument({ userId, type, file }).unwrap();
       refetchKycStatus();
       alert(`Документ ${type} успешно загружен`);
     } catch (err) {
