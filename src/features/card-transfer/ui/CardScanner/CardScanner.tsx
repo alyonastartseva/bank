@@ -1,4 +1,4 @@
-import styles from "./CardScanner.module.scss";
+import styles from "./CardScanner.module.css";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createWorker, type Worker } from "tesseract.js";
 import { Alert, LinearProgress, useMediaQuery, useTheme } from "@mui/material";
@@ -14,7 +14,6 @@ interface CardScannerProps {
 const FRAME_INTERVAL = 200;
 const DIGITS_COUNT = 16;
 const REQUIRED_STABLE_FRAMES = 2;
-
 export const CardScanner = ({ open, onClose, onScan }: CardScannerProps) => {
   const { t } = useTranslation();
   const theme = useTheme();
@@ -308,7 +307,9 @@ export const CardScanner = ({ open, onClose, onScan }: CardScannerProps) => {
               onScanRef.current(digits);
               onCloseRef.current();
             } else if (stableFramesRef.current >= REQUIRED_STABLE_FRAMES) {
-
+              completedRef.current = true;
+              onScanRef.current(digits);
+              onCloseRef.current();
             }
           } catch (error) {
             if (!cancelledRef.current) {
@@ -347,7 +348,7 @@ export const CardScanner = ({ open, onClose, onScan }: CardScannerProps) => {
 
       setIsScanning(false);
     };
-  }, [open, cameraReady, t]);
+  }, [open, cameraReady, t, isMobile]);
 
   if (!open) return null;
 

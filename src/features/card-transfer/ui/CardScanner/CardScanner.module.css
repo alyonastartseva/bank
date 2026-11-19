@@ -125,13 +125,13 @@
   width: 95vw;
   height: calc(85vw / 1.585);
   max-width: 420px;
-  //max-height: calc(420px / 1.585);
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+
   @media (min-width: 768px) {
     width: 400px;
     height: 252px;
   }
-  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.7);
-  pointer-events: none;
 }
 
 .scanFrame {
@@ -194,7 +194,8 @@
   align-items: center;
   position: relative;
   gap: 8px;
-  :global(.MuiLinearProgress-bar) {
+
+  & .MuiLinearProgress-bar {
     transition: transform 0.3s ease-out;
   }
 }
