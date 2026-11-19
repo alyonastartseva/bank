@@ -42,8 +42,16 @@ export const CardsSwiper = ({ cards }: CardsSwiperProps) => {
         ))}
       </Swiper>
 
-      <div className={swiperStyles.customPrev}></div>
-      <div className={swiperStyles.customNext}></div>
+      <button
+        type="button"
+        className={swiperStyles.customPrev}
+        aria-label="left"
+      ></button>
+      <button
+        type="button"
+        className={swiperStyles.customNext}
+        aria-label="right"
+      ></button>
     </div>
   );
 };
