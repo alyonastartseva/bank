@@ -1,3 +1,5 @@
+import { skipToken } from "@reduxjs/toolkit/query";
+import { useAppSelector } from "@/shared/hooks/hooksReducer";
 import { useNavigate } from "react-router-dom";
 import { useMediaQuery, useTheme, CircularProgress } from "@mui/material";
 import AccountCircleOutlinedIcon from "@mui/icons-material/AccountCircleOutlined";
@@ -12,8 +14,6 @@ import { useGetUserQuery } from "../../../entities/user/api/user-api";
 import styles from "./ProfilePage.module.css";
 import { useTranslation } from "react-i18next";
 
-const MOCK_USER_ID = 1;
-
 const mockUser = {
   fullName: " Your name is not defined",
   role: "Your role is not defined",
@@ -23,6 +23,7 @@ const mockUser = {
 const ProfilePage = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const userId = useAppSelector((state) => state.bank.user.id);
 
   const theme = useTheme();
   const isDesktop = useMediaQuery(theme.breakpoints.up("lg"));
@@ -73,7 +74,11 @@ const ProfilePage = () => {
     },
   ];
 
-  const { data: user, isLoading } = useGetUserQuery(MOCK_USER_ID);
+  const { data: user, isLoading, isError,} = useGetUserQuery(
+  typeof userId === "number" && Number.isSafeInteger(userId) && userId > 0
+    ? userId
+    : skipToken
+);
 
   if (isLoading) {
     return (
@@ -81,6 +86,14 @@ const ProfilePage = () => {
         <CircularProgress />
       </div>
     );
+  }
+
+  if (userId === "") {
+    return <p>Не удалось определить текущего пользователя. Войдите заново.</p>;
+  }
+
+  if (isError) {
+    return <p>Не удалось загрузить профиль. Попробуйте обновить страницу.</p>;
   }
 
   const displayName = user?.fullName || mockUser.fullName;

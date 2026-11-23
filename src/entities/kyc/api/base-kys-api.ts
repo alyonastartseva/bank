@@ -4,7 +4,7 @@ import type { RootState } from "@/app/store/store";
 export const baseKycApi = createApi({
   reducerPath: "kycApi",
   baseQuery: fetchBaseQuery({
-    baseUrl: "/kyc-service/api",
+    baseUrl: "",
 
     prepareHeaders: (headers, { getState }) => {
       const state = getState() as RootState;

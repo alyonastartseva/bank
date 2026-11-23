@@ -1,7 +1,8 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { useAppDispatch } from "./hooksReducer";
-import { useLoginMutation } from "@/entities/auth/api/auth-api";
+import { useLoginMutation, useGetCurrentIdentityMutation, useGetLoginUserMutation, } from "@/entities/auth/api/auth-api";
 import type { LoginRequest } from "@/entities/auth/api/auth-api";
 
 import { setAuthSession, clearUserData } from "@/entities/slices/bankSlice";
@@ -16,32 +17,76 @@ const useAuth = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
 
-  const [login, { isLoading }] = useLoginMutation();
+  const [login] = useLoginMutation();
+  const [getCurrentIdentity] = useGetCurrentIdentityMutation();
+  const [getLoginUser] = useGetLoginUserMutation();
+
+  const [isLoading, setIsLoading] = useState(false);
 
   const signIn = async (credentials: LoginRequest): Promise<void> => {
-    const response = await login(credentials).unwrap();
+    setIsLoading(true);
 
-    if (!response.accessToken?.trim()) {
-      throw new Error("Сервер не вернул токен авторизации");
+    try {
+      const response = await login(credentials).unwrap();
+
+      if (
+        typeof response.accessToken !== "string" ||
+        !response.accessToken.trim()
+      ) {
+        throw new Error("Сервер не вернул токен авторизации");
+      }
+
+      if (response.tokenType?.toLowerCase() !== "bearer") {
+        throw new Error("Неподдерживаемый тип токена");
+      }
+
+      const token = response.accessToken;
+
+      const identity = await getCurrentIdentity(token).unwrap();
+
+      if (
+        identity?.authenticated !== true ||
+        !Number.isSafeInteger(identity.userId) ||
+        identity.userId <= 0
+      ) {
+        throw new Error("Не удалось определить текущего пользователя");
+      }
+
+      const user = await getLoginUser({
+        token,
+        userId: identity.userId,
+      }).unwrap();
+
+      if (
+        !user ||
+        user.id !== identity.userId ||
+        typeof user.fullName !== "string" ||
+        !user.fullName.trim() ||
+        typeof user.email !== "string" ||
+        !user.email.trim()
+      ) {
+        throw new Error("Сервер вернул некорректные данные пользователя");
+      }
+
+      dispatch(baseApi.util.resetApiState());
+      dispatch(baseKycApi.util.resetApiState());
+
+      dispatch(
+        setAuthSession({
+          token,
+          user: {
+            id: user.id,
+            fullName: user.fullName,
+            email: user.email,
+            phoneNumber: "",
+          },
+        })
+      );
+
+      navigate(AppRoutes.HOME, { replace: true });
+    } finally {
+      setIsLoading(false);
     }
-
-    if (response.tokenType?.toLowerCase() !== "bearer") {
-      throw new Error("Неподдерживаемый тип токена");
-    }
-
-    dispatch(
-      setAuthSession({
-        token: response.accessToken,
-        user: {
-          id: "",
-          fullName: "",
-          email: credentials.email,
-          phoneNumber: "",
-        },
-      })
-    );
-
-    navigate(AppRoutes.HOME, { replace: true });
   };
 
   const signOut = () => {

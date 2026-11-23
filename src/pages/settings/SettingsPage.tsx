@@ -1,3 +1,5 @@
+import { skipToken } from "@reduxjs/toolkit/query";
+import { useAppSelector } from "@/shared/hooks/hooksReducer";
 import { Link } from "react-router-dom";
 import { useTheme } from "@/shared/hooks/useTheme";
 import styles from "./SettingsPage.module.css";
@@ -36,10 +38,16 @@ const SettingsPage = () => {
 
   const [updateSettings] = useUpdateSettingsMutation();
 
-  // Временная заглушка ID пока нет регистрации. По этому id приходит конфиг с настройками
-  const userId = 2;
+  const currentUserId = useAppSelector((state) => state.bank.user.id);
 
-  const { data: settings } = useGetSettingsQuery(userId);
+  const userId =
+    typeof currentUserId === "number" &&
+    Number.isSafeInteger(currentUserId) &&
+    currentUserId > 0
+      ? currentUserId
+      : undefined;
+
+  const { data: settings } = useGetSettingsQuery(userId ?? skipToken);
 
   const { theme, toggleTheme } = useTheme();
 
@@ -47,7 +55,7 @@ const SettingsPage = () => {
   const isDesktop = useMediaQuery(muiTheme.breakpoints.up("lg"));
 
   const updateUserSettings = async (changes: Partial<UpdateUserSettings>) => {
-    if (!settings) return;
+    if (!settings || userId === undefined) return;
 
     try {
       return await updateSettings({

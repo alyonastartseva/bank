@@ -22,13 +22,11 @@ export const accountApi = baseApi.injectEndpoints({
         const page = arg?.page ?? 0;
         const size = arg?.size ?? 20;
         const sort = arg?.sort ?? ["createdAt,DESC"];
-        const userId = arg?.userId ?? 1;
 
         return {
           url: API_ENDPOINTS.ACCOUNT.GET_MY_ACCOUNTS,
           method: "GET",
           params: {
-            ...(userId && { userId }), // Добавит userId только если он передан
             page,
             size,
             sort,
