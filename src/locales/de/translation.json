@@ -188,7 +188,8 @@
     }
   },
   "myCards": {
-    "title": "Meine Karten"
+    "title": "Meine Karten",
+    "openCardDetails": "Kartendetails öffnen"
   },
   "recentTransactions": {
     "title": "Letzte Transaktionen",

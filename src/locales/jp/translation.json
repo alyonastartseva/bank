@@ -188,7 +188,8 @@
     }
   },
   "myCards": {
-    "title": "マイカード"
+    "title": "マイカード",
+    "openCardDetails": "カードの詳細を開く"
   },
   "recentTransactions": {
     "title": "最近の取引",
