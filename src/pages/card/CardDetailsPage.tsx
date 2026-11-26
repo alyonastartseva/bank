@@ -18,8 +18,8 @@ const CardDetailsPage = () => {
 
   return (
     <>
-      <TransactionLatest />
-      <RecentTransactions limit={3} />
+      <TransactionLatest accountId={card.accountId} />
+      <RecentTransactions accountId={card.accountId} limit={3} />
       <MonthlyLimit />
       <CardLimits currency={currency} />
       <CardSettings cardId={card.cardId} />
