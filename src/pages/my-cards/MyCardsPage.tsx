@@ -21,6 +21,7 @@ const MyCardsPage = () => {
   const shouldUseMock =
     import.meta.env.DEV && (isError || (!isLoading && apiCards.length === 0));
   const cards = shouldUseMock ? cardsMock : apiCards;
+  const canRenderCards = !isLoading && (!isError || shouldUseMock);
 
   const handleAddCard = () => {
     navigate(AppRoutes.ADD_NEW_CARD);
@@ -36,11 +37,10 @@ const MyCardsPage = () => {
             {isError && !shouldUseMock && (
               <Alert severity="error">{t("cards.loadError")}</Alert>
             )}
-            {!isLoading && !isError && cards.length === 0 && !shouldUseMock && (
+            {canRenderCards && cards.length === 0 && (
               <Alert severity="info">{t("cards.empty")}</Alert>
             )}
-            {!isLoading &&
-              !isError &&
+            {canRenderCards &&
               cards.map((card) => (
                 <RouterLink
                   key={card.cardId}
