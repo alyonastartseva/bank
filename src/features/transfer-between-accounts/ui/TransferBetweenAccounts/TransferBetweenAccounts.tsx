@@ -1,140 +1,185 @@
 import { useState, useEffect } from "react";
-import { TransferAccountCard } from "../TransferAccountCard/TransferAccountCard";
+import type { FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { AppRoutes } from "@/shared/config/routes";
-import { transferAccounts, USD_TO_EUR_RATE } from "../../model/mocks";
+import { USD_TO_EUR_RATE } from "../../model/mocks";
 import styles from "./TransferBetweenAccounts.module.css";
-import AccountBalanceOutlinedIcon from "@mui/icons-material/AccountBalanceOutlined";
-import PercentOutlinedIcon from "@mui/icons-material/PercentOutlined";
-import AccountBalanceWalletOutlinedIcon from "@mui/icons-material/AccountBalanceWalletOutlined";
-import AccessTimeOutlinedIcon from "@mui/icons-material/AccessTimeOutlined";
-import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
-import HistoryOutlinedIcon from "@mui/icons-material/HistoryOutlined";
-import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import {
+  AccountBalanceOutlined,
+  PercentOutlined,
+  AccountBalanceWalletOutlined,
+  AccessTimeOutlined,
+  HistoryOutlined,
+  ArrowForward,
+} from "@mui/icons-material";
 import { useTranslation } from "react-i18next";
 import { useDebitMutation, useGetMyAccountsQuery } from "@/entities/account/api/account-api";
 import { useGetMyCardsQuery } from "@/entities/card/api/card-api";
-import { Menu, MenuItem } from "@mui/material";
+import { Menu, MenuItem, CircularProgress, Alert } from "@mui/material";
 import type { TransferAccount } from "../../model/types";
+import { TransferAccountCard } from "../TransferAccountCard/TransferAccountCard";
 
-interface TransferBetweenAccountsProps {
-  amount: string;
-}
+const EXCHANGE_RATE_PRECISION = 4;
+const CURRENCY_PRECISION = 2;
 
-export function TransferBetweenAccounts({ amount }: TransferBetweenAccountsProps) {
+export function TransferBetweenAccounts({ amount }: { amount: string }) {
   const { t } = useTranslation();
   const [transferMoneyAction, { isLoading }] = useDebitMutation();
-  const { data: cardsData } = useGetMyCardsQuery();
-  const { data: accountsData } = useGetMyAccountsQuery();
+
+  const { data: cardsData, isLoading: isCardsLoading } = useGetMyCardsQuery();
+const { data: accountsData, isLoading: isAccountsLoading } = useGetMyAccountsQuery();
 
   const cards = cardsData?.content ?? [];
   const accounts = accountsData?.content ?? [];
 
-  const [sourceAccount, setSourceAccount] = useState<TransferAccount>(transferAccounts[0]);
-  const [targetAccount, setTargetAccount] = useState<TransferAccount>(transferAccounts[1]);
   const [sourceCardId, setSourceCardId] = useState("");
   const [targetCardId, setTargetCardId] = useState("");
   const [sourceAnchor, setSourceAnchor] = useState<HTMLElement | null>(null);
   const [targetAnchor, setTargetAnchor] = useState<HTMLElement | null>(null);
   const [requestError, setRequestError] = useState("");
 
-   const getTransferAccount = (card: (typeof cards)[number]): TransferAccount | undefined => {
-    const account = accounts.find((acc) => acc.externalId === card.accountId);
+  const getAccountByCard = (card: (typeof cards)[number]): TransferAccount | undefined => {
+    const account = accounts.find((a) => a.externalId === card.accountId);
     if (!account) return undefined;
 
-   
-    let brand: TransferAccount["brand"] = "MIR";
-    if (card.paymentSystem?.toUpperCase() === "VISA") brand = "Visa";
-    else if (card.paymentSystem?.toUpperCase() === "MASTERCARD") brand = "Mastercard";
+    const brandMap: Record<string, TransferAccount["brand"]> = {
+      VISA: "Visa",
+      MASTERCARD: "Mastercard",
+    };
 
     return {
       id: account.externalId,
-      brand: brand,
-      lastFourDigits: card.last4 || "****",
+      brand: brandMap[card.paymentSystem?.toUpperCase()] || "MIR",
+      lastFourDigits: card.last4 || "",
       currency: account.currency as TransferAccount["currency"],
-      balance: account.balance || 0,
+      balance: account.balance ?? 0,
     };
   };
 
   useEffect(() => {
-    if (!cards.length || !accounts.length) return;
-
-    const availableCards = cards.filter(
-      (card) => card.status === "ACTIVE" && getTransferAccount(card)
+    const activeCards = cards.filter(
+      (card) => card.status === "ACTIVE" && getAccountByCard(card)
     );
 
-    if (!sourceCardId && availableCards[0]) {
-      setSourceCardId(availableCards[0].cardId);
-      setSourceAccount(getTransferAccount(availableCards[0])!);
+    if (activeCards.length < 2) return;
+
+    const selectedSource = activeCards.find((card) => card.cardId === sourceCardId);
+    const source = selectedSource ?? activeCards[0];
+
+    if (!selectedSource) {
+      setSourceCardId(source.cardId);
     }
 
-    if (!targetCardId) {
-      const card = availableCards.find((item) => item.cardId !== (sourceCardId || availableCards[0]?.cardId));
+    const selectedTarget = activeCards.find(
+      (card) => card.cardId === targetCardId && card.accountId !== source.accountId
+    );
 
-      if (card) {
-        setTargetCardId(card.cardId);
-        setTargetAccount(getTransferAccount(card)!);
-      }
+    if (!selectedTarget) {
+      const target = activeCards.find((card) => card.accountId !== source.accountId);
+      if (target) setTargetCardId(target.cardId);
     }
   }, [cards, accounts, sourceCardId, targetCardId]);
 
+  const sourceCard = cards.find((card) => card.cardId === sourceCardId);
+  const targetCard = cards.find((card) => card.cardId === targetCardId);
+
+  const sourceAccount = sourceCard ? getAccountByCard(sourceCard) : undefined;
+  const targetAccount = targetCard ? getAccountByCard(targetCard) : undefined;
+
+  const numericAmount = Number(amount);
+
+  const exchangeRate =
+    sourceAccount?.currency === "USD" && targetAccount?.currency === "EUR"
+      ? USD_TO_EUR_RATE
+      : 1 / USD_TO_EUR_RATE;
+
+  const recipientAmount = numericAmount * exchangeRate;
+  const targetBalanceAfterTransfer = (targetAccount?.balance ?? 0) + recipientAmount;
+
   const handleSelectCard = (cardId: string, type: "source" | "target") => {
     const card = cards.find((item) => item.cardId === cardId);
-    if (!card || cardId === (type === "source" ? targetCardId : sourceCardId)) return;
+    const account = card ? getAccountByCard(card) : undefined;
+    const otherAccount = type === "source" ? targetAccount : sourceAccount;
 
-    const account = getTransferAccount(card);
-    if (!account) return;
+    if (!account || account.id === otherAccount?.id) return;
 
     if (type === "source") {
       setSourceCardId(cardId);
-      setSourceAccount(account);
       setSourceAnchor(null);
     } else {
       setTargetCardId(cardId);
-      setTargetAccount(account);
       setTargetAnchor(null);
     }
-
-    setRequestError("");
   };
 
-  const numericAmount = Number(amount);
-  const isUsdToEur = sourceAccount.currency === "USD" && targetAccount.currency === "EUR";
-  const exchangeRate = isUsdToEur ? USD_TO_EUR_RATE : 1 / USD_TO_EUR_RATE;
-  const recipientAmount = numericAmount * exchangeRate;
-  const targetBalanceAfterTransfer = targetAccount.balance + recipientAmount;
-
-  const handleSwapAccounts = () => {
-    setSourceAccount(targetAccount);
-    setTargetAccount(sourceAccount);
+  const handleSwap = () => {
     setSourceCardId(targetCardId);
     setTargetCardId(sourceCardId);
   };
 
-  const handleChange = async (e: React.SyntheticEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    if (!sourceAccount || !targetAccount || sourceAccount.id === targetAccount.id) {
+      setRequestError(t("transferBetweenAccounts.selectCardError"));
+      return;
+    }
 
     try {
       setRequestError("");
-      const idempotencyKey = crypto.randomUUID();
 
       await transferMoneyAction({
         sourceAccountId: sourceAccount.id,
         targetAccountId: targetAccount.id,
         amount: numericAmount,
         currency: sourceAccount.currency,
-        idempotencyKey,
+        idempotencyKey: crypto.randomUUID(),
       }).unwrap();
     } catch {
       setRequestError(t("transferBetweenAccounts.requestError"));
     }
   };
 
+  const CardMenu = ({
+    anchor,
+    onClose,
+    onSelect,
+    selectedId,
+    disabledAccountId,
+  }: {
+    anchor: HTMLElement | null;
+    onClose: () => void;
+    onSelect: (id: string) => void;
+    selectedId: string;
+    disabledAccountId: string;
+  }) => (
+    <Menu anchorEl={anchor} open={Boolean(anchor)} onClose={onClose}>
+      {cards.map((card) => (
+        <MenuItem
+          key={card.cardId}
+          disabled={
+            card.status !== "ACTIVE" ||
+            getAccountByCard(card)?.id === disabledAccountId ||
+            !getAccountByCard(card)
+          }
+          selected={selectedId === card.cardId}
+          onClick={() => onSelect(card.cardId)}
+        >
+          {card.paymentSystem}{" "}
+          {card.last4 ? `•••• ${card.last4}` : "Номер карты не указан"}
+        </MenuItem>
+      ))}
+    </Menu>
+  );
+
+if (isCardsLoading) return <CircularProgress />;
+if (!sourceAccount || !targetAccount) return <Alert severity="info">У вас нет активных карт</Alert>;
+
   return (
-    <form onSubmit={handleChange} className={styles.page}>
+    <form onSubmit={handleSubmit} className={styles.page}>
       <div className={styles.pageActions}>
         <Link to={AppRoutes.TRANSACTION_HISTORY} className={styles.historyLink}>
-          <HistoryOutlinedIcon aria-hidden="true" />
+          <HistoryOutlined aria-hidden="true" />
           <span>{t("transferBetweenAccounts.history")}</span>
         </Link>
       </div>
@@ -145,29 +190,19 @@ export function TransferBetweenAccounts({ amount }: TransferBetweenAccountsProps
           account={sourceAccount}
           balanceLabel={t("transferBetweenAccounts.available")}
           balance={sourceAccount.balance}
-          onSelectClick={(event) => setSourceAnchor(event.currentTarget)}
+          onSelectClick={(e) => setSourceAnchor(e.currentTarget)}
         />
 
-        <Menu anchorEl={sourceAnchor} open={Boolean(sourceAnchor)} onClose={() => setSourceAnchor(null)}>
-          {cards.map((card) => (
-            <MenuItem
-              key={card.cardId}
-              disabled={card.status !== "ACTIVE" || card.cardId === targetCardId || !getTransferAccount(card)}
-              selected={sourceCardId === card.cardId}
-              onClick={() => handleSelectCard(card.cardId, "source")}
-            >
-              {card.paymentSystem} •••• {card.last4}
-            </MenuItem>
-          ))}
-        </Menu>
+        <CardMenu
+          anchor={sourceAnchor}
+          onClose={() => setSourceAnchor(null)}
+          onSelect={(id) => handleSelectCard(id, "source")}
+          selectedId={sourceCardId}
+          disabledAccountId={targetAccount.id}
+        />
 
-        <button
-          type="button"
-          className={styles.swapButton}
-          onClick={handleSwapAccounts}
-          aria-label={t("transferBetweenAccounts.swapAccounts")}
-        >
-          <ArrowForwardIcon className={styles.swapIcon} aria-hidden="true" />
+        <button type="button" className={styles.swapButton} onClick={handleSwap}>
+          <ArrowForward className={styles.swapIcon} aria-hidden="true" />
         </button>
 
         <TransferAccountCard
@@ -175,82 +210,54 @@ export function TransferBetweenAccounts({ amount }: TransferBetweenAccountsProps
           account={targetAccount}
           balanceLabel={t("transferBetweenAccounts.afterTransfer")}
           balance={targetBalanceAfterTransfer}
-          onSelectClick={(event) => setTargetAnchor(event.currentTarget)}
+          onSelectClick={(e) => setTargetAnchor(e.currentTarget)}
         />
 
-        <Menu anchorEl={targetAnchor} open={Boolean(targetAnchor)} onClose={() => setTargetAnchor(null)}>
-          {cards.map((card) => (
-            <MenuItem
-              key={card.cardId}
-              disabled={card.status !== "ACTIVE" || card.cardId === sourceCardId || !getTransferAccount(card)}
-              selected={targetCardId === card.cardId}
-              onClick={() => handleSelectCard(card.cardId, "target")}
-            >
-              {card.paymentSystem} •••• {card.last4}
-            </MenuItem>
-          ))}
-        </Menu>
+        <CardMenu
+          anchor={targetAnchor}
+          onClose={() => setTargetAnchor(null)}
+          onSelect={(id) => handleSelectCard(id, "target")}
+          selectedId={targetCardId}
+          disabledAccountId={sourceAccount.id}
+        />
       </div>
 
       <div className={styles.details}>
-        <section className={styles.detailsCard}>
-          <div className={styles.detailsMain}>
-            <AccountBalanceOutlinedIcon className={styles.detailsIcon} aria-hidden="true" />
-            <div className={styles.detailsContent}>
-              <div className={styles.detailsTitle}>
-                {t("transferBetweenAccounts.exchangeRate")}
-              </div>
-              <div className={styles.detailsValue}>
-                1 {sourceAccount.currency} = {exchangeRate.toFixed(4)}{" "}
-                {targetAccount.currency}
-              </div>
-            </div>
+        <DetailSection
+          icon={<AccountBalanceOutlined />}
+          title={t("transferBetweenAccounts.exchangeRate")}
+        >
+          <div className={styles.detailsValue}>
+            1 {sourceAccount.currency} ={" "}
+            {exchangeRate.toFixed(EXCHANGE_RATE_PRECISION)} {targetAccount.currency}
           </div>
-          <div className={styles.detailsMeta}>
-            <span>{t("transferBetweenAccounts.updated")}</span>
-            <InfoOutlinedIcon className={styles.infoIcon} aria-hidden="true" />
-          </div>
-        </section>
+        </DetailSection>
 
-        <section className={styles.detailsCard}>
-          <div className={styles.detailsMain}>
-            <PercentOutlinedIcon className={styles.detailsIcon} aria-hidden="true" />
-            <div className={styles.detailsTitle}>
-              {t("transferBetweenAccounts.commission")}
-            </div>
-          </div>
+        <DetailSection
+          icon={<PercentOutlined />}
+          title={t("transferBetweenAccounts.commission")}
+        >
           <div className={styles.taxFree}>{t("transferBetweenAccounts.free")}</div>
-        </section>
+        </DetailSection>
 
-        <section className={styles.detailsCard}>
-          <div className={styles.detailsMain}>
-            <AccountBalanceWalletOutlinedIcon className={styles.detailsIcon} aria-hidden="true" />
-            <div className={styles.detailsContent}>
-              <div className={styles.detailsTitle}>
-                {t("transferBetweenAccounts.recipientGets")}
-              </div>
-              <div className={styles.recipientValue}>
-                <span className={styles.recipientCurrency}>{targetAccount.currency}</span>
-                <span>{recipientAmount.toFixed(2)}</span>
-              </div>
-            </div>
+        <DetailSection
+          icon={<AccountBalanceWalletOutlined />}
+          title={t("transferBetweenAccounts.recipientGets")}
+        >
+          <div className={styles.recipientValue}>
+            <span className={styles.recipientCurrency}>{targetAccount.currency}</span>
+            <span>{recipientAmount.toFixed(CURRENCY_PRECISION)}</span>
           </div>
-          <InfoOutlinedIcon className={styles.infoIcon} aria-hidden="true" />
-        </section>
+        </DetailSection>
 
-        <section className={styles.detailsCard}>
-          <div className={styles.detailsMain}>
-            <AccessTimeOutlinedIcon className={styles.detailsIcon} aria-hidden="true" />
-            <div className={styles.detailsContent}>
-              <div className={styles.detailsTitle}>
-                {t("transferBetweenAccounts.processingTime")}
-              </div>
-              <div className={styles.detailsTiming}>
-                {t("transferBetweenAccounts.instantly")}
-              </div>
-            </div>
+        <DetailSection
+          icon={<AccessTimeOutlined />}
+          title={t("transferBetweenAccounts.processingTime")}
+        >
+          <div className={styles.detailsTiming}>
+            {t("transferBetweenAccounts.instantly")}
           </div>
-        </section>
+        </DetailSection>
 
         {requestError && <p className={styles.errorMessage}>{requestError}</p>}
 
@@ -259,5 +266,27 @@ export function TransferBetweenAccounts({ amount }: TransferBetweenAccountsProps
         </button>
       </div>
     </form>
+  );
+}
+
+function DetailSection({
+  icon,
+  title,
+  children,
+}: {
+  icon: React.ReactNode;
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className={styles.detailsCard}>
+      <div className={styles.detailsMain}>
+        <span className={styles.detailsIcon}>{icon}</span>
+        <div className={styles.detailsContent}>
+          <div className={styles.detailsTitle}>{title}</div>
+          {children}
+        </div>
+      </div>
+    </section>
   );
 }
