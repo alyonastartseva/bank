@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useUnblockCardMutation } from "@/entities/card/api/card-api";
 import {
   Alert,
@@ -12,6 +12,9 @@ import {
   DialogTitle,
 } from "@mui/material";
 import { useTranslation } from "react-i18next";
+
+const HTTP_STATUS_NOT_FOUND = 404;
+const HTTP_STATUS_CONFLICT = 409;
 
 interface UnblockCardModalProps {
   open: boolean;
@@ -49,18 +52,14 @@ export const UnblockCardModal = ({
 
       setSuccessText(t("cards.unblockSuccess"));
 
-      if (onSuccess) onSuccess();
-      setTimeout(() => {
-        onClose(); 
-      }, 1500); 
+      onSuccess?.();
 
     } catch (error: unknown) {
-
       const serverError = error as { status?: number };
 
-      if (serverError?.status === 404) {
+      if (serverError?.status === HTTP_STATUS_NOT_FOUND) {
         setErrorText(t("infoCard.unblockCard.errors.404"));
-      } else if (serverError?.status === 409) {
+      } else if (serverError?.status === HTTP_STATUS_CONFLICT) {
         setErrorText(t("infoCard.unblockCard.errors.409"));
       } else {
         setErrorText(t("infoCard.unblockCard.errors.default"));
@@ -95,7 +94,7 @@ export const UnblockCardModal = ({
       <DialogActions sx={{ padding: "16px", gap: "8px", justifyContent: "center" }}>
         <Button
           onClick={handleClose}
-          disabled={isLoading || !!successText}
+          disabled={isLoading}
           variant="text"
           color="inherit"
         >
@@ -107,7 +106,11 @@ export const UnblockCardModal = ({
           disabled={isLoading || !!successText}
           variant="contained"
           color="primary"
-          startIcon={isLoading ? <CircularProgress size={20} color="inherit" /> : null}
+          startIcon={
+            isLoading ? (
+              <CircularProgress size={20} color="inherit" />
+            ) : null
+          }
         >
           {t("infoCard.unblockCard.confirm")}
         </Button>
