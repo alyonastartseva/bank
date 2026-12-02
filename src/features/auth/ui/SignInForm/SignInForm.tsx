@@ -5,12 +5,16 @@ import { useTranslation } from "react-i18next";
 import useAuth from "@/shared/hooks/useAuth";
 import { EmailInput, PasswordInput } from "@/shared/ui/Input/presets";
 import { validateRequired } from "@/shared/ui/Input/validators";
-import { getLoginErrorMessage } from "@/features/auth/lib/getLoginErrorMessage";
+import {
+  getLoginErrorCode,
+  type LoginErrorCode,
+} from "@/features/auth/lib/getLoginErrorMessage";
 
 import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
 import VisibilityOffOutlinedIcon from "@mui/icons-material/VisibilityOffOutlined";
+import { Alert } from "@mui/material";
 
 import style from "./SignInForm.module.css";
 
@@ -21,7 +25,7 @@ const SignInForm = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [passwordVisible, setPasswordVisible] = useState(false);
-  const [formError, setFormError] = useState("");
+  const [formError, setFormError] = useState<LoginErrorCode | null>(null);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -30,7 +34,7 @@ const SignInForm = () => {
       return;
     }
 
-    setFormError("");
+    setFormError(null);
 
     try {
       await signIn({
@@ -38,7 +42,7 @@ const SignInForm = () => {
         password,
       });
     } catch (error) {
-      setFormError(getLoginErrorMessage(error));
+      setFormError(getLoginErrorCode(error));
     }
   };
 
@@ -56,7 +60,7 @@ const SignInForm = () => {
         value={email}
         onChange={(value) => {
           setEmail(value);
-          setFormError("");
+          setFormError(null);
         }}
         startAdornment={<EmailOutlinedIcon sx={iconSx} />}
         disabled={isLoading}
@@ -70,7 +74,7 @@ const SignInForm = () => {
         validate={validateRequired}
         onChange={(value) => {
           setPassword(value);
-          setFormError("");
+          setFormError(null);
         }}
         startAdornment={<LockOutlinedIcon sx={iconSx} />}
         endAdornment={
@@ -91,13 +95,13 @@ const SignInForm = () => {
       />
 
       {formError && (
-        <p className={style.formError} role="alert">
-          {formError}
-        </p>
+        <Alert severity="error" role="alert" onClose={() => setFormError(null)}>
+          {t(`auth.errors.${formError}`)}
+        </Alert>
       )}
 
       <button type="submit" className={style.button} disabled={isLoading}>
-        {isLoading ? "Входим..." : t("signIn")}
+        {isLoading ? t("auth.signingIn") : t("signIn")}
       </button>
 
       <p className={style.regLink}>
