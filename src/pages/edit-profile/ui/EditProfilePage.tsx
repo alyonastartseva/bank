@@ -26,7 +26,7 @@ import {
 const mockUser = {
   avatar: "https://i.pravatar.cc/70?u=1",
   phone: "+79017126633",
-  birthDate: "28 Сентября 2000",
+  birthDate: "28 September 2000",
   joinedDate: "28 Jan 2021",
 };
 
@@ -35,12 +35,14 @@ const EditProfilePage = () => {
 
   const currentUserId = useAppSelector((state) => state.bank.user.id);
 
-const userId = typeof currentUserId === "number" && Number.isSafeInteger(currentUserId) &&
-  currentUserId > 0
-    ? currentUserId
-    : undefined;
+  const userId =
+    typeof currentUserId === "number" &&
+    Number.isSafeInteger(currentUserId) &&
+    currentUserId > 0
+      ? currentUserId
+      : undefined;
 
-  const { data: user, isLoading: isUserLoading, } = useGetUserQuery(userId ?? skipToken);
+  const { data: user, isLoading: isUserLoading } = useGetUserQuery(userId ?? skipToken);
 
   // KYC хуки
   const {
@@ -56,15 +58,13 @@ const userId = typeof currentUserId === "number" && Number.isSafeInteger(current
     utility_bill: null,
     selfie: null,
   });
-  const [isEditing, setIsEditing] = useState(false);
+
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
     phone: "",
     birthDate: "",
   });
-
-  const [isSubmitted, setIsSubmitted] = useState(false);
 
   useEffect(() => {
     if (user) {
@@ -90,40 +90,11 @@ const userId = typeof currentUserId === "number" && Number.isSafeInteger(current
   const validateEmailField = withRequired(validateEmail);
   const validatePhoneField = withRequired(validatePhone);
 
-  const handleSave = () => {
-    setIsSubmitted(true);
-
-    const nameResult = validateFullName(formData.fullName);
-    const emailResult = validateEmailField(formData.email);
-    const phoneResult = validatePhoneField(formData.phone);
-
-    if (!emailResult.isValid || !phoneResult.isValid || !nameResult.isValid) {
-      return;
-    }
-
-    setIsEditing(false);
-    setIsSubmitted(false);
-  };
-
   const handleChange = (field: string) => (value: string) => {
     setFormData((prev) => ({
       ...prev,
       [field]: value,
     }));
-  };
-
-  const handleCancel = () => {
-    if (user) {
-      setFormData({
-        fullName: user.fullName,
-        email: user.email,
-        phone: mockUser.phone,
-        birthDate: mockUser.birthDate,
-      });
-    }
-
-    setIsSubmitted(false);
-    setIsEditing(false);
   };
 
   const handleStartKyc = async () => {
@@ -192,18 +163,13 @@ const userId = typeof currentUserId === "number" && Number.isSafeInteger(current
               <div className={styles.fieldGroup}>
                 <span className={styles.fieldLabel}>{t("editProfile.fullName")}</span>
                 <div className={styles.field}>
-                  <AccountCircleOutlinedIcon
-                    className={`${!isEditing ? styles.fieldIcon : styles.editIcon}`}
-                  />
+                  <AccountCircleOutlinedIcon className={styles.editIcon} />
                   <InputField
                     value={formData.fullName}
                     onChange={handleChange("fullName")}
-                    readOnly={!isEditing}
-                    validate={isEditing ? validateFullName : undefined}
-                    error={isSubmitted && !validateFullName(formData.fullName).isValid}
-                    helperText={
-                      isSubmitted ? validateFullName(formData.fullName).errorText : ""
-                    }
+                    validate={validateName}
+                    error={!validateFullName(formData.fullName).isValid}
+                    helperText={validateFullName(formData.fullName).errorText}
                     sx={{ width: "100%" }}
                   />
                 </div>
@@ -213,18 +179,13 @@ const userId = typeof currentUserId === "number" && Number.isSafeInteger(current
               <div className={styles.fieldGroup}>
                 <span className={styles.fieldLabel}>{t("editProfile.email")}</span>
                 <div className={styles.field}>
-                  <EmailOutlinedIcon
-                    className={`${!isEditing ? styles.fieldIcon : styles.editIcon}`}
-                  />
+                  <EmailOutlinedIcon className={styles.editIcon} />
                   <InputField
                     value={formData.email}
                     onChange={handleChange("email")}
-                    readOnly={!isEditing}
-                    validate={isEditing ? validateEmailField : undefined}
-                    error={isSubmitted && !validateEmailField(formData.email).isValid}
-                    helperText={
-                      isSubmitted ? validateEmailField(formData.email).errorText : ""
-                    }
+                    validate={validateEmail}
+                    error={!validateEmailField(formData.email).isValid}
+                    helperText={validateEmailField(formData.email).errorText}
                     sx={{ width: "100%" }}
                   />
                 </div>
@@ -234,18 +195,13 @@ const userId = typeof currentUserId === "number" && Number.isSafeInteger(current
               <div className={styles.fieldGroup}>
                 <span className={styles.fieldLabel}>{t("editProfile.phone")}</span>
                 <div className={styles.field}>
-                  <PhoneIcon
-                    className={`${!isEditing ? styles.fieldIcon : styles.editIcon}`}
-                  />
+                  <PhoneIcon className={styles.editIcon} />
                   <InputField
                     value={formData.phone}
                     onChange={handleChange("phone")}
-                    readOnly={!isEditing}
-                    validate={isEditing ? validatePhoneField : undefined}
-                    error={isSubmitted && !validatePhoneField(formData.phone).isValid}
-                    helperText={
-                      isSubmitted ? validatePhoneField(formData.phone).errorText : ""
-                    }
+                    validate={validatePhone}
+                    error={!validatePhoneField(formData.phone).isValid}
+                    helperText={validatePhoneField(formData.phone).errorText}
                     sx={{ width: "100%" }}
                   />
                 </div>
@@ -255,13 +211,10 @@ const userId = typeof currentUserId === "number" && Number.isSafeInteger(current
               <div className={styles.fieldGroup}>
                 <span className={styles.fieldLabel}>{t("editProfile.birthDate")}</span>
                 <div className={`${styles.field} ${styles.fieldDate}`}>
-                  <EventIcon
-                    className={`${!isEditing ? styles.fieldIcon : styles.editIcon}`}
-                  />
+                  <EventIcon className={styles.editIcon} />
                   <DateSelect
                     value={formData.birthDate}
                     onChange={handleChange("birthDate")}
-                    readOnly={!isEditing}
                   />
                 </div>
               </div>
@@ -353,22 +306,6 @@ const userId = typeof currentUserId === "number" && Number.isSafeInteger(current
             </div>
           </div>
         </div>
-      </div>
-      <div className={styles.desktopButtons}>
-        {!isEditing ? (
-          <Button variant="contained" onClick={() => setIsEditing(true)}>
-            {t("editProfile.edit")}
-          </Button>
-        ) : (
-          <>
-            <Button variant="outlined" onClick={handleCancel}>
-              {t("editProfile.cancel")}
-            </Button>
-            <Button variant="contained" onClick={handleSave}>
-              {t("editProfile.saveChanges")}
-            </Button>
-          </>
-        )}
       </div>
     </div>
   );
