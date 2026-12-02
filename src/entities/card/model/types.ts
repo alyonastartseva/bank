@@ -16,6 +16,7 @@ export interface CardResponse {
   type: CardType;
   paymentSystem: PaymentSystem;
   createdAt: string;
+  cvv?: string;
 }
 
 export type Card = CardResponse;

@@ -201,7 +201,8 @@
     }
   },
   "myCards": {
-    "title": "Mes cartes"
+    "title": "Mes cartes",
+    "openCardDetails": "Ouvrir les détails de la carte"
   },
   "recentTransactions": {
     "title": "Transactions récentes",
