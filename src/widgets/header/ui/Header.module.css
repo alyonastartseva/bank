@@ -3,7 +3,8 @@
   align-items: center;
   justify-content: space-between;
   padding: 12px 20px;
-  background-color: #ffffff;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg);
   border-bottom: 1px solid #e9ecef;
   min-height: 64px;
 }
@@ -33,6 +34,8 @@
   margin: 0;
   text-align: center;
   flex: 1;
+  color: var(--color-text-primary);
+  
 }
 
 /* ===== ДЕСКТОПНАЯ ШАПКА ===== */
@@ -50,4 +53,13 @@
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+.header :global(.MuiTypography-root),
+.header :global(.MuiSvgIcon-root),
+.header :global(.MuiButtonBase-root) {
+  color: inherit !important;
+}
+.stack {
+  align-items: center;
 }

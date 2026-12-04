@@ -110,9 +110,9 @@
 }
 
 .formSection {
-  background-color: #ffffff;
+  background-color: var(--color-paper-bg);
+  border: 1px solid var(--color-border-primary);
   border-radius: 20px;
-  border: 1px solid #c7c6c6;
   border-radius: 20px;
   padding: 32px;
   display: flex;
@@ -258,10 +258,11 @@
 
 .advantagesItemText {
   font-size: 14px;
-  color: rgba(0, 0, 0, 0.7);
+  color: var(--color-text-secondary);
   margin: 0;
   line-height: 1.4;
   margin-top: 6px;
+  
 }
 
 @media (min-width: 900px) {
