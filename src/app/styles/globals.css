@@ -59,6 +59,8 @@ body {
   --color-action-hover: rgba(0, 0, 0, 0.04);
   --color-hover-bg: rgba(0, 0, 0, 0.04);
   --color-border: #cfcfcf88;
+  --color-transparent: transparent;
+
 
   /* chart */
   --color-chart-area: rgba(120, 140, 255, 0.14);
