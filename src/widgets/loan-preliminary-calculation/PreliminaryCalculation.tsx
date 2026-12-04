@@ -3,12 +3,13 @@ import styles from "./PreliminaryCalculation.module.css";
 import { useTranslation } from "react-i18next";
 import { formatCurrency } from "@/shared/lib/validation/formatters";
 import { calculateLoan } from "@/shared/lib/calculateLoan";
+import type { CurrencyCode } from "@/entities/currency";
 
 interface PreliminaryCalculationProps {
   loanAmount: number;
   months: number;
   paymentType: string;
-  currency: string;
+  currency: CurrencyCode;
 }
 
 export const PreliminaryCalculation = ({
