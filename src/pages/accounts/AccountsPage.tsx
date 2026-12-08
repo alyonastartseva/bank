@@ -59,6 +59,7 @@ const AccountsPage = () => {
         savingsItems={savingsItems}
         creditItems={creditItems}
         onTopUp={() => navigate(AppRoutes.TOP_UP)}
+        onOpenAccount={() => navigate(AppRoutes.OPEN_ACCOUNT)}
         onProductClick={() => navigate(AppRoutes.ACCOUNTS_MANAGEMENT)}
       />
     </section>
