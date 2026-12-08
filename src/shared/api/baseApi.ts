@@ -13,12 +13,11 @@ const rawBaseQuery = fetchBaseQuery({
     headers.set("Content-Type", "application/json");
     headers.set("Accept", "*/*");
 
-    if (endpoint === "login") {
+    if (endpoint === "login" || endpoint === "createUser") {
       return headers;
     }
 
     const state = getState() as RootState;
-
     const token = state.bank.token || localStorage.getItem("bank_token");
 
     if (token && !headers.has("Authorization")) {
