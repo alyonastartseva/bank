@@ -1,8 +1,7 @@
 export interface User {
-  id: number | "";
+  id?: number | "";
   fullName: string;
   email: string;
-  phoneNumber: string;
 }
 
 export interface UserBackEnd extends User {
@@ -10,7 +9,7 @@ export interface UserBackEnd extends User {
 }
 
 export interface Transaction {
-  id: string;
+  id?: string;
   icon: string;
   name: string;
   category: string;
