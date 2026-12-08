@@ -8,12 +8,14 @@ import { PreliminaryCalculation } from "@/widgets/loan-preliminary-calculation/P
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { LoanInfo } from "@/widgets/loan-info/LoanInfo";
+import type { CurrencyCode } from "@/entities/currency";
 
 const LoanApplicationPage = () => {
   const { t } = useTranslation();
   const [loanAmount, setLoanAmount] = useState(10000);
   const [months, setMonths] = useState(24);
   const [paymentType, setPaymentType] = useState("annuity");
+  const [currency, setCurrency] = useState<CurrencyCode>("USD");
   return (
     <Container className={styles.pageContainer}>
       <ProfileHeader />
@@ -23,7 +25,12 @@ const LoanApplicationPage = () => {
           <h2 className={styles.topupTitle}> {t("loanApplication.title")}</h2>
           <p className={styles.text}>{t("loanApplication.description")}</p>
         </Box>
-        <LoanAmount currency="USD" value={loanAmount} onChange={setLoanAmount} />
+        <LoanAmount
+          currency={currency}
+          value={loanAmount}
+          onChange={setLoanAmount}
+          onCurrencyChange={setCurrency}
+        />
         <Box className={styles.loanSettings}>
           <LoanTerm value={months} onChange={setMonths} />
           <LoanPaymentType value={paymentType} onChange={setPaymentType} />
@@ -32,7 +39,7 @@ const LoanApplicationPage = () => {
           loanAmount={loanAmount}
           months={months}
           paymentType={paymentType}
-          currency="USD"
+          currency={currency}
         />
         <LoanInfo />
       </Box>
