@@ -85,4 +85,7 @@ export const headerConfig: Record<
   "/topup": {
     titleKey: "topUp.title",
   },
+  "/loan": {
+    titleKey: "loanApplication.title",
+  },
 };
