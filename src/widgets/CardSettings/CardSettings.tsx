@@ -17,9 +17,14 @@ import {
 import { useTranslation } from "react-i18next";
 import Typography from "@mui/material/Typography";
 import type IMenuItem from "@/widgets/CardSettings/model/MenuItem.ts";
-import { useNavigate } from "react-router-dom";
+import { generatePath, useNavigate } from "react-router-dom";
+import { AppRoutes } from "@/shared/config/routes";
 
-const CardSettings = () => {
+interface CardSettingsProps {
+  cardId?: string;
+}
+
+const CardSettings = ({ cardId }: CardSettingsProps) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
 
@@ -29,7 +34,9 @@ const CardSettings = () => {
       primary: t("cardSettings.cardManagement.primary"),
       secondary: t("cardSettings.cardManagement.secondary"),
       onClick: () => {
-        navigate("/");
+        navigate(
+          cardId ? generatePath(`${AppRoutes.CARD}/card-management`, { cardId }) : "/"
+        );
       },
     },
     {
