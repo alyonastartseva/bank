@@ -50,13 +50,7 @@ export function Header() {
         </>
       ) : (
         <Box className={styles.desktopHeader}>
-          <Stack
-            direction="row"
-            spacing={2}
-            sx={{
-              alignItems: "center",
-            }}
-          >
+          <Stack direction="row" spacing={2} className={styles.stack} sx={{ alignItems: "center" }}>
             <IconButton onClick={() => navigate(-1)}>
               <ArrowBackIosOutlinedIcon />
             </IconButton>
