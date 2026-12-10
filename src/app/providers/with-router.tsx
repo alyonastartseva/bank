@@ -135,7 +135,6 @@ const router = createBrowserRouter([
         path: AppRoutes.TRANSACTION_HISTORY,
         element: <TransactionHistoryPage />,
       },
-      // { path: AppRoutes.TRANSACTION_DETAILS, element: <TransactionDetails /> },
       { path: AppRoutes.EDIT_PROFILE, element: <EditProfilePage /> },
       { path: AppRoutes.PROFILE, element: <ProfilePage /> },
       { path: AppRoutes.ADD_NEW_CARD, element: <AddNewCardPage /> },
