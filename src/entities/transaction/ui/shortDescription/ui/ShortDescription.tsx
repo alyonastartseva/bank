@@ -1,82 +1,61 @@
-import { Box, Stack, Typography } from "@mui/material";
-import {
-  formatDate,
-  formatTime,
-  formatCurrency,
-} from "../../../../../shared/lib/validation/formatters";
+import { Box, Typography } from "@mui/material";
 import { useTranslation } from "react-i18next";
-import {
-  statusStylesMap,
-  statusIconsMap,
-  statusCreditMap,
-} from "../../../lib/transactionDescriptionMaps";
-import { TransactionStatus } from "@/entities/transaction/model/transactionStatus";
-import { TransactionDirection } from "@/entities/transaction/model/transactionDirection";
+
+import type { TransactionDirection } from "@/entities/transaction/model/transactionDirection";
+import { statusCreditMap } from "@/entities/transaction/lib/transactionDescriptionMaps";
+import { formatCurrency } from "@/shared/lib/validation/formatters";
+
 import styles from "./ShortDescription.module.css";
 
 type ShortDescriptionProps = {
   icon: string;
   name: string;
-  createdAt: string;
-  status: TransactionStatus;
+  category: string;
   amount: number;
   currency: string;
-  category: string;
-  type: TransactionDirection;
+  direction?: TransactionDirection;
 };
 
 const ShortDescription = ({
   icon,
   name,
-  status,
-  createdAt,
-  amount,
   category,
-  type,
+  amount,
   currency,
+  direction,
 }: ShortDescriptionProps) => {
   const { t, i18n } = useTranslation();
-  const date = formatDate(createdAt, i18n.language);
-  const time = formatTime(createdAt, i18n.language);
+
   const formattedCurrency = formatCurrency(amount, currency, i18n.language);
-  const StatusIcon = statusIconsMap[status];
-  const StatusiconStyle = statusStylesMap[status];
+  const amountPrefix = direction ? statusCreditMap[direction] : "";
+  const displayName =
+    name || t("transactionDetails.fallbackName", { defaultValue: "Банковский перевод" });
+
   return (
-    <Stack className={styles.container} direction="row">
-      <Box className={styles.iconContainer}>
-        <Box
-          className={styles.brandLogo}
-          component="img"
-          alt="brand logo"
-          src={icon}
-        ></Box>
-      </Box>
-
-      <Stack direction="column">
-        <Typography className={styles.text}>
-          {t(`transactionItem.name.${name}`, { defaultValue: name })}
-        </Typography>
-        <Typography>{t(`transactionDetails.category.${category}`)}</Typography>
-        <Box className={styles.date}>
-          <Typography>{date}</Typography>
-          <Typography>{time}</Typography>
+    <Box component="section" className={styles.card}>
+      <Box className={styles.top}>
+        <Box className={styles.iconContainer}>
+          <Box
+            className={styles.brandLogo}
+            component="img"
+            alt="transaction"
+            src={icon}
+          />
         </Box>
-      </Stack>
 
-      <Box className={styles.statusContainer}>
-        <StatusIcon
-          className={`${styles.statusIcon} ${styles[StatusiconStyle]}`}
-        ></StatusIcon>
-        <Typography className={styles[statusStylesMap[status]]}>
-          {t(`transactionDetails.status.${status}`)}
-        </Typography>
+        <Box className={styles.textContainer}>
+          <Typography className={styles.name}>{displayName}</Typography>
+          <Typography className={styles.category}>
+            {t(`transactionDetails.category.${category}`, { defaultValue: category })}
+          </Typography>
+        </Box>
       </Box>
-      <Box className={styles.amountContainer}>
-        <Typography className={styles.amount}>
-          {statusCreditMap[type]} {formattedCurrency}
-        </Typography>
-      </Box>
-    </Stack>
+
+      <Typography className={styles.amount}>
+        {amountPrefix ? `${amountPrefix} ` : ""}
+        {formattedCurrency}
+      </Typography>
+    </Box>
   );
 };
 

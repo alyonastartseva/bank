@@ -2,7 +2,7 @@ import { TransactionDirection } from "@/entities/transaction/model/transactionDi
 import { TransactionStatus } from "@/entities/transaction/model/transactionStatus";
 import type { SvgIconProps } from "@mui/material";
 import type { ComponentType } from "react";
-import ExpandCircleDownIcon from "@mui/icons-material/ExpandCircleDown";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import ErrorIcon from "@mui/icons-material/Error";
 import ChangeCircleIcon from "@mui/icons-material/ChangeCircle";
 import HistoryToggleOffIcon from "@mui/icons-material/HistoryToggleOff";
@@ -11,11 +11,10 @@ export const statusStylesMap: Record<TransactionStatus, string> = {
   [TransactionStatus.COMPLETED]: "statusCompleted",
   [TransactionStatus.PENDING]: "statusPending",
   [TransactionStatus.FAILED]: "statusFailed",
-  [TransactionStatus.COMPENSATED]: "statusCompensaited",
+  [TransactionStatus.COMPENSATED]: "statusCompensated",
 };
-
 export const statusIconsMap: Record<TransactionStatus, ComponentType<SvgIconProps>> = {
-  [TransactionStatus.COMPLETED]: ExpandCircleDownIcon,
+  [TransactionStatus.COMPLETED]: CheckCircleIcon,
   [TransactionStatus.PENDING]: HistoryToggleOffIcon,
   [TransactionStatus.COMPENSATED]: ChangeCircleIcon,
   [TransactionStatus.FAILED]: ErrorIcon,

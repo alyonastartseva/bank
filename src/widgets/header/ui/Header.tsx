@@ -1,4 +1,4 @@
-import { useLocation, useNavigate } from "react-router-dom";
+import { matchPath, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useTheme } from "@mui/material/styles";
 import useMediaQuery from "@mui/material/useMediaQuery";
@@ -21,10 +21,12 @@ export function Header() {
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
   const path = location.pathname.replace(/\/$/, "");
-  const config = headerConfig[path] || {
-    titleKey: "common.title",
-    rightIcon: null,
-  };
+  const matchedConfig = Object.entries(headerConfig).find(([pattern]) =>
+    matchPath(pattern, path)
+  );
+
+  const config: { titleKey: string; rightIcon?: string; rightAction?: () => void } =
+    matchedConfig?.[1] || { titleKey: "common.title" };
 
   const handleRightClick = () => {
     config.rightAction?.();

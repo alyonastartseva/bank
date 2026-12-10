@@ -29,8 +29,7 @@ export const headerConfig: Record<
     rightIcon: historyIcon,
   },
   "/transaction-history/:id": {
-    titleKey: "transactionDetails.title",
-    rightIcon: historyIcon,
+    titleKey: "transactionDetails.pageTitle",
   },
   "/profile": {
     titleKey: "profile.title",

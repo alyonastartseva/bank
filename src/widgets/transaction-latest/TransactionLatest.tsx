@@ -3,7 +3,7 @@ import TransactionItem from "../../shared/ui/transactionItem/TransactionItem";
 import { useGetTransactionsQuery } from "@/entities/transaction/api/transaction.api";
 import { mapTransaction } from "@/entities/transaction/lib/mapTransaction";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+import { generatePath, useNavigate } from "react-router-dom";
 import { AppRoutes } from "../../shared/config/routes";
 import styles from "./TransactionLatest.module.css";
 
@@ -53,7 +53,11 @@ export const TransactionLatest = () => {
       <Box className={styles.transitionsContainer}>
         {transactions?.map((transaction) => (
           <TransactionItem
-            onClick={() => navigate("/transaction")}
+            onClick={() =>
+              navigate(
+                generatePath(AppRoutes.TRANSACTION_DETAILS, { id: transaction.id })
+              )
+            }
             key={transaction.id}
             icon={transaction.icon}
             name={transaction.name}

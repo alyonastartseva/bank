@@ -160,10 +160,16 @@
   },
   "transactionDetails": {
     "title": "Transaction Details",
+    "pageTitle": "View transaction",
+    "fallbackName": "Bank transfer",
+    "loadError": "Failed to load transaction",
+    "notFound": "Transaction not found",
+    "retry": "Retry",
     "status": {
-      "COMPLETED": "Success",
+      "COMPLETED": "Completed",
       "FAILED": "Declined",
-      "PENDING": "Pending"
+      "PENDING": "Pending",
+      "COMPENSATED": "Compensated"
     },
     "category": {
       "Entertainment": "Entertainment",
@@ -182,7 +188,18 @@
       "merchantLocation": "Merchant Location",
       "countryLabel": "Country",
       "transactionId": "Transaction id",
+      "description": "Description",
       "downloadReceipt": "Download receipt"
+    },
+    "actions": {
+      "repeat": "Repeat",
+      "downloadReceipt": "Download receipt",
+      "share": "Share",
+      "support": "Support",
+      "receiptDownloaded": "Receipt downloaded",
+      "linkCopied": "Link copied",
+      "shareError": "Failed to share",
+      "supportUnavailable": "Support is temporarily unavailable"
     }
   },
   "accounts": {

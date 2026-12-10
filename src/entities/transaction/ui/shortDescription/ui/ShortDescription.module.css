@@ -1,107 +1,117 @@
-.container {
-  flex-direction: column;
-  flex-wrap: wrap;
-  margin-top: 30px;
-  justify-content: space-between;
-  padding: 20px;
-  background-color: var(--color-item-bg);
+.card {
+  position: relative;
+  display: flex;
   align-items: center;
-  border-radius: 6px;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px 32px;
+  border-radius: 24px;
+  background-color: #0f203f;
+  color: #ffffff;
   overflow: hidden;
-  margin-left: 20px;
-  margin-right: 20px;
 }
 
-@media (min-width: 576px) {
-  .container {
-    margin-top: 30px;
-    justify-content: space-between;
-    padding: 20px;
-    background-color: var(--color-item-bg);
-    align-items: center;
-    border-radius: 3%;
-    overflow: hidden;
-    margin-left: 20px;
-    margin-right: 20px;
-  }
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+  background-size: 9px 9px;
+  opacity: 0.55;
+  pointer-events: none;
 }
 
-.text.text {
-  font-weight: 700;
-  font-size: 18px;
+.top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
 }
 
 .iconContainer {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background-color: var(--color-border);
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background-color: rgba(255, 255, 255, 0.08);
   flex-shrink: 0;
 }
 
 .brandLogo {
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   object-fit: contain;
-  filter: var(--icon-filter);
+  filter: brightness(0) invert(1);
 }
 
-.statusContainer {
-  margin-top: auto;
-}
-
-.entertainment {
-  background-color: var(--color-entertainment-bg);
-}
-
-.music {
-  background-color: var(--color-music-bg);
-}
-
-.transaction {
-  background-color: var(--color-transaction-bg);
-}
-
-.shopping {
-  background-color: var(--color-shop-bg);
-}
-
-.date {
+.textContainer {
   display: flex;
-  flex-direction: row;
-  gap: 5px;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
 }
 
-.statusContainer {
-  display: flex;
-  align-items: center;
-}
-
-.statusIcon.statusIcon {
-  font-size: 18px;
-}
-
-.statusCompleted {
-  color: rgba(31, 170, 71, 1);
-}
-
-.statusFailed {
-  color: rgba(225, 99, 100, 1);
-}
-
-.statusPending {
-  color: rgba(247, 159, 26, 1);
-}
-
-.amountContainer {
-  margin-bottom: auto;
-}
-
-.amount.amount {
-  margin-left: auto;
+.name {
+  font-size: 24px;
   font-weight: 700;
-  font-size: 18px;
+  line-height: 1.25;
+  color: #ffffff;
+  overflow-wrap: anywhere;
+}
+
+.category {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.amount {
+  position: relative;
+  z-index: 1;
+  font-size: 28px;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  .top {
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .iconContainer {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+  }
+
+  .brandLogo {
+    width: 22px;
+    height: 22px;
+  }
+
+  .name {
+    font-size: 18px;
+  }
+
+  .category {
+    font-size: 14px;
+  }
+
+  .amount {
+    margin-left: 66px;
+    font-size: 24px;
+  }
 }
