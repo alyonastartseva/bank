@@ -5,7 +5,6 @@ import SupportAgentIcon from "@mui/icons-material/SupportAgent";
 import { Box } from "@mui/material";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-
 import { statusCreditMap } from "@/entities/transaction/lib/transactionDescriptionMaps";
 import type { TransactionDetailsViewModel } from "@/entities/transaction/model/transactionViewModel";
 import { showToast } from "@/entities/slices/toastSlice";
@@ -95,7 +94,6 @@ const TransactionActions = ({ transaction }: TransactionActionsProps) => {
         if (error instanceof Error && error.name === "AbortError") {
           return;
         }
-        // При ошибке системного share переходим к копированию ссылки.
       }
     }
 
