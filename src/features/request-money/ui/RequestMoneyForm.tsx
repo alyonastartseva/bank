@@ -17,6 +17,7 @@ import { Box } from "@mui/material";
 import { useDebitMutation } from "@/entities/account/api/account-api";
 import { CurrencySelectModal } from "@/features/select-currency";
 import type { CurrencyCode } from "@/entities/currency";
+import { formatAmount, parseAmount } from "@/shared/ui/Input/masks";
 
 export interface RequestMoneyData {
   amount: string;
@@ -232,9 +233,9 @@ export const RequestMoneyForm = ({ initialData, onSucces }: RequestMoneyFormProp
           <input
             type="text"
             className={styles.amountValue}
-            value={amount}
-            onChange={(e) => setAmount(e.target.value)}
             placeholder="26.00.00"
+            value={formatAmount(amount)}
+            onChange={(e) => setAmount(parseAmount(formatAmount(e.target.value)))}
           />
         </div>
       </Box>
