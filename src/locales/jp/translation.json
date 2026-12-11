@@ -151,10 +151,16 @@
   },
   "transactionDetails": {
     "title": "取引の詳細",
+    "pageTitle": "取引を表示",
+    "fallbackName": "銀行振込",
+    "loadError": "取引を読み込めませんでした",
+    "notFound": "取引が見つかりません",
+    "retry": "再試行",
     "status": {
-      "COMPLETED": "成功",
+      "COMPLETED": "完了",
       "FAILED": "拒否",
-      "PENDING": "保留中"
+      "PENDING": "保留中",
+      "COMPENSATED": "補償済み"
     },
     "category": {
       "Entertainment": "エンターテインメント",
@@ -173,7 +179,18 @@
       "merchantLocation": "加盟店所在地",
       "countryLabel": "国",
       "transactionId": "取引ID",
+      "description": "説明",
       "downloadReceipt": "レシートをダウンロード"
+    },
+    "actions": {
+      "repeat": "繰り返す",
+      "downloadReceipt": "レシートをダウンロード",
+      "share": "共有",
+      "support": "サポート",
+      "receiptDownloaded": "レシートをダウンロードしました",
+      "linkCopied": "リンクをコピーしました",
+      "shareError": "共有に失敗しました",
+      "supportUnavailable": "サポートは一時的に利用できません"
     }
   },
   "accountsManagement": {
