@@ -1,7 +1,7 @@
 import TransactionItem from "@/shared/ui/transactionItem/TransactionItem.tsx";
 import style from "./TransactionList.module.css";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+import { generatePath, useNavigate } from "react-router-dom";
 
 import { useGetTransactionsQuery } from "@/entities/transaction/api/transaction.api";
 import { mapTransaction } from "@/entities/transaction/lib/mapTransaction";
@@ -93,6 +93,11 @@ const TransactionList = () => {
             name={transaction.name}
             category={transaction.category}
             price={transaction.price}
+            onClick={() =>
+              navigate(
+                generatePath(AppRoutes.TRANSACTION_DETAILS, { id: transaction.id })
+              )
+            }
           />
         )}
       />

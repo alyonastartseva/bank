@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+import { generatePath, useNavigate } from "react-router-dom";
 import { useMediaQuery, useTheme } from "@mui/material";
 
 import { useGetTransactionsQuery } from "@/entities/transaction/api/transaction.api";
@@ -82,7 +82,9 @@ export const RecentTransactions = ({ limit = 3 }: RecentTransactionsProps) => {
 
       {transactions.map((transaction) => (
         <TransactionItem
-          onClick={() => navigate(AppRoutes.TRANSACTION_DETAILS)}
+          onClick={() =>
+            navigate(generatePath(AppRoutes.TRANSACTION_DETAILS, { id: transaction.id }))
+          }
           key={transaction.id}
           icon={transaction.icon}
           name={transaction.name}
