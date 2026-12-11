@@ -88,5 +88,5 @@ export const formatDate = (value: string): string => {
  * Пример: "28 09 2000" -> "28092000"
  */
 export const parseDate = (formatted: string): string => {
-  return formatted.replace(/\s/g, "");
+  return formatted.replace(/\D/g, "");
 };
