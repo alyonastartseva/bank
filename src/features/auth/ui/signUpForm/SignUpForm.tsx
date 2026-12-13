@@ -1,7 +1,7 @@
 import type { User, UserBackEnd } from "@/shared/types/typesReducer.ts";
 import { Link } from "react-router-dom";
 import style from "./SignUpForm.module.css";
-import { emailRegex, nameRegex, phoneRegex } from "@/shared/lib/validation/rules.ts";
+import { emailRegex, nameRegex } from "@/shared/lib/validation/rules.ts";
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { EmailInput, PasswordInput, RequiredTextInput } from "@/shared/ui/Input/presets";
@@ -9,14 +9,12 @@ import {
   validatePassword,
   validateEmail,
   validateName,
-  validatePhone,
 } from "@/shared/ui/Input/validators";
 import VisibilityOffOutlinedIcon from "@mui/icons-material/VisibilityOffOutlined";
 import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
 import PersonOutlinedIcon from "@mui/icons-material/PersonOutlined";
-import PhoneOutlinedIcon from "@mui/icons-material/PhoneOutlined";
 
 interface SignUpFormProps {
   login: User;
@@ -32,11 +30,9 @@ const SignUpForm = ({ addLoginInfo, isLoading, onSubmit }: SignUpFormProps) => {
 
   // Общее состояние для всех полей
   const [formData, setFormData] = useState<UserBackEnd>({
-    id: "",
     fullName: "",
     email: "",
     password: "",
-    phoneNumber: "",
   });
 
   // Один обработчик для всех полей
@@ -55,7 +51,6 @@ const SignUpForm = ({ addLoginInfo, isLoading, onSubmit }: SignUpFormProps) => {
     // Проверка на пустые поля
     if (
       !formData.fullName ||
-      !formData.phoneNumber ||
       !formData.email ||
       !formData.password
     ) {
@@ -97,26 +92,6 @@ const SignUpForm = ({ addLoginInfo, isLoading, onSubmit }: SignUpFormProps) => {
           startAdornment={<PersonOutlinedIcon sx={iconSx} />}
           placeholder={t("addNewCard.cardholderNamePlaceholder")}
           validate={validateName}
-        />
-      </div>
-
-      <div className={style.field}>
-        <RequiredTextInput
-          id="phone"
-          name="phone"
-          value={formData.phoneNumber}
-          label={t("phoneNumber")}
-          disabled={isLoading}
-          required
-          pattern={phoneRegex.source}
-          maxLength={11}
-          onChange={(value) => {
-            const cleanValue = value.replace(/\D/g, "");
-            handleChange("phoneNumber", cleanValue);
-          }}
-          startAdornment={<PhoneOutlinedIcon sx={iconSx} />}
-          placeholder={t("88005553535")}
-          validate={validatePhone}
         />
       </div>
 
