@@ -91,37 +91,43 @@ export function Navigation({ variant = "default" }: NavigationProps) {
   const { signOut } = useAuth();
   const navItems = useNavItems();
   const logoutItem = useLogoutItem();
+
   return (
     <nav
-      className={`${styles.bottomNav} ${variant === "drawer" ? styles.drawerNav : ""}`}
-    >
-      <NfcIcon
-        sx={{
-          fontSize: 50,
-        }}
-        className={styles.logo}
-      />
-      <ul className={styles.navList}>
-        {navItems.map((item) => (
-          <li className={styles.navListItem} key={item.path}>
-            <NavigationLink item={item} />
-          </li>
-        ))}
-        {isDesktop && (
-          <li>
-            <button
-              className={`${styles.openAccountBtn} ${isOpenAccountActive ? styles.openAccountActive : ""}`}
-              onClick={() => navigate(AppRoutes.OPEN_ACCOUNT)}
-            >
-              <AddIcon sx={{ width: 28, height: 28 }} />
-              <span className={styles.label}>{t("openAccount.title")}</span>
-            </button>
-          </li>
-        )}
-      </ul>
-      {(isDesktop || variant === "drawer") && (
-        <NavigationLink item={logoutItem} onLogout={signOut} />
-      )}
-    </nav>
+  className={`${styles.bottomNav} ${variant === "drawer" ? styles.drawerNav : ""}`}
+>
+  {(isDesktop || variant === "drawer") && (
+    <NfcIcon
+      sx={{ fontSize: 50 }}
+      className={styles.logo}
+    />
+  )}
+
+  <ul className={styles.navList}>
+    {navItems.map((item) => (
+      <li className={styles.navListItem} key={item.path}>
+        <NavigationLink item={item} />
+      </li>
+    ))}
+
+    {isDesktop && (
+      <li>
+        <button
+          className={`${styles.openAccountBtn} ${
+            isOpenAccountActive ? styles.openAccountActive : ""
+          }`}
+          onClick={() => navigate(AppRoutes.OPEN_ACCOUNT)}
+        >
+          <AddIcon sx={{ width: 28, height: 28 }} />
+          <span className={styles.label}>{t("openAccount.title")}</span>
+        </button>
+      </li>
+    )}
+  </ul>
+
+  {(isDesktop || variant === "drawer") && (
+    <NavigationLink item={logoutItem} onLogout={signOut} />
+  )}
+</nav>
   );
 }

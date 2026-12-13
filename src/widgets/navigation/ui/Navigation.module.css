@@ -8,13 +8,16 @@
 
   @media screen and (max-width: 719px) {
     position: fixed;
-    padding: 8px 16px;
+    padding: 8px 8px;
     bottom: 0;
     left: 0;
     right: 0;
-    width: auto;
+    width: 100%;
+    height: 70px;
+    box-sizing: border-box;
+    background-color: var(--color-footer-bg);
     border-top: 1px solid var(--color-border);
-    z-index: 10;
+    z-index: 100;
   }
 }
 
@@ -32,11 +35,29 @@
   list-style: none;
   gap: 8px;
   height: 100%;
+  margin: 0;
+  padding: 0;
 
   @media screen and (max-width: 719px) {
-    flex-direction: row;
-    justify-content: space-around;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     align-items: center;
+    justify-content: initial;
+    gap: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.navListItem {
+  min-width: 0;
+  list-style: none;
+
+  @media screen and (max-width: 719px) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
   }
 }
 
@@ -52,14 +73,25 @@
 
   @media screen and (max-width: 719px) {
     flex-direction: column;
+    justify-content: center;
+    align-items: center;
     gap: 4px;
+    width: 100%;
+    min-width: 0;
     padding: 0;
+    text-align: center;
   }
 }
 
 .icon {
   width: 28px;
   height: 28px;
+  flex-shrink: 0;
+
+  @media screen and (max-width: 719px) {
+    width: 24px;
+    height: 24px;
+  }
 }
 
 .active {
@@ -67,7 +99,7 @@
   background-color: rgba(155, 178, 212, 0.2);
 
   @media screen and (max-width: 719px) {
-    background-color: inherit;
+    background-color: transparent;
   }
 }
 
@@ -76,9 +108,13 @@
   font-weight: 500;
 
   @media screen and (max-width: 719px) {
-    font-size: 11px;
+    font-size: 10px;
+    line-height: 1.2;
+    text-align: center;
+    overflow-wrap: anywhere;
   }
 }
+
 .drawerNav {
   position: static;
   width: 250px;
@@ -94,10 +130,17 @@
 }
 
 .drawerNav .navList {
+  display: flex;
   flex-direction: column;
   justify-content: flex-start;
   align-items: stretch;
   gap: 8px;
+  height: 100%;
+}
+
+.drawerNav .navListItem {
+  display: list-item;
+  width: auto;
 }
 
 .drawerNav .navItem {
@@ -105,6 +148,7 @@
   align-items: center;
   gap: 15px;
   padding: 10px;
+  width: auto;
 }
 
 .drawerNav .label {
@@ -145,5 +189,61 @@
 
 .openAccountActive {
   color: var(--color-primary);
+  background-color: rgba(155, 178, 212, 0.2);
+}
+
+/* Restore drawer navigation layout */
+
+.drawerNav {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 250px;
+  height: 100%;
+  padding: 30px 16px;
+  box-sizing: border-box;
+  gap: 30px;
+}
+
+.drawerNav .logo {
+  display: block;
+  align-self: flex-start;
+  flex-shrink: 0;
+}
+
+.drawerNav .navList {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.drawerNav .navListItem {
+  display: list-item;
+  width: auto;
+}
+
+.drawerNav .navItem {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  padding: 10px;
+  gap: 15px;
+  text-align: left;
+}
+
+.drawerNav .label {
+  font-size: 16px;
+  text-align: left;
+}
+
+.drawerNav .active {
   background-color: rgba(155, 178, 212, 0.2);
 }
