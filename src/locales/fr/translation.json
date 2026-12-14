@@ -8,6 +8,19 @@
   "iAmNewUser": "Je suis un nouvel utilisateur.",
   "alreadyHaveAccount": "Déjà un compte ?",
   "greetings": "Bienvenue à nouveau",
+  "auth": {
+    "signingIn": "Connexion...",
+    "errors": {
+      "invalidCredentials": "E-mail ou mot de passe incorrect.",
+      "badRequest": "Veuillez vérifier les données saisies.",
+      "forbidden": "L'accès au compte est refusé.",
+      "rateLimited": "Trop de tentatives de connexion. Veuillez réessayer plus tard.",
+      "serverError": "Le service est temporairement indisponible. Veuillez réessayer plus tard.",
+      "network": "Impossible de se connecter au serveur.",
+      "timeout": "Délai de réponse du serveur dépassé.",
+      "unknown": "Impossible de se connecter. Veuillez réessayer plus tard."
+    }
+  },
   "profile": {
     "title": "Profil",
     "menu": {
@@ -734,6 +747,114 @@
       "consumerCredit": "Crédit à la consommation",
       "annualRate": "Taux annuel",
       "paymentDate": "jusqu’au 12.10.2027"
+    }
+  },
+  "savingsAccount": "Compte épargne",
+  "savingsAccountPage": {
+    "back": "Retour",
+    "title": "Compte épargne",
+    "description": "Épargnez et gagnez des intérêts. Vous choisissez la durée et le montant du versement.",
+    "tabs": {
+      "label": "Sections du compte",
+      "overview": "Aperçu",
+      "topUp": "Recharger",
+      "terms": "Conditions"
+    },
+    "account": {
+      "title": "Compte épargne",
+      "number": "•••• 4721",
+      "balance": "5 420,00 USD",
+      "rateLabel": "Taux d’intérêt",
+      "rate": "jusqu’à 6,5% par an",
+      "termLabel": "Durée",
+      "term": "illimitée",
+      "more": "Détails"
+    },
+    "chart": {
+      "title": "Évolution de l’épargne",
+      "periodLabel": "Période",
+      "sixMonths": "6 derniers mois",
+      "year": "Dernière année",
+      "months": {
+        "apr": "Avr",
+        "may": "Mai",
+        "jun": "Juin",
+        "jul": "Juil",
+        "aug": "Août",
+        "sep": "Sept",
+        "oct": "Oct",
+        "nov": "Nov",
+        "dec": "Déc",
+        "jan": "Jan",
+        "feb": "Fév",
+        "mar": "Mars"
+      }
+    },
+    "details": {
+      "title": "Détails du compte",
+      "accountNumber": "Numéro de compte",
+      "currency": "Devise",
+      "rate": "Taux d’intérêt",
+      "openingDate": "Date d’ouverture",
+      "status": "Statut",
+      "active": "Actif",
+      "copy": "Copier le numéro"
+    },
+    "operations": {
+      "title": "Opérations récentes",
+      "all": "Toutes",
+      "topUp": "Versement",
+      "interest": "Intérêts",
+      "transfer": "Virement vers le compte courant"
+    },
+    "actions": {
+      "topUp": "Recharger le compte"
+    },
+    "topUpMessage": "Choisissez un moyen pratique de recharger votre compte épargne.",
+    "termsMessage": "Taux jusqu’à 6,5% par an. Durée de conservation illimitée.",
+    "backToOverview": "Retour à l’aperçu"
+  },
+  "savingsTopUp": {
+    "nav": "Mes comptes",
+    "back": "Retour",
+    "title": "Recharger le compte épargne",
+    "description": "Choisissez une méthode de recharge et indiquez le montant. Les fonds sont crédités instantanément ou en quelques minutes.",
+    "account": {
+      "title": "Compte épargne",
+      "number": "•••• 4721",
+      "balance": "5 420,00 USD",
+      "rateLabel": "Taux d’intérêt",
+      "rate": "jusqu’à 6,5 % par an"
+    },
+    "methods": {
+      "title": "Choisir une méthode de recharge",
+      "items": {
+        "card": "Depuis une carte/compte",
+        "account": "Par numéro de compte",
+        "sbp": "Via SBP",
+        "cash": "En espèces à la banque"
+      }
+    },
+    "amount": {
+      "title": "Montant de la recharge",
+      "hint": "Montant minimum — 100 USD"
+    },
+    "source": {
+      "title": "Choisir la source",
+      "card": "Carte bancaire",
+      "number": "•••• 1234",
+      "add": "Ajouter une nouvelle carte"
+    },
+    "submit": "Recharger",
+    "info": {
+      "secure": {
+        "title": "Recharge sécurisée",
+        "text": "Toutes les opérations sont protégées par des technologies modernes de chiffrement."
+      },
+      "fast": {
+        "title": "Crédit instantané",
+        "text": "La recharge est effectuée en quelques minutes après confirmation de l’opération."
+      }
     }
   },
   "cardScanner": {
