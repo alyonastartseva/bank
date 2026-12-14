@@ -302,6 +302,18 @@
     "transferMoney": "Transfer money",
     "requestError": "Failed to send data"
   },
+  "cardScanner": {
+    "title": "Scan Card",
+    "description": "Place your card in front of the camera so that the card number is clearly visible.",
+    "cameraError": "Unable to access the camera. Please check camera permissions.",
+    "cameraNotReady": "The camera is not ready yet. Please try again in a moment.",
+    "scanNotRecognized": "Unable to recognize the card number. Try adjusting the card position and scanning again.",
+    "scanError": "An error occurred while scanning the card.",
+    "loading": "Recognizing card number...",
+    "cancel": "Cancel",
+    "scan": "Scan",
+    "scanning": "Scanning..."
+  },
   "bankTransfer": {
     "title": "To Account",
     "subtitle": "By details",
@@ -920,17 +932,5 @@
         "text": "The top-up is completed within a few minutes after the operation is confirmed."
       }
     }
-  },
-  "cardScanner": {
-    "title": "Scan Card",
-    "description": "Place your card in front of the camera so that the card number is clearly visible.",
-    "cameraError": "Unable to access the camera. Please check camera permissions.",
-    "cameraNotReady": "The camera is not ready yet. Please try again in a moment.",
-    "scanNotRecognized": "Unable to recognize the card number. Try adjusting the card position and scanning again.",
-    "scanError": "An error occurred while scanning the card.",
-    "loading": "Recognizing card number...",
-    "cancel": "Cancel",
-    "scan": "Scan",
-    "scanning": "Scanning..."
   }
 }
