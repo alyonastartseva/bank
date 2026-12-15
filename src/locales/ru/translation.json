@@ -196,7 +196,8 @@
     }
   },
   "myCards": {
-    "title": "Мои карты"
+    "title": "Мои карты",
+    "openCardDetails": "Открыть детали карты"
   },
   "openAccount": {
     "title": "Открыть счет"

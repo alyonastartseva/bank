@@ -9,10 +9,15 @@ import styles from "./TransactionLatest.module.css";
 
 const TRANSACTION_LIMIT = 5;
 
-export const TransactionLatest = () => {
+interface TransactionLatestProps {
+  accountId: string;
+}
+
+export const TransactionLatest = ({ accountId }: TransactionLatestProps) => {
   const { data, isLoading, isError } = useGetTransactionsQuery({
     page: 0,
     size: TRANSACTION_LIMIT,
+    accountId: accountId,
   });
   const { t } = useTranslation();
   const transactions = data?.content.map(mapTransaction);

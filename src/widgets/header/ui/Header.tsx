@@ -1,4 +1,4 @@
-import { useLocation, useNavigate } from "react-router-dom";
+import { matchPath, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useTheme } from "@mui/material/styles";
 import useMediaQuery from "@mui/material/useMediaQuery";
@@ -13,6 +13,12 @@ import { headerConfig } from "./constants.ts";
 import ArrowBackIosOutlinedIcon from "@mui/icons-material/ArrowBackIosOutlined";
 import { Stack } from "@mui/material";
 
+interface HeaderRouteConfig {
+  titleKey: string;
+  rightIcon?: string | null;
+  rightAction?: () => void;
+}
+
 export function Header() {
   const location = useLocation();
   const navigate = useNavigate();
@@ -21,7 +27,9 @@ export function Header() {
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
   const path = location.pathname.replace(/\/$/, "");
-  const config = headerConfig[path] || {
+  const config: HeaderRouteConfig = Object.entries(headerConfig).find(([pattern]) =>
+    matchPath({ path: pattern, end: true }, path)
+  )?.[1] ?? {
     titleKey: "common.title",
     rightIcon: null,
   };

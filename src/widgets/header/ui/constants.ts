@@ -20,6 +20,12 @@ export const headerConfig: Record<
   "/my-cards": {
     titleKey: "myCards.title",
   },
+  "/card/:cardId": {
+    titleKey: "infoCard.title",
+  },
+  "/card/:cardId/card-management": {
+    titleKey: "cardSettings.cardManagement.primary",
+  },
   "/settings": {
     titleKey: "settings.title",
     rightIcon: logoutIcon,
