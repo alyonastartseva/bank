@@ -22,9 +22,12 @@ export function Header() {
 
   const path = location.pathname.replace(/\/$/, "");
   const matchedConfig = Object.entries(headerConfig).find(([pattern]) =>
-    matchPath(pattern, path)
+    matchPath({ path: pattern, end: true }, path)
   );
-  const config: HeaderConfig = matchedConfig?.[1] ?? { titleKey: "common.title" };
+  const config: HeaderConfig = matchedConfig?.[1] ?? {
+    titleKey: "common.title",
+    rightIcon: null,
+  };
 
   const handleRightClick = () => {
     config.rightAction?.();

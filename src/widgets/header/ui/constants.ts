@@ -7,7 +7,7 @@ import closeIcon from "@/shared/icons/close.svg";
 
 export type HeaderConfig = {
   titleKey: string;
-  rightIcon?: string;
+  rightIcon?: string | null;
   rightAction?: () => void;
 };
 
