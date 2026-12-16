@@ -134,7 +134,13 @@
 .chart :global(.MuiChartsGrid-line) {
   stroke: var(--color-chart-grid);
 }
+[data-theme="dark"] .select :global(.MuiSelect-select) {
+  color: var(--color-text-primary) !important;
+}
 
+[data-theme="dark"] .select :global(.MuiOutlinedInput-notchedOutline) {
+  border-color: var(--color-border-primary) !important;
+}
 /* Small mobile */
 
 @media (max-width: 375px) {
