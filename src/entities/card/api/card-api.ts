@@ -65,12 +65,25 @@ export const cardApi = baseApi.injectEndpoints({
         { type: "Card", id: cardId },
       ],
     }),
-  }),
-});
+
+
+    unblockCard: build.mutation<Card, string>({
+      query: (cardId) => ({
+        url: API_ENDPOINTS.CARD.UNBLOCK(cardId),
+        method: "POST",
+      }),
+      invalidatesTags: (_, __, cardId) => [
+        { type: "Card", id: "LIST" },
+        { type: "Card", id: cardId },
+      ],
+    }),
+  }), 
+}); 
 
 export const {
   useGetMyCardsQuery,
   useIssueCardMutation,
   useGetCardByIdQuery,
   useCloseCardMutation,
+  useUnblockCardMutation, 
 } = cardApi;
