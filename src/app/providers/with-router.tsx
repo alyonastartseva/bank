@@ -28,6 +28,7 @@ import LanguagePage from "@/pages/language/LanguagePage";
 import ChangePasswordPage from "@/pages/change-password/ChangePasswordPage";
 import TermsPage from "@/pages/terms/ui/TermsPage.tsx";
 import TopUpPage from "@/pages/top-up/TopUpPage";
+import SavingsAccountTopUpPage from "@/pages/savings-account-top-up/SavingsAccountTopUpPage";
 
 import TransactionDetails from "@/pages/transactionDetails/ui/TransactionDetails";
 import AccountsManagementPage from "@/pages/accounts-management/AccountsManagementPage";
@@ -42,10 +43,12 @@ import OpenAccountPage from "@/pages/open-account/OpenAccountPage";
 import PassportDataPage from "@/pages/passportData/PassportDataPage";
 import AccountOpeningSuccessPage from "@/pages/account-opening-success/AccountOpeningSuccessPage";
 import CardPage from "@/pages/card/CardPage.tsx";
+import CardDetailsPage from "@/pages/card/CardDetailsPage.tsx";
 import CardManagementPage from "@/pages/card-management/CardManagementPage.tsx";
 import InternalTransferPage from "@/pages/internal-transfer/InternalTransferPage.tsx";
 import SavingAccountInterestPage from "@/pages/savings-account-interest";
 import TermsSavingsPage from "@/pages/terms-savings-account/ui/TermsSavingsPage";
+import SavingsAccountPage from "@/pages/savings-account/SavingsAccountPage";
 
 const router = createBrowserRouter([
   // ========== ПУБЛИЧНЫЕ РОУТЫ (без layout) ==========
@@ -75,17 +78,24 @@ const router = createBrowserRouter([
       { path: AppRoutes.HOME, element: <HomePage /> },
       { path: AppRoutes.STATISTICS, element: <StatisticsPage /> },
       { path: AppRoutes.MY_CARDS, element: <MyCardsPage /> },
+      {
+        path: AppRoutes.TOP_UP_SAVINGS_ACCOUNT,
+        element: <SavingsAccountTopUpPage />,
+      },
       { path: AppRoutes.ACCOUNTS, element: <AccountsPage /> },
       { path: AppRoutes.SETTINGS, element: <SettingsPage /> },
       { path: AppRoutes.OPEN_CURRENT_ACCOUNT, element: <OpenCurrentAccountPage /> },
       { path: AppRoutes.INTERNAL_TRANSFER, element: <InternalTransferPage /> },
       { path: AppRoutes.OPEN_ACCOUNT, element: <OpenAccountPage /> },
       { path: AppRoutes.ACCOUNT_OPENING_SUCCESS, element: <AccountOpeningSuccessPage /> },
-      { path: AppRoutes.SAVING_ACCOUNT_INTEREST, element: <SavingAccountInterestPage />},
+      { path: AppRoutes.SAVING_ACCOUNT_INTEREST, element: <SavingAccountInterestPage /> },
       {
         path: AppRoutes.CARD,
         element: <CardPage />,
-        children: [{ path: "card-management", element: <CardManagementPage /> }],
+        children: [
+          { index: true, element: <CardDetailsPage /> },
+          { path: "card-management", element: <CardManagementPage /> },
+        ],
       },
     ],
   },
@@ -113,6 +123,7 @@ const router = createBrowserRouter([
       { path: AppRoutes.LOAN_APPLICATION, element: <LoanApplicationPage /> },
       { path: AppRoutes.TRANSACTION_DETAILS, element: <TransactionDetails /> },
       { path: AppRoutes.SAVING_ACCOUNT_TERMS, element: <TermsSavingsPage /> },
+      { path: AppRoutes.SAVINGS_ACCOUNT, element: <SavingsAccountPage /> },
     ],
   },
 

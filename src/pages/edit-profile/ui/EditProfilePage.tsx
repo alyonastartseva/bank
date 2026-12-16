@@ -1,3 +1,5 @@
+import { skipToken } from "@reduxjs/toolkit/query";
+import { useAppSelector } from "@/shared/hooks/hooksReducer";
 import { CircularProgress, Button, Alert } from "@mui/material";
 import AccountCircleOutlinedIcon from "@mui/icons-material/AccountCircleOutlined";
 import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
@@ -21,26 +23,33 @@ import {
   validateRequired,
 } from "@/shared/ui/Input/validators";
 
-const MOCK_USER_ID = 1;
-
 const mockUser = {
   avatar: "https://i.pravatar.cc/70?u=1",
   phone: "+79017126633",
-  birthDate: "28 Сентября 2000",
+  birthDate: "28 September 2000",
   joinedDate: "28 Jan 2021",
 };
 
 const EditProfilePage = () => {
   const { t } = useTranslation();
 
-  const { data: user, isLoading: isUserLoading } = useGetUserQuery(MOCK_USER_ID);
+  const currentUserId = useAppSelector((state) => state.bank.user.id);
+
+  const userId =
+    typeof currentUserId === "number" &&
+    Number.isSafeInteger(currentUserId) &&
+    currentUserId > 0
+      ? currentUserId
+      : undefined;
+
+  const { data: user, isLoading: isUserLoading } = useGetUserQuery(userId ?? skipToken);
 
   // KYC хуки
   const {
     data: kycStatus,
     refetch: refetchKycStatus,
     error: kycError,
-  } = useGetKycStatusQuery(MOCK_USER_ID);
+  } = useGetKycStatusQuery(userId ?? skipToken);
   const [startKyc, { isLoading: isStarting }] = useStartKycMutation();
   const [uploadDocument, { isLoading: isUploading }] = useUploadDocumentMutation();
 
@@ -49,15 +58,13 @@ const EditProfilePage = () => {
     utility_bill: null,
     selfie: null,
   });
-  const [isEditing, setIsEditing] = useState(false);
+
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
     phone: "",
     birthDate: "",
   });
-
-  const [isSubmitted, setIsSubmitted] = useState(false);
 
   useEffect(() => {
     if (user) {
@@ -83,21 +90,6 @@ const EditProfilePage = () => {
   const validateEmailField = withRequired(validateEmail);
   const validatePhoneField = withRequired(validatePhone);
 
-  const handleSave = () => {
-    setIsSubmitted(true);
-
-    const nameResult = validateFullName(formData.fullName);
-    const emailResult = validateEmailField(formData.email);
-    const phoneResult = validatePhoneField(formData.phone);
-
-    if (!emailResult.isValid || !phoneResult.isValid || !nameResult.isValid) {
-      return;
-    }
-
-    setIsEditing(false);
-    setIsSubmitted(false);
-  };
-
   const handleChange = (field: string) => (value: string) => {
     setFormData((prev) => ({
       ...prev,
@@ -105,23 +97,11 @@ const EditProfilePage = () => {
     }));
   };
 
-  const handleCancel = () => {
-    if (user) {
-      setFormData({
-        fullName: user.fullName,
-        email: user.email,
-        phone: mockUser.phone,
-        birthDate: mockUser.birthDate,
-      });
-    }
-
-    setIsSubmitted(false);
-    setIsEditing(false);
-  };
-
   const handleStartKyc = async () => {
+    if (userId === undefined) return;
+
     try {
-      await startKyc(MOCK_USER_ID).unwrap();
+      await startKyc(userId).unwrap();
       refetchKycStatus();
     } catch (err) {
       console.error("Ошибка при старте KYC:", err);
@@ -129,9 +109,10 @@ const EditProfilePage = () => {
   };
 
   const handleFileUpload = async (type: string, file: File | null) => {
-    if (!file) return;
+    if (!file || userId === undefined) return;
+
     try {
-      await uploadDocument({ userId: MOCK_USER_ID, type, file }).unwrap();
+      await uploadDocument({ userId, type, file }).unwrap();
       refetchKycStatus();
       alert(`Документ ${type} успешно загружен`);
     } catch (err) {
@@ -182,18 +163,13 @@ const EditProfilePage = () => {
               <div className={styles.fieldGroup}>
                 <span className={styles.fieldLabel}>{t("editProfile.fullName")}</span>
                 <div className={styles.field}>
-                  <AccountCircleOutlinedIcon
-                    className={`${!isEditing ? styles.fieldIcon : styles.editIcon}`}
-                  />
+                  <AccountCircleOutlinedIcon className={styles.editIcon} />
                   <InputField
                     value={formData.fullName}
                     onChange={handleChange("fullName")}
-                    readOnly={!isEditing}
-                    validate={isEditing ? validateFullName : undefined}
-                    error={isSubmitted && !validateFullName(formData.fullName).isValid}
-                    helperText={
-                      isSubmitted ? validateFullName(formData.fullName).errorText : ""
-                    }
+                    validate={validateName}
+                    error={!validateFullName(formData.fullName).isValid}
+                    helperText={validateFullName(formData.fullName).errorText}
                     sx={{ width: "100%" }}
                   />
                 </div>
@@ -203,18 +179,13 @@ const EditProfilePage = () => {
               <div className={styles.fieldGroup}>
                 <span className={styles.fieldLabel}>{t("editProfile.email")}</span>
                 <div className={styles.field}>
-                  <EmailOutlinedIcon
-                    className={`${!isEditing ? styles.fieldIcon : styles.editIcon}`}
-                  />
+                  <EmailOutlinedIcon className={styles.editIcon} />
                   <InputField
                     value={formData.email}
                     onChange={handleChange("email")}
-                    readOnly={!isEditing}
-                    validate={isEditing ? validateEmailField : undefined}
-                    error={isSubmitted && !validateEmailField(formData.email).isValid}
-                    helperText={
-                      isSubmitted ? validateEmailField(formData.email).errorText : ""
-                    }
+                    validate={validateEmail}
+                    error={!validateEmailField(formData.email).isValid}
+                    helperText={validateEmailField(formData.email).errorText}
                     sx={{ width: "100%" }}
                   />
                 </div>
@@ -224,18 +195,13 @@ const EditProfilePage = () => {
               <div className={styles.fieldGroup}>
                 <span className={styles.fieldLabel}>{t("editProfile.phone")}</span>
                 <div className={styles.field}>
-                  <PhoneIcon
-                    className={`${!isEditing ? styles.fieldIcon : styles.editIcon}`}
-                  />
+                  <PhoneIcon className={styles.editIcon} />
                   <InputField
                     value={formData.phone}
                     onChange={handleChange("phone")}
-                    readOnly={!isEditing}
-                    validate={isEditing ? validatePhoneField : undefined}
-                    error={isSubmitted && !validatePhoneField(formData.phone).isValid}
-                    helperText={
-                      isSubmitted ? validatePhoneField(formData.phone).errorText : ""
-                    }
+                    validate={validatePhone}
+                    error={!validatePhoneField(formData.phone).isValid}
+                    helperText={validatePhoneField(formData.phone).errorText}
                     sx={{ width: "100%" }}
                   />
                 </div>
@@ -245,13 +211,10 @@ const EditProfilePage = () => {
               <div className={styles.fieldGroup}>
                 <span className={styles.fieldLabel}>{t("editProfile.birthDate")}</span>
                 <div className={`${styles.field} ${styles.fieldDate}`}>
-                  <EventIcon
-                    className={`${!isEditing ? styles.fieldIcon : styles.editIcon}`}
-                  />
+                  <EventIcon className={styles.editIcon} />
                   <DateSelect
                     value={formData.birthDate}
                     onChange={handleChange("birthDate")}
-                    readOnly={!isEditing}
                   />
                 </div>
               </div>
@@ -343,22 +306,6 @@ const EditProfilePage = () => {
             </div>
           </div>
         </div>
-      </div>
-      <div className={styles.desktopButtons}>
-        {!isEditing ? (
-          <Button variant="contained" onClick={() => setIsEditing(true)}>
-            {t("editProfile.edit")}
-          </Button>
-        ) : (
-          <>
-            <Button variant="outlined" onClick={handleCancel}>
-              {t("editProfile.cancel")}
-            </Button>
-            <Button variant="contained" onClick={handleSave}>
-              {t("editProfile.saveChanges")}
-            </Button>
-          </>
-        )}
       </div>
     </div>
   );

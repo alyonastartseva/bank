@@ -28,7 +28,6 @@ export interface BalanceResponse {
 }
 
 export interface GetMyAccountsQueryParams {
-  userId?: number;
   page?: number;
   size?: number;
   sort?: string[];

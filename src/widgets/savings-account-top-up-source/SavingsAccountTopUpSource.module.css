@@ -1,0 +1,67 @@
+.source {
+  margin-top: 24px;
+  padding: 12px 13px;
+  border: 1px solid var(--top-up-border);
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--top-up-surface-strong), var(--top-up-surface));
+}
+.source h2 {
+  margin: 0 0 9px;
+  font-size: var(--font-sm);
+}
+.sourceSelect {
+  display: grid;
+  grid-template-columns: 36px 1fr 20px;
+  align-items: center;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--top-up-border);
+  border-radius: var(--radius-xs);
+  background: var(--top-up-surface-strong);
+  color: var(--color-text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+.sourceIcon {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-primary) 25%, var(--top-up-surface));
+}
+.sourceSelect b,
+.sourceSelect small {
+  display: block;
+}
+.sourceSelect b {
+  font-size: var(--font-xs);
+}
+.sourceSelect small {
+  margin-top: 2px;
+  color: var(--top-up-muted);
+  font-size: var(--font-xs);
+}
+.sourceArrow {
+  justify-self: center;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-right: 1px solid var(--top-up-muted);
+  border-bottom: 1px solid var(--top-up-muted);
+  transform: rotate(45deg);
+}
+.addCard {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 9px;
+  border: 0;
+  background: transparent;
+  color: var(--color-primary);
+  font-size: var(--font-xs);
+  cursor: pointer;
+}
+.addCard svg {
+  font-size: var(--font-md);
+}

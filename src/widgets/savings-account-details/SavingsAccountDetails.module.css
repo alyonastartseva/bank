@@ -1,0 +1,85 @@
+.card {
+  min-width: 0;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+}
+
+.card h2 {
+  margin: 0;
+  font-size: var(--font-md);
+}
+
+.detail {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 0;
+  border-top: 1px solid var(--color-border-primary);
+}
+
+.detail:first-of-type {
+  margin-top: 4px;
+}
+
+.detail span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--color-text-secondary);
+  font-size: var(--font-sm);
+}
+
+.detail span svg {
+  width: 28px;
+  height: 28px;
+  padding: 6px;
+  border-radius: var(--radius-xs);
+  background: var(--color-bg-hover);
+  font-size: var(--font-sm);
+}
+
+.detail b {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--font-sm);
+}
+
+.copyButton {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.copyButton img {
+  width: 18px;
+  height: 18px;
+  filter: var(--icon-filter);
+}
+
+.success {
+  color: var(--color-success);
+}
+
+.statusDot {
+  display: inline-block !important;
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  margin: 0;
+  border-radius: 50%;
+  background: var(--color-success);
+}

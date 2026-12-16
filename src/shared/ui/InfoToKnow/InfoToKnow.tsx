@@ -24,7 +24,7 @@ const InfoToKnow = ({ title, description, variantBadge, Icon, variantButton, but
         <Icon className={styles.infoIcon} />
       </Badge>
 
-      <Stack spacing="4px" className={styles.textBlock} >
+      <Stack spacing="4px" className={styles.textBlock}>
         <Typography className={styles.infoTitle}>{title}</Typography>
         <Typography className={styles.infoDescription}>{description}</Typography>
         {variantButton === "BTN" &&

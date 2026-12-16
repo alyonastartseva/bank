@@ -86,6 +86,7 @@
 }
 
 .summaryStack {
+  align-items: center;
   flex-grow: 1 !important;
 }
 
@@ -101,6 +102,7 @@
 }
 
 .textBlock {
+  align-items: flex-start;
   width: 100%;
 }
 

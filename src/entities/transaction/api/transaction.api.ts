@@ -6,6 +6,10 @@ import type {
   TransactionFilters,
 } from "../model/transaction.types";
 import { API_ENDPOINTS } from "@/shared/config/endpoints";
+import type {
+  CashFlowParams,
+  CashFlowResponse
+} from "@/entities/transaction/model/transactionCashFlow.types.ts";
 
 export const transactionApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
@@ -43,7 +47,7 @@ export const transactionApi = baseApi.injectEndpoints({
         body,
         headers: { "Idempotency-Key": body.idempotencyKey },
       }),
-      invalidatesTags: [{ type: "Transaction", id: "LIST" }],
+      invalidatesTags: [{ type: "Transaction", id: "LIST" }, { type: "CashFlow", id: "LIST" }],
     }),
 
     updateTransaction: builder.mutation<
@@ -60,6 +64,14 @@ export const transactionApi = baseApi.injectEndpoints({
         { type: "Transaction", id: "LIST" },
       ],
     }),
+    getCashFlow: builder.query<CashFlowResponse, CashFlowParams>({
+      query: ({accountId, currency, from, to, interval, timezone}) => ({
+        url: API_ENDPOINTS.TRANSACTIONS.GET_ANALYTICS,
+        method: "GET",
+        params: {accountId, currency, from, to, interval, timezone},
+      }),
+      providesTags: [{ type: "CashFlow", id: "LIST" }],
+    })
   }),
   overrideExisting: false,
 });
@@ -69,4 +81,5 @@ export const {
   useGetTransactionByIdQuery,
   useCreateTransactionMutation,
   useUpdateTransactionMutation,
+  useGetCashFlowQuery,
 } = transactionApi;

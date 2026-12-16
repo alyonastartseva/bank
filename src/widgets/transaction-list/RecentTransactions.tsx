@@ -11,9 +11,10 @@ import styles from "./RecentTransactions.module.css";
 
 interface RecentTransactionsProps {
   limit?: number;
+  accountId: string;
 }
 
-export const RecentTransactions = ({ limit = 3 }: RecentTransactionsProps) => {
+export const RecentTransactions = ({ limit = 3, accountId }: RecentTransactionsProps) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
 
@@ -28,6 +29,7 @@ export const RecentTransactions = ({ limit = 3 }: RecentTransactionsProps) => {
   } = useGetTransactionsQuery({
     page: 0,
     size: limit,
+    accountId: accountId,
   });
 
   if (isLoading) {

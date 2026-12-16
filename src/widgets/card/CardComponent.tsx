@@ -61,7 +61,10 @@ const CardComponent = ({
           <Box>
             <Typography className={styles.detailLabel}>CVV</Typography>
             <Typography
-              onClick={toggleCvvVisibility}
+              onClick={(event) => {
+                event.preventDefault();
+                toggleCvvVisibility();
+              }}
               className={classNames(styles.detailValue, styles.cvv)}
             >
               {showCvv || cvvVisibility ? card.cvv : "***"}

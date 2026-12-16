@@ -1,0 +1,113 @@
+.page {
+  --top-up-surface: color-mix(in srgb, var(--color-primary) 7%, var(--color-bg-secondary));
+  --top-up-surface-strong: color-mix(in srgb, var(--color-primary) 13%, var(--color-bg-secondary));
+  --top-up-border: color-mix(in srgb, var(--color-primary) 20%, var(--color-border-primary));
+  --top-up-muted: var(--color-text-secondary);
+  --top-up-icon-account: var(--font-lg);
+  --top-up-icon-method: var(--font-md);
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 10px 12px;
+  overflow-x: clip;
+  color: var(--color-text-primary);
+}
+.header {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  align-items: center;
+  gap: 14px;
+}
+.back {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--top-up-surface-strong);
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+.backIcon {
+  width: 8px;
+  height: 14px;
+  background: url("@/shared/icons/go-back.svg") center / contain no-repeat;
+  filter: var(--icon-filter);
+}
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 125px;
+  overflow: hidden;
+}
+.hero > div {
+  position: absolute;
+  inset: 0;
+  opacity: 0.6;
+  pointer-events: none;
+}
+.hero > div:first-child {
+  position: relative;
+  z-index: 1;
+  inset: auto;
+  opacity: 1;
+}
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: var(--font-lg);
+  line-height: 1.1;
+}
+.hero p {
+  max-width: 520px;
+  margin: 0;
+  color: var(--top-up-muted);
+  font-size: var(--font-sm);
+  line-height: 1.45;
+}
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+  gap: 24px;
+}
+.formColumn {
+  min-width: 0;
+}
+.submit {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 42px;
+  margin-top: 20px;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: linear-gradient(90deg, var(--color-primary), var(--color-primary-hover));
+  color: var(--color-paper-bg);
+  font-size: var(--font-sm);
+  cursor: pointer;
+}
+@media (min-width: 761px) {
+  .page {
+    height: calc(100dvh - 40px);
+    overflow-y: hidden;
+  }
+}
+@media (max-width: 760px) {
+  .page {
+    padding: 0 12px 20px;
+  }
+  .hero {
+    min-height: 120px;
+  }
+  .hero h1 {
+    font-size: var(--font-md);
+  }
+  .content {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}

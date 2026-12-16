@@ -6,7 +6,7 @@ import {
   useGetMyAccountsQuery,
 } from "@/entities/account/api/account-api";
 import layoutStyles from "@/shared/styles/pageLayout.module.css";
-import React, { useEffect } from "react";
+import React, {useEffect, useState} from "react";
 import TransactionTable from "@/widgets/transactionTable/TransactionTable.tsx";
 import TransactionList from "@/widgets/transaction-list/TransactionList.tsx";
 
@@ -21,33 +21,36 @@ export default function StatisticsPage() {
   });
 
   const accountList = accountsData?.content || [];
-  const firstNetworkAccountId = accountList[0]?.id;
+  const [activeNetworkAccountId, setActiveNetworkAccountId] = useState<string>(
+    localStorage.getItem("lastAccountId") ??
+    searchParams.get("accountId") ??
+    ""
+  );
 
-  const accountId =
-    searchParams.get("accountId") ||
-    localStorage.getItem("lastAccountId") ||
-    firstNetworkAccountId;
+  useEffect(() => {
+    if (!activeNetworkAccountId && accountList.length > 0) {
+      setActiveNetworkAccountId(accountList[0].externalId);
+    }
+  }, [accountList, activeNetworkAccountId]);
+
+  const accountId = activeNetworkAccountId;
 
   useEffect(() => {
     if (accountId) {
       localStorage.setItem("lastAccountId", accountId);
-
-      // Если в URL пусто, записываем туда наш актуальный ID для красоты ссылок
-      if (!searchParams.get("accountId")) {
-        setSearchParams({ accountId }, { replace: true });
-      }
+      setSearchParams({ accountId }, { replace: true });
     }
-  }, [accountId, searchParams, setSearchParams]);
+  }, [accountId, setSearchParams]);
 
   const {
     data: balance,
-    isLoading,
-    error,
+    isLoading: isLoadingBalnce,
+    error: errorBalance,
     refetch,
   } = useGetBalanceQuery(accountId, {
     skip: !accountId,
-    pollingInterval: 30000,
   });
+
 
   const balanceData = balance
     ? {
@@ -56,15 +59,18 @@ export default function StatisticsPage() {
       }
     : undefined;
 
+
   return (
     <Box className={layoutStyles.page}>
       <Box className={layoutStyles.container}>
         <div className={layoutStyles.stack}>
           <StatisticChart
+            setActiveNetworkAccountId={setActiveNetworkAccountId}
+            accountList={accountList}
             accountId={accountId}
             balance={balanceData}
-            isLoading={isAccountsLoading || isLoading}
-            error={error}
+            isLoadingBalnce={isAccountsLoading || isLoadingBalnce}
+            errorBalance={errorBalance}
             onRefresh={refetch}
           />
           {isDesktop ? <TransactionTable /> : <TransactionList />}

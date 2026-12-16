@@ -7,7 +7,7 @@ import moneyTransfer from "@/shared/icons/moneyTransfer.svg";
 import cart from "@/shared/icons/cart.svg";
 
 export const initialUser: User = {
-  id: 1,
+  id: "",
   fullName: "",
   email: "",
   phoneNumber: "",

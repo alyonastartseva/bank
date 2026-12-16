@@ -1,0 +1,45 @@
+.section {
+  margin-top: 20px;
+}
+.section h2 {
+  margin: 0 0 9px;
+  font-size: var(--font-sm);
+}
+.methods {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+.method,
+.methodActive {
+  min-height: 82px;
+  padding: 12px 7px;
+  border: 1px solid var(--top-up-border);
+  border-radius: var(--radius-xs);
+  background: var(--top-up-surface);
+  color: var(--top-up-muted);
+  cursor: pointer;
+}
+.methodActive {
+  border-color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 28%, var(--top-up-surface));
+  color: var(--color-text-primary);
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+.method svg,
+.methodActive svg {
+  display: block;
+  margin: 0 auto 7px;
+  font-size: var(--top-up-icon-method);
+}
+.method span,
+.methodActive span {
+  display: block;
+  font-size: var(--font-xs);
+  line-height: 1.35;
+}
+@media (max-width: 480px) {
+  .methods {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
