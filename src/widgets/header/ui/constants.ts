@@ -5,10 +5,13 @@ import editUserIcon from "@/shared/icons/editUser.svg";
 import historyIcon from "@/shared/icons/history.svg";
 import closeIcon from "@/shared/icons/close.svg";
 
-export const headerConfig: Record<
-  string,
-  { titleKey: string; rightIcon?: string; rightAction?: () => void }
-> = {
+export type HeaderConfig = {
+  titleKey: string;
+  rightIcon?: string;
+  rightAction?: () => void;
+};
+
+export const headerConfig: Record<string, HeaderConfig> = {
   "/home": {
     titleKey: "home.title",
     rightIcon: searchIcon,

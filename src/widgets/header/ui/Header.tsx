@@ -9,7 +9,7 @@ import PersonOutlineIcon from "@mui/icons-material/PersonOutlined";
 import NotificationsNoneIcon from "@mui/icons-material/NotificationsNone";
 import styles from "./Header.module.css";
 import goBackIcon from "@/shared/icons/go-back.svg";
-import { headerConfig } from "./constants.ts";
+import { headerConfig, type HeaderConfig } from "./constants.ts";
 import ArrowBackIosOutlinedIcon from "@mui/icons-material/ArrowBackIosOutlined";
 import { Stack } from "@mui/material";
 
@@ -24,9 +24,7 @@ export function Header() {
   const matchedConfig = Object.entries(headerConfig).find(([pattern]) =>
     matchPath(pattern, path)
   );
-
-  const config: { titleKey: string; rightIcon?: string; rightAction?: () => void } =
-    matchedConfig?.[1] || { titleKey: "common.title" };
+  const config: HeaderConfig = matchedConfig?.[1] ?? { titleKey: "common.title" };
 
   const handleRightClick = () => {
     config.rightAction?.();
