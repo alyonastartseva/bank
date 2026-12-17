@@ -16,6 +16,22 @@
   gap: 15px;
 }
 
+.topupTitle {
+  font-size: var(--font-md);
+  margin-bottom: 10px;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.titleRow .topupTitle {
+  margin-bottom: 0;
+}
+
 .text {
   font-size: var(--font-sm);
   color: var(--color-text-secondary);
