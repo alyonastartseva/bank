@@ -84,7 +84,19 @@
       "Octobre",
       "Novembre",
       "Décembre"
-    ]
+    ],
+    "deleteProfile": {
+      "button": "Supprimer le profil",
+      "modalTitle": "Supprimer le profil ?",
+      "modalDescription": "Votre profil et toutes les données associées seront définitivement supprimés. Cette action est irréversible.",
+      "cancel": "Annuler",
+      "confirm": "Oui, supprimer",
+      "success": "Profil supprimé",
+      "errors": {
+        "default": "Impossible de supprimer le profil. Veuillez réessayer plus tard.",
+        "404": "Profil introuvable ou déjà supprimé."
+      }
+    }
   },
   "statistics": {
     "title": "Statistiques"
