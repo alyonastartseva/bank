@@ -1,5 +1,5 @@
 import { Alert, CircularProgress } from "@mui/material";
-import styles from "./CardScanner.module.css";
+import styles from "./renderHeaderContent.module.css";
 
 interface CardScannerHeaderContentProps {
   scanError: string | null;

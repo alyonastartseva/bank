@@ -39,41 +39,6 @@
   background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent);
 }
 
-.title {
-  margin: 0;
-  color: #fff;
-  font-size: 16px;
-  font-weight: 500;
-  text-align: center;
-  width: 100%;
-}
-
-.description {
-  margin: 0 0 16px;
-  color: #fff;
-  font-size: 16px;
-  font-weight: 500;
-  text-align: center;
-  width: 100%;
-}
-
-.error {
-  margin-top: 16px;
-}
-
-.loading {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 16px;
-  color: #fff;
-  font-size: 16px;
-  font-weight: 500;
-  text-align: center;
-  width: 100%;
-}
-
 .closeButton {
   position: absolute;
   right: 16px;
@@ -185,19 +150,6 @@
   height: 52px;
   border-radius: 50%;
   background-color: #fff;
-}
-
-.headerWrapper {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  align-items: center;
-  position: relative;
-  gap: 8px;
-
-  & .MuiLinearProgress-bar {
-    transition: transform 0.3s ease-out;
-  }
 }
 
 .headerProgress {
