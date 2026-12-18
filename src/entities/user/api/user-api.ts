@@ -10,7 +10,7 @@ export const userApi = baseApi.injectEndpoints({
     }),
     createUser: build.mutation<Registration, CreateRegistrationRequest>({
       query: (body) => ({
-        url: "/users/register",
+        url: "/account-service/api/users/register",
         method: "POST",
         body,
       }),

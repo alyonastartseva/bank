@@ -1,8 +1,7 @@
 export interface User {
-  id: number | "";
+  id?: number;
   fullName: string;
   email: string;
-  phoneNumber: string;
 }
 
 export interface UserBackEnd extends User {

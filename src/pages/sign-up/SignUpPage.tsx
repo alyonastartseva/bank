@@ -23,7 +23,6 @@ const SignUpPage = () => {
           id: response.userId,
           fullName: response.fullName,
           email: response.email,
-          phoneNumber: data.phoneNumber,
         })
       );
       navigate(-1);
