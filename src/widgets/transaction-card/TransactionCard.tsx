@@ -1,4 +1,4 @@
-import type { TransactionDetailsResponse } from "@/entities/transaction/model/transaction.types";
+import type { TransactionDetailsViewModel } from "@/entities/transaction/model/transactionViewModel";
 import { Box } from "@mui/material";
 import { ShortDescription } from "../../entities/transaction/ui/shortDescription/ui/ShortDescription";
 import { TransactionDescription } from "@/entities/transaction/ui/description/ui/TransactionDescription";
@@ -6,32 +6,25 @@ import { TransactionDescription } from "@/entities/transaction/ui/description/ui
 const TransactionCard = ({
   transaction,
 }: {
-  transaction: TransactionDetailsResponse;
+  transaction: TransactionDetailsViewModel;
 }) => {
   return (
-    <Box>
+    <Box sx={{ display: "flex", flexDirection: "column", gap: 3, width: "100%" }}>
       <ShortDescription
         currency={transaction.currency}
         icon={transaction.icon}
         name={transaction.name}
-        status={transaction.status}
         amount={transaction.amount}
-        createdAt={transaction.createdAt}
         category={transaction.category}
-        type={transaction.type}
+        direction={transaction.direction}
       />
       <TransactionDescription
         id={transaction.id}
-        type={transaction.type}
-        amount={transaction.amount}
-        commission={transaction.commission}
-        currency={transaction.currency}
         sourceAccountId={transaction.sourceAccountId}
         category={transaction.category}
         status={transaction.status}
         createdAt={transaction.createdAt}
-        country={transaction.country}
-        merchantLocation={transaction.merchantLocation}
+        description={transaction.description}
       />
     </Box>
   );

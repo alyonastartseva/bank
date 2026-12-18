@@ -1,89 +1,126 @@
-.descriptionContainer {
-  margin-top: 15px;
-  padding-top: 20px;
-  padding-bottom: 20px;
-  padding-left: 20px;
-  padding-right: 20px;
-  border-radius: 6px;
-  overflow: hidden;
-  margin-left: 20px;
-  margin-right: 20px;
-  background-color: var(--color-item-bg);
+.card {
+  padding: 28px 32px;
+  border: 1px solid var(--color-border-primary);
+  border-radius: 24px;
+  background-color: var(--color-paper-bg);
 }
 
-.transactionWrapper {
-  padding-top: 5px;
-  padding-bottom: 5px;
+.title {
+  margin-bottom: 8px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text-primary);
 }
 
-.wrapper {
+.rows {
   display: flex;
-  flex-direction: row;
-  justify-content: space-between;
+  flex-direction: column;
 }
 
-.divider {
-  background-color: var(--color-divider);
-}
-
-.leftSection {
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.rightSection {
-  text-align: end;
-}
-
-.date {
-  display: flex;
-  flex-direction: row;
-  margin-left: auto;
-  gap: 5px;
-}
-
-.statusContainer {
+.row {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--color-divider);
 }
 
-.statusIcon.statusIcon {
+.row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-text-secondary);
+  font-size: 16px;
+}
+
+.rowIcon {
+  display: none;
+}
+
+.value {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  max-width: 65%;
+  color: var(--color-text-primary);
+  font-size: 16px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.statusIcon {
   font-size: 18px;
-  margin-left: auto;
 }
 
 .statusCompleted {
-  color: rgba(31, 170, 71, 1);
-}
-
-.statusFailed {
-  color: rgba(225, 99, 100, 1);
+  background-color: #e7f7ec;
+  color: #1faa47;
 }
 
 .statusPending {
-  color: rgba(247, 159, 26, 1);
+  background-color: #fff4e5;
+  color: #f79f1a;
 }
 
-.link {
-  display: flex;
-  padding: 8px 16px;
-  gap: 5px;
-  justify-content: center;
-  text-decoration: none;
-  border: 1px solid var(--color-divider);
-  border-radius: 6px;
-  margin-top: 20px;
+.statusFailed {
+  background-color: #fdecec;
+  color: #e16364;
 }
 
-.textLink.textLink {
+.statusCompensated {
+  background-color: #e8f0fe;
   color: #1976d2;
 }
 
-.iconLink {
-  font-size: 18px;
-  object-fit: contain;
+@media (max-width: 767px) {
+  .card {
+    padding: 20px;
+    border-radius: 20px;
+  }
 
-  /* перекрасим иконку */
-  filter: invert(36%) sepia(84%) saturate(1637%) hue-rotate(196deg) brightness(91%)
-    contrast(89%);
+  .title {
+    font-size: 18px;
+  }
+
+  .row {
+    align-items: flex-start;
+    padding: 14px 0;
+  }
+
+  .label {
+    gap: 8px;
+    font-size: 14px;
+  }
+
+  .rowIcon {
+    display: inline-flex;
+    align-items: center;
+    color: var(--color-text-muted);
+  }
+
+  .rowIcon svg {
+    font-size: 18px;
+  }
+
+  .value {
+    max-width: 60%;
+    font-size: 14px;
+  }
 }

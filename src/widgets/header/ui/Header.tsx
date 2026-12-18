@@ -9,15 +9,9 @@ import PersonOutlineIcon from "@mui/icons-material/PersonOutlined";
 import NotificationsNoneIcon from "@mui/icons-material/NotificationsNone";
 import styles from "./Header.module.css";
 import goBackIcon from "@/shared/icons/go-back.svg";
-import { headerConfig } from "./constants.ts";
+import { headerConfig, type HeaderConfig } from "./constants.ts";
 import ArrowBackIosOutlinedIcon from "@mui/icons-material/ArrowBackIosOutlined";
 import { Stack } from "@mui/material";
-
-interface HeaderRouteConfig {
-  titleKey: string;
-  rightIcon?: string | null;
-  rightAction?: () => void;
-}
 
 export function Header() {
   const location = useLocation();
@@ -27,9 +21,10 @@ export function Header() {
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
   const path = location.pathname.replace(/\/$/, "");
-  const config: HeaderRouteConfig = Object.entries(headerConfig).find(([pattern]) =>
+  const matchedConfig = Object.entries(headerConfig).find(([pattern]) =>
     matchPath({ path: pattern, end: true }, path)
-  )?.[1] ?? {
+  );
+  const config: HeaderConfig = matchedConfig?.[1] ?? {
     titleKey: "common.title",
     rightIcon: null,
   };

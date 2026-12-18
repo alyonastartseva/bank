@@ -143,10 +143,16 @@
   },
   "transactionDetails": {
     "title": "Детали операции",
+    "pageTitle": "Просмотр транзакции",
+    "fallbackName": "Банковский перевод",
+    "loadError": "Не удалось загрузить транзакцию",
+    "notFound": "Транзакция не найдена",
+    "retry": "Повторить",
     "status": {
-      "COMPLETED": "Успешно",
+      "COMPLETED": "Выполнена",
       "FAILED": "Отклонено",
-      "PENDING": "В обработке"
+      "PENDING": "В обработке",
+      "COMPENSATED": "Компенсирована"
     },
     "category": {
       "Entertainment": "Развлечения",
@@ -165,7 +171,18 @@
       "merchantLocation": "Место проведения",
       "countryLabel": "Страна",
       "transactionId": "id Транзакции",
+      "description": "Описание",
       "downloadReceipt": "Скачать чек"
+    },
+    "actions": {
+      "repeat": "Повторить",
+      "downloadReceipt": "Скачать чек",
+      "share": "Поделиться",
+      "support": "Поддержка",
+      "receiptDownloaded": "Чек скачан",
+      "linkCopied": "Ссылка скопирована",
+      "shareError": "Не удалось поделиться",
+      "supportUnavailable": "Служба поддержки временно недоступна"
     }
   },
   "search": {

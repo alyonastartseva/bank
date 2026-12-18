@@ -3,11 +3,14 @@ import { useGetTransactionsQuery } from "@/entities/transaction/api/transaction.
 import { mapTransaction } from "@/entities/transaction/lib/mapTransaction";
 import { TransactionScroll } from "@/shared/ui/TransactionScroll/TransactionScroll";
 import style from "./TransactionHistoryList.module.css";
+import { generatePath, useNavigate } from "react-router-dom";
+import { AppRoutes } from "@/shared/config/routes";
 
 const PAGE_SIZE = 20;
 
 export const TransactionHistoryList = () => {
   const { t } = useTranslation();
+  const navigate = useNavigate();
 
   const {
     data: responseData,
@@ -35,6 +38,9 @@ export const TransactionHistoryList = () => {
       <TransactionScroll
         transactions={transactions}
         emptyMessage={t("transaction.empty")}
+        onItemClick={(id) =>
+          navigate(generatePath(AppRoutes.TRANSACTION_DETAILS, { id }))
+        }
       />
     </div>
   );

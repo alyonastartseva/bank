@@ -151,10 +151,16 @@
   },
   "transactionDetails": {
     "title": "Détails de la transaction",
+    "pageTitle": "Voir la transaction",
+    "fallbackName": "Virement bancaire",
+    "loadError": "Impossible de charger la transaction",
+    "notFound": "Transaction introuvable",
+    "retry": "Réessayer",
     "status": {
-      "COMPLETED": "Réussi",
+      "COMPLETED": "Effectué",
       "FAILED": "Refusé",
-      "PENDING": "En attente"
+      "PENDING": "En attente",
+      "COMPENSATED": "Compensé"
     },
     "category": {
       "Entertainment": "Divertissement",
@@ -173,7 +179,18 @@
       "merchantLocation": "Emplacement du commerçant",
       "countryLabel": "Pays",
       "transactionId": "ID de la transaction",
+      "description": "Description",
       "downloadReceipt": "Télécharger le reçu"
+    },
+    "actions": {
+      "repeat": "Répéter",
+      "downloadReceipt": "Télécharger le reçu",
+      "share": "Partager",
+      "support": "Support",
+      "receiptDownloaded": "Reçu téléchargé",
+      "linkCopied": "Lien copié",
+      "shareError": "Échec du partage",
+      "supportUnavailable": "Le support est temporairement indisponible"
     }
   },
   "accountsManagement": {

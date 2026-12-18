@@ -1,145 +1,123 @@
-import type { TransactionStatus } from "@/entities/transaction/model/transactionStatus";
-import { Box, Stack, Typography } from "@mui/material";
-import moneyTransfer from "@/shared/icons/moneyTransfer.svg";
-import {
-  formatDate,
-  formatTime,
-  formatCurrency,
-} from "../../../../../shared/lib/validation/formatters";
-import {
-  statusStylesMap,
-  statusIconsMap,
-  statusCreditMap,
-} from "../../../lib/transactionDescriptionMaps";
-import Divider from "@mui/material/Divider";
+import type { ReactNode } from "react";
+import { Box, Typography } from "@mui/material";
+import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
+import CreditCardOutlinedIcon from "@mui/icons-material/CreditCardOutlined";
+import LayersOutlinedIcon from "@mui/icons-material/LayersOutlined";
+import NotesOutlinedIcon from "@mui/icons-material/NotesOutlined";
+import TagIcon from "@mui/icons-material/Tag";
 import { useTranslation } from "react-i18next";
+
+import type { TransactionStatus } from "@/entities/transaction/model/transactionStatus";
+import CopyItem from "@/shared/ui/CopyItem/CopyItem";
+import { formatDate, formatTime } from "@/shared/lib/validation/formatters";
+import { statusIconsMap, statusStylesMap } from "../../../lib/transactionDescriptionMaps";
+
 import styles from "./TransactionDescription.module.css";
-import type { TransactionDirection } from "@/entities/transaction/model/transactionDirection";
-import { NavLink } from "react-router-dom";
 
 type DescriptionProps = {
   id: string;
-  amount: number;
-  type: TransactionDirection;
-  currency: string;
-  commission: number;
   sourceAccountId: string;
   category: string;
   status: TransactionStatus;
   createdAt: string;
-  country: string;
-  merchantLocation: string;
+  description: string;
+};
+
+type DetailRowProps = {
+  icon: ReactNode;
+  label: string;
+  children: ReactNode;
+};
+
+const formatAccountMask = (accountId: string): string => {
+  if (!accountId) return "—";
+
+  return accountId.length > 4 ? `••• ${accountId.slice(-4)}` : accountId;
+};
+
+const DetailRow = ({ icon, label, children }: DetailRowProps) => {
+  return (
+    <Box className={styles.row}>
+      <Box component="span" className={styles.label}>
+        <Box component="span" className={styles.rowIcon}>
+          {icon}
+        </Box>
+        {label}
+      </Box>
+      <Box component="span" className={styles.value}>
+        {children}
+      </Box>
+    </Box>
+  );
 };
 
 const TransactionDescription = ({
   id,
-  amount,
-  type,
-  currency,
-  commission,
   sourceAccountId,
   category,
   status,
   createdAt,
-  country,
-  merchantLocation,
+  description,
 }: DescriptionProps) => {
   const { t, i18n } = useTranslation();
+
   const formattedDate = formatDate(createdAt, i18n.language);
   const formattedTime = formatTime(createdAt, i18n.language);
-  const formattedAmount = formatCurrency(amount, currency, i18n.language);
   const StatusIcon = statusIconsMap[status];
+
   return (
-    <Stack className={styles.descriptionContainer}>
-      <Box className={styles.transactionWrapper}>
-        <Box className={styles.wrapper}>
-          <Typography className={styles.leftSection}>
-            {t(`transactionDetails.labels.amount`)}
-          </Typography>
-          <Typography>
-            {statusCreditMap[type]}
-            {formattedAmount}
-          </Typography>
-        </Box>
-        <Box className={styles.wrapper}>
-          <Typography className={styles.leftSection}>
-            {t(`transactionDetails.labels.commission`)}
-          </Typography>
-          <Typography>{commission}</Typography>
-        </Box>
-      </Box>
-      <Divider variant="middle" className={styles.divider}></Divider>
-      <Box className={styles.transactionWrapper}>
-        <Box className={styles.wrapper}>
-          <Typography className={styles.leftSection}>
-            {t(`transactionDetails.labels.sourceAccount`)}
-          </Typography>
-          <Typography className={styles.rightSection}>{sourceAccountId}</Typography>
-        </Box>
+    <Box component="section" className={styles.card}>
+      <Typography component="h2" className={styles.title}>
+        {t("transactionDetails.title")}
+      </Typography>
 
-        <Box className={styles.wrapper}>
-          <Typography className={styles.leftSection}>
-            {t(`transactionDetails.labels.category`)}
-          </Typography>
-          <Typography>{t(`transactionDetails.category.${category}`)}</Typography>
-        </Box>
-
-        <Box className={styles.statusContainer}>
-          <Typography className={styles.leftSection}>
-            {t(`transactionDetails.labels.status`)}{" "}
-          </Typography>
-          <StatusIcon
-            className={`${styles.statusIcon} ${styles[statusStylesMap[status]]}`}
-          ></StatusIcon>
-          <Typography className={styles[statusStylesMap[status]]}>
+      <Box className={styles.rows}>
+        <DetailRow icon={<StatusIcon />} label={t("transactionDetails.labels.status")}>
+          <Box
+            component="span"
+            className={`${styles.statusPill} ${styles[statusStylesMap[status]]}`}
+          >
+            <StatusIcon className={styles.statusIcon} />
             {t(`transactionDetails.status.${status}`)}
-          </Typography>
-        </Box>
-      </Box>
-      <Divider variant="middle" className={styles.divider}></Divider>
-      <Box className={styles.transactionWrapper}>
-        <Box className={styles.wrapper}>
-          <Typography className={styles.leftSection}>
-            {t(`transactionDetails.labels.dateTime`)}{" "}
-          </Typography>
-          <Box className={styles.date}>
-            <Typography className={styles.rightSection}>{formattedDate}</Typography>
-            <Typography className={styles.rightSection}>{formattedTime}</Typography>
           </Box>
-        </Box>
-        <Box className={styles.wrapper}>
-          <Typography className={styles.leftSection}>
-            {t(`transactionDetails.labels.merchantLocation`)}{" "}
-          </Typography>
-          <Typography className={styles.rightSection}>{merchantLocation}</Typography>
-        </Box>
-        <Box className={styles.wrapper}>
-          <Typography className={styles.leftSection}>
-            {t(`transactionDetails.labels.countryLabel`)}{" "}
-          </Typography>
-          <Typography className={styles.rightSection}>
-            {t(`country.${country}`)}
-          </Typography>
-        </Box>
-        <Box className={styles.wrapper}>
-          <Typography className={styles.leftSection}>
-            {t(`transactionDetails.labels.transactionId`)}{" "}
-          </Typography>
-          <Typography>{id}</Typography>
-        </Box>
+        </DetailRow>
+
+        <DetailRow
+          icon={<CalendarTodayIcon />}
+          label={t("transactionDetails.labels.dateTime")}
+        >
+          {formattedDate}, {formattedTime}
+        </DetailRow>
+
+        <DetailRow
+          icon={<CreditCardOutlinedIcon />}
+          label={t("transactionDetails.labels.sourceAccount")}
+        >
+          {formatAccountMask(sourceAccountId)}
+        </DetailRow>
+
+        <DetailRow
+          icon={<LayersOutlinedIcon />}
+          label={t("transactionDetails.labels.category")}
+        >
+          {t(`transactionDetails.category.${category}`, { defaultValue: category })}
+        </DetailRow>
+
+        <DetailRow
+          icon={<TagIcon />}
+          label={t("transactionDetails.labels.transactionId")}
+        >
+          <CopyItem value={id} variant="inline" />
+        </DetailRow>
+
+        <DetailRow
+          icon={<NotesOutlinedIcon />}
+          label={t("transactionDetails.labels.description")}
+        >
+          {description || "—"}
+        </DetailRow>
       </Box>
-      <NavLink className={styles.link} to={"/*"}>
-        <Box
-          className={styles.iconLink}
-          alt="download"
-          component="img"
-          src={moneyTransfer}
-        ></Box>
-        <Typography className={styles.textLink}>
-          {t("transactionDetails.labels.downloadReceipt")}
-        </Typography>
-      </NavLink>
-    </Stack>
+    </Box>
   );
 };
 

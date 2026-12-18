@@ -5,11 +5,13 @@ import type { Transaction } from "@/shared/types/typesReducer";
 interface TransactionScrollProps {
   transactions: Transaction[];
   emptyMessage?: string;
+  onItemClick?: (id: string) => void;
 }
 
 export const TransactionScroll = ({
   transactions,
   emptyMessage,
+  onItemClick,
 }: TransactionScrollProps) => {
   if (!transactions.length) {
     return <div>{emptyMessage}</div>;
@@ -28,6 +30,7 @@ export const TransactionScroll = ({
           name={transaction.name}
           category={transaction.category}
           price={transaction.price}
+          onClick={onItemClick ? () => onItemClick(transaction.id) : undefined}
         />
       )}
     />

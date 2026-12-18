@@ -151,10 +151,16 @@
   },
   "transactionDetails": {
     "title": "Transaktionsdetails",
+    "pageTitle": "Transaktion anzeigen",
+    "fallbackName": "Banküberweisung",
+    "loadError": "Transaktion konnte nicht geladen werden",
+    "notFound": "Transaktion nicht gefunden",
+    "retry": "Erneut versuchen",
     "status": {
-      "COMPLETED": "Erfolgreich",
+      "COMPLETED": "Abgeschlossen",
       "FAILED": "Abgelehnt",
-      "PENDING": "In Bearbeitung"
+      "PENDING": "In Bearbeitung",
+      "COMPENSATED": "Kompensiert"
     },
     "category": {
       "Entertainment": "Unterhaltung",
@@ -173,7 +179,18 @@
       "merchantLocation": "Händlerstandort",
       "countryLabel": "Land",
       "transactionId": "Transaktions-ID",
+      "description": "Beschreibung",
       "downloadReceipt": "Beleg herunterladen"
+    },
+    "actions": {
+      "repeat": "Wiederholen",
+      "downloadReceipt": "Beleg herunterladen",
+      "share": "Teilen",
+      "support": "Support",
+      "receiptDownloaded": "Beleg heruntergeladen",
+      "linkCopied": "Link kopiert",
+      "shareError": "Teilen fehlgeschlagen",
+      "supportUnavailable": "Support ist vorübergehend nicht verfügbar"
     }
   },
   "accountsManagement": {
