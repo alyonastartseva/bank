@@ -170,7 +170,7 @@ const EditProfilePage = () => {
                     validate={validateName}
                     error={!validateFullName(formData.fullName).isValid}
                     helperText={validateFullName(formData.fullName).errorText}
-                    sx={{ width: "100%" }}
+                    sx={{ width: "100%", "& .MuiInput-root": { marginTop: 0 } }}
                   />
                 </div>
               </div>
@@ -186,7 +186,7 @@ const EditProfilePage = () => {
                     validate={validateEmail}
                     error={!validateEmailField(formData.email).isValid}
                     helperText={validateEmailField(formData.email).errorText}
-                    sx={{ width: "100%" }}
+                    sx={{ width: "100%", "& .MuiInput-root": { marginTop: 0 } }}
                   />
                 </div>
               </div>
@@ -202,7 +202,7 @@ const EditProfilePage = () => {
                     validate={validatePhone}
                     error={!validatePhoneField(formData.phone).isValid}
                     helperText={validatePhoneField(formData.phone).errorText}
-                    sx={{ width: "100%" }}
+                    sx={{ width: "100%", "& .MuiInput-root": { marginTop: 0 } }}
                   />
                 </div>
               </div>
