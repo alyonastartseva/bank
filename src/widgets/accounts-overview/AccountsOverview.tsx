@@ -55,6 +55,7 @@ type AccountsOverviewProps = {
   savingsItems: AccountCardData[];
   creditItems: AccountCardData[];
   onTopUp?: () => void;
+  onOpenAccount?: () => void;
   onProductClick?: (item: AccountCardData) => void;
 };
 
@@ -70,6 +71,7 @@ export const AccountsOverview = ({
   savingsItems,
   creditItems,
   onTopUp,
+  onOpenAccount,
   onProductClick,
 }: AccountsOverviewProps) => {
   const { t } = useTranslation();
@@ -94,7 +96,7 @@ export const AccountsOverview = ({
             icon={<img src={item.icon} alt="" />}
             title={item.title}
             subtitle={t(`accountsPage.actionSubtitles.${item.key}`)}
-            onClick={item.key === "topUp" ? onTopUp : undefined}
+            onClick={item.key === "topUp" ? onTopUp : item.key === "openAccount" ? onOpenAccount : undefined}
           />
         ))}
       </div>
