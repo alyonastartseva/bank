@@ -29,7 +29,7 @@ export const RecentTransactions = ({ limit = 3, accountId }: RecentTransactionsP
   } = useGetTransactionsQuery({
     page: 0,
     size: limit,
-    accountId: accountId,
+    accountId,
   });
 
   if (isLoading) {

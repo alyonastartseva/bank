@@ -6,7 +6,7 @@ import {
   useGetMyAccountsQuery,
 } from "@/entities/account/api/account-api";
 import layoutStyles from "@/shared/styles/pageLayout.module.css";
-import React, {useEffect, useState} from "react";
+import { useEffect, useState } from "react";
 import TransactionTable from "@/widgets/transactionTable/TransactionTable.tsx";
 import TransactionList from "@/widgets/transaction-list/TransactionList.tsx";
 
@@ -21,17 +21,16 @@ export default function StatisticsPage() {
   });
 
   const accountList = accountsData?.content || [];
-  const [activeNetworkAccountId, setActiveNetworkAccountId] = useState<string>(
+
+  // Вычисляем accountId: приоритет — localStorage, потом URL, потом первый аккаунт
+  const initialAccountId =
     localStorage.getItem("lastAccountId") ??
     searchParams.get("accountId") ??
-    ""
-  );
+    (accountList.length > 0 ? accountList[0].externalId : "");
 
-  useEffect(() => {
-    if (!activeNetworkAccountId && accountList.length > 0) {
-      setActiveNetworkAccountId(accountList[0].externalId);
-    }
-  }, [accountList, activeNetworkAccountId]);
+  const [activeNetworkAccountId, setActiveNetworkAccountId] = useState<string>(
+    initialAccountId
+  );
 
   const accountId = activeNetworkAccountId;
 
@@ -51,14 +50,12 @@ export default function StatisticsPage() {
     skip: !accountId,
   });
 
-
   const balanceData = balance
     ? {
-        currency: balance.currency,
-        balance: balance.amount ?? balance.balance ?? 0,
-      }
+      currency: balance.currency,
+      balance: balance.amount ?? balance.balance ?? 0,
+    }
     : undefined;
-
 
   return (
     <Box className={layoutStyles.page}>

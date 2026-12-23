@@ -17,7 +17,7 @@ export const TransactionLatest = ({ accountId }: TransactionLatestProps) => {
   const { data, isLoading, isError } = useGetTransactionsQuery({
     page: 0,
     size: TRANSACTION_LIMIT,
-    accountId: accountId,
+    accountId,
   });
   const { t } = useTranslation();
   const transactions = data?.content.map(mapTransaction);
