@@ -13,6 +13,11 @@ import {
 } from "../../../entities/kyc/api/kyc-api.ts";
 import { useTranslation } from "react-i18next";
 import { useEffect, useState } from "react";
+import useAuth from "@/shared/hooks/useAuth";
+import { useAppDispatch } from "@/shared/hooks/hooksReducer";
+import { showToast } from "@/entities/slices/toastSlice";
+import { ToastTypeEnum } from "@/shared/types/enums";
+import { DeleteProfileModal } from "@/features/delete-profile";
 import { InputField } from "@/shared/ui/Input/InputField";
 import { DateSelect } from "@/shared/ui/DatePicker/DateSelect";
 import styles from "./EditProfilePage.module.css";
@@ -33,6 +38,9 @@ const mockUser = {
 const EditProfilePage = () => {
   const { t } = useTranslation();
 
+  const dispatch = useAppDispatch();
+  const { signOut } = useAuth();
+
   const currentUserId = useAppSelector((state) => state.bank.user.id);
 
   const userId =
@@ -52,6 +60,8 @@ const EditProfilePage = () => {
   } = useGetKycStatusQuery(userId ?? skipToken);
   const [startKyc, { isLoading: isStarting }] = useStartKycMutation();
   const [uploadDocument, { isLoading: isUploading }] = useUploadDocumentMutation();
+
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
 
   const [, setSelectedFiles] = useState({
     passport: null,
@@ -129,6 +139,16 @@ const EditProfilePage = () => {
         handleFileUpload(type, file);
       }
     };
+
+  const handleProfileDeleted = () => {
+    signOut();
+    dispatch(
+      showToast({
+        message: t("editProfile.deleteProfile.success"),
+        type: ToastTypeEnum.Success,
+      })
+    );
+  };
 
   if (isUserLoading) {
     return (
@@ -306,6 +326,24 @@ const EditProfilePage = () => {
             </div>
           </div>
         </div>
+          <div className={styles.deleteProfile}>
+            <Button
+              variant="outlined"
+              color="error"
+              disabled={userId === undefined}
+              onClick={() => setIsDeleteModalOpen(true)}
+            >
+              {t("editProfile.deleteProfile.button")}
+            </Button>
+        </div>
+        {userId !== undefined && (
+          <DeleteProfileModal 
+            open={isDeleteModalOpen}
+            onClose={() => setIsDeleteModalOpen(false)}
+            userId={userId}
+            onSuccess={handleProfileDeleted}
+          />
+        )}
       </div>
     </div>
   );
