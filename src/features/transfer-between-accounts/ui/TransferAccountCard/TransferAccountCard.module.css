@@ -93,3 +93,30 @@
   align-self: center;
   font-size: var(--font-lg);
 }
+
+.showMoreButton {
+  display: grid;
+  place-items: center;
+  align-self: center;
+  justify-self: start;
+  padding: 4px;
+  border: none;
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  border-radius: 50%;
+  transition: background 0.2s ease;
+}
+
+.showMoreButton:hover {
+  background: var(--color-border-primary);
+}
+
+.showMore {
+  font-size: var(--font-lg);
+}
+
+.brandFallback {
+  font-size: var(--font-sm);
+  font-weight: 700;
+}
