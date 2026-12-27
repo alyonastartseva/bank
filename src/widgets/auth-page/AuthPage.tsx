@@ -23,7 +23,6 @@ const AuthPage = ({ onSubmit, isLoading }: AuthPageProps) => {
     password: "password",
     text: "fullName",
     email: "email",
-    tel: "phoneNumber",
   };
 
   // Общая функция обновления
