@@ -1,0 +1,1 @@
+export { DeleteProfileModal } from "./ui/DeleteProfileModal";

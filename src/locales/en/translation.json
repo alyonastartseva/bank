@@ -87,8 +87,21 @@
       "October",
       "November",
       "December"
-    ]
+    ],
+      "deleteProfile": {
+      "button": "Delete profile",
+      "modalTitle": "Delete profile?",
+      "modalDescription": "Your profile and all related data will be permanently deleted. This action cannot be undone.",
+      "cancel": "Cancel",
+      "confirm": "Yes, delete",
+      "success": "Profile deleted",
+      "errors": {
+      "default": "Failed to delete the profile. Please try again later.",
+      "404": "Profile not found or already deleted."
+      }
+    }
   },
+  
   "statistics": {
     "title": "Statistics"
   },

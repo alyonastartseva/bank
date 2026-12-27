@@ -84,7 +84,19 @@
       "Oktober",
       "November",
       "Dezember"
-    ]
+    ],
+    "deleteProfile": {
+      "button": "Profil löschen",
+      "modalTitle": "Profil löschen?",
+      "modalDescription": "Ihr Profil und alle damit verbundenen Daten werden dauerhaft gelöscht. Diese Aktion kann nicht rückgängig gemacht werden.",
+      "cancel": "Abbrechen",
+      "confirm": "Ja, löschen",
+      "success": "Profil gelöscht",
+      "errors": {
+        "default": "Das Profil konnte nicht gelöscht werden. Bitte versuchen Sie es später erneut.",
+        "404": "Profil nicht gefunden oder bereits gelöscht."
+      }
+    }
   },
   "statistics": {
     "title": "Statistiken"
