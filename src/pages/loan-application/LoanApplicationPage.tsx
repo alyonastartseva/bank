@@ -8,9 +8,14 @@ import { PreliminaryCalculation } from "@/widgets/loan-preliminary-calculation/P
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { LoanInfo } from "@/widgets/loan-info/LoanInfo";
+import { useNavigate } from "react-router-dom";
+import { IconButton } from "@mui/material";
+import ArrowBackIosOutlinedIcon from "@mui/icons-material/ArrowBackIosOutlined";
+import { AppRoutes } from "@/shared/config/routes";
 
 const LoanApplicationPage = () => {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const [loanAmount, setLoanAmount] = useState(10000);
   const [months, setMonths] = useState(24);
   const [paymentType, setPaymentType] = useState("annuity");
@@ -20,7 +25,11 @@ const LoanApplicationPage = () => {
 
       <Box className={styles.content}>
         <Box className={styles.heading}>
-          <h2 className={styles.topupTitle}> {t("loanApplication.title")}</h2>
+          <Box className={styles.titleRow}>
+            <IconButton aria-label="back" onClick={() => navigate(AppRoutes.HOME)}>
+              <ArrowBackIosOutlinedIcon /> 
+            </IconButton>
+          </Box>
           <p className={styles.text}>{t("loanApplication.description")}</p>
         </Box>
         <LoanAmount currency="USD" value={loanAmount} onChange={setLoanAmount} />
