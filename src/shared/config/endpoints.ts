@@ -52,5 +52,6 @@ export const API_ENDPOINTS = {
   USER: {
     GET_BY_ID: (userId: number) => API_BASE_URLS.ACCOUNT + `/users/${userId}`,
     CHANGE_PASSWORD: API_BASE_URLS.ACCOUNT + "/users/password-change",
+    UPDATE: (id: number) => `/users/${id}`,
   },
 } as const;
