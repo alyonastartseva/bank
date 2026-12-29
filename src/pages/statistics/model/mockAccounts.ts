@@ -1,0 +1,40 @@
+import type { Account } from "@/entities/account/model/types";
+
+export const mockAccounts: Account[] = [
+  {
+    id: "current-usd",
+    accountId: 1,
+    externalId: "•••• 5832",
+    accountNumber: "5832",
+    userId: 1,
+    initialBalance: 0,
+    balance: 1230,
+    currency: "USD",
+    status: "active",
+    createdAt: "2026-01-01T00:00:00.000Z",
+  },
+  {
+    id: "current-rub",
+    accountId: 2,
+    externalId: "•••• 2098",
+    accountNumber: "2098",
+    userId: 1,
+    initialBalance: 0,
+    balance: 56430,
+    currency: "RUB",
+    status: "active",
+    createdAt: "2026-01-01T00:00:00.000Z",
+  },
+  {
+    id: "current-eur",
+    accountId: 3,
+    externalId: "•••• 7431",
+    accountNumber: "7431",
+    userId: 1,
+    initialBalance: 0,
+    balance: 4320,
+    currency: "EUR",
+    status: "active",
+    createdAt: "2026-01-01T00:00:00.000Z",
+  },
+];

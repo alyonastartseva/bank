@@ -6,9 +6,11 @@ import {
   useGetMyAccountsQuery,
 } from "@/entities/account/api/account-api";
 import layoutStyles from "@/shared/styles/pageLayout.module.css";
-import React, {useEffect, useState} from "react";
+import React, { useEffect, useState } from "react";
 import TransactionTable from "@/widgets/transactionTable/TransactionTable.tsx";
 import TransactionList from "@/widgets/transaction-list/TransactionList.tsx";
+import { mockAccounts } from "./model/mockAccounts";
+import { getMockCashFlow } from "./model/mockCashFlow";
 
 export default function StatisticsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -20,27 +22,24 @@ export default function StatisticsPage() {
     sort: ["createdAt,DESC"],
   });
 
-  const accountList = accountsData?.content || [];
+  const apiAccounts = accountsData?.content ?? [];
+  const isUsingMockAccounts = apiAccounts.length === 0;
+  const accountList = isUsingMockAccounts ? mockAccounts : apiAccounts;
   const [activeNetworkAccountId, setActiveNetworkAccountId] = useState<string>(
-    localStorage.getItem("lastAccountId") ??
-    searchParams.get("accountId") ??
-    ""
+    localStorage.getItem("lastAccountId") ?? searchParams.get("accountId") ?? ""
   );
 
-  useEffect(() => {
-    if (!activeNetworkAccountId && accountList.length > 0) {
-      setActiveNetworkAccountId(accountList[0].externalId);
-    }
-  }, [accountList, activeNetworkAccountId]);
-
-  const accountId = activeNetworkAccountId;
+  const activeAccount =
+    accountList.find((account) => account.externalId === activeNetworkAccountId) ??
+    accountList[0];
+  const accountId = activeAccount?.externalId ?? "";
 
   useEffect(() => {
-    if (accountId) {
+    if (accountId && !isUsingMockAccounts) {
       localStorage.setItem("lastAccountId", accountId);
       setSearchParams({ accountId }, { replace: true });
     }
-  }, [accountId, setSearchParams]);
+  }, [accountId, isUsingMockAccounts, setSearchParams]);
 
   const {
     data: balance,
@@ -48,17 +47,19 @@ export default function StatisticsPage() {
     error: errorBalance,
     refetch,
   } = useGetBalanceQuery(accountId, {
-    skip: !accountId,
+    skip: !accountId || isUsingMockAccounts,
   });
 
-
-  const balanceData = balance
-    ? {
-        currency: balance.currency,
-        balance: balance.amount ?? balance.balance ?? 0,
-      }
-    : undefined;
-
+  const balanceData = isUsingMockAccounts
+    ? activeAccount
+      ? { currency: activeAccount.currency, balance: activeAccount.balance }
+      : undefined
+    : balance
+      ? {
+          currency: balance.currency,
+          balance: balance.amount ?? balance.balance ?? 0,
+        }
+      : undefined;
 
   return (
     <Box className={layoutStyles.page}>
@@ -69,9 +70,14 @@ export default function StatisticsPage() {
             accountList={accountList}
             accountId={accountId}
             balance={balanceData}
-            isLoadingBalnce={isAccountsLoading || isLoadingBalnce}
-            errorBalance={errorBalance}
-            onRefresh={refetch}
+            isLoadingBalnce={
+              isUsingMockAccounts ? false : isAccountsLoading || isLoadingBalnce
+            }
+            errorBalance={isUsingMockAccounts ? undefined : errorBalance}
+            onRefresh={isUsingMockAccounts ? undefined : refetch}
+            cashFlowOverride={
+              isUsingMockAccounts ? getMockCashFlow(accountId) : undefined
+            }
           />
           {isDesktop ? <TransactionTable /> : <TransactionList />}
         </div>

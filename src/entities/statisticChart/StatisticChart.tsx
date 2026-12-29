@@ -16,6 +16,7 @@ import {useMemo, useState} from "react";
 import {
   useDataTransaction
 } from "@/entities/statisticChart/hooks/useDataTransaction.tsx";
+import type { CashFlowResponse } from "@/entities/transaction/model/transactionCashFlow.types.ts";
 
 interface StatisticChartProps {
   accountId?: string;
@@ -25,6 +26,7 @@ interface StatisticChartProps {
   onRefresh?: () => void;
   accountList: Account[];
   setActiveNetworkAccountId: (id: string) => void;
+  cashFlowOverride?: CashFlowResponse;
 }
 
 export default function StatisticChart({
@@ -34,6 +36,7 @@ export default function StatisticChart({
   accountId,
   accountList,
   setActiveNetworkAccountId,
+  cashFlowOverride,
 }: StatisticChartProps) {
   const { t } = useTranslation();
   const isDesktop = useMediaQuery("(min-width: 426px)");
@@ -64,11 +67,11 @@ export default function StatisticChart({
     timezone: "Europe/Moscow"
   },
   {
-    skip: !selectedAccount,
+    skip: !selectedAccount || Boolean(cashFlowOverride),
   });
 
   const { data } = useDataTransaction({
-    timeline: analyticsData?.timeline,
+    timeline: cashFlowOverride?.timeline ?? analyticsData?.timeline,
   });
 
   const getDisplayBalance = React.useMemo(() => {
