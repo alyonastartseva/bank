@@ -5,7 +5,12 @@ import AccountCircleOutlinedIcon from "@mui/icons-material/AccountCircleOutlined
 import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
 import PhoneIcon from "@mui/icons-material/Phone";
 import EventIcon from "@mui/icons-material/Event";
-import { useGetUserQuery } from "../../../entities/user/api/user-api";
+import SaveIcon from "@mui/icons-material/Save";
+import {
+  useGetUserQuery,
+  useUpdateUserMutation,
+} from "../../../entities/user/api/user-api";
+import type { UpdateUserRequest } from "../../../entities/user/api/user-api";
 import {
   useStartKycMutation,
   useGetKycStatusQuery,
@@ -42,16 +47,21 @@ const EditProfilePage = () => {
       ? currentUserId
       : undefined;
 
-  const { data: user, isLoading: isUserLoading } = useGetUserQuery(userId ?? skipToken);
+  const { data: user, isLoading: isUserLoading } = useGetUserQuery(
+    userId ?? skipToken
+  );
 
-  // KYC хуки
+  const [updateUser, { isLoading: isUpdating, isError: isUpdateError }] =
+    useUpdateUserMutation();
+
   const {
     data: kycStatus,
     refetch: refetchKycStatus,
     error: kycError,
   } = useGetKycStatusQuery(userId ?? skipToken);
   const [startKyc, { isLoading: isStarting }] = useStartKycMutation();
-  const [uploadDocument, { isLoading: isUploading }] = useUploadDocumentMutation();
+  const [uploadDocument, { isLoading: isUploading }] =
+    useUploadDocumentMutation();
 
   const [, setSelectedFiles] = useState({
     passport: null,
@@ -66,25 +76,29 @@ const EditProfilePage = () => {
     birthDate: "",
   });
 
+  const [isSaved, setIsSaved] = useState(false);
+
   useEffect(() => {
     if (user) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setFormData({
-        fullName: user.fullName,
-        email: user.email,
-        phone: mockUser.phone,
-        birthDate: mockUser.birthDate,
+        fullName: user.fullName || "",
+        email: user.email || "",
+        phone: user.phone || mockUser.phone,
+        birthDate: user.birthDate || mockUser.birthDate,
       });
     }
   }, [user]);
 
   const withRequired =
-    (validator: (value: string) => { isValid: boolean; errorText?: string }) =>
-    (value: string) => {
-      const required = validateRequired(value);
-      if (!required.isValid) return required;
-      return validator(value);
-    };
+    (
+      validator: (value: string) => { isValid: boolean; errorText?: string }
+    ) =>
+      (value: string) => {
+        const required = validateRequired(value);
+        if (!required.isValid) return required;
+        return validator(value);
+      };
 
   const validateFullName = withRequired(validateName);
   const validateEmailField = withRequired(validateEmail);
@@ -95,6 +109,36 @@ const EditProfilePage = () => {
       ...prev,
       [field]: value,
     }));
+    if (isSaved) setIsSaved(false);
+  };
+
+  const handleSave = async () => {
+    if (userId === undefined) return;
+
+    const isNameValid = validateFullName(formData.fullName).isValid;
+    const isEmailValid = validateEmailField(formData.email).isValid;
+    const isPhoneValid = validatePhoneField(formData.phone).isValid;
+
+    if (!isNameValid || !isEmailValid || !isPhoneValid) {
+      console.warn("Форма содержит ошибки валидации, сохранение отменено");
+      return;
+    }
+
+    try {
+      const payload: UpdateUserRequest = {
+        fullName: formData.fullName,
+        email: formData.email,
+        phone: formData.phone,
+        birthDate: formData.birthDate,
+      };
+
+      await updateUser({ userId, data: payload }).unwrap();
+      setIsSaved(true);
+
+      setTimeout(() => setIsSaved(false), 3000);
+    } catch (err) {
+      console.error("Ошибка при сохранении профиля:", err);
+    }
   };
 
   const handleStartKyc = async () => {
@@ -138,7 +182,8 @@ const EditProfilePage = () => {
     );
   }
 
-  const isNotFound = kycError && "status" in kycError && kycError.status === 404;
+  const isNotFound =
+    kycError && "status" in kycError && kycError.status === 404;
 
   return (
     <div className={styles.editProfile}>
@@ -150,18 +195,23 @@ const EditProfilePage = () => {
             </div>
 
             <div className={styles.info}>
-              <h2>{formData.fullName}</h2>
+              <h2>
+                {formData.fullName || t("editProfile.noName", "Имя не указано")}
+              </h2>
               <p>{user?.role || "Senior Designer"}</p>
             </div>
             <p className={styles.joined}>
               {t("editProfile.joined", { date: mockUser.joinedDate })}
             </p>
           </div>
+
           <div className={styles.desktopRight}>
             <div className={styles.form}>
-              {/* Full Name - чтение и редактирование */}
+              {/* Full Name */}
               <div className={styles.fieldGroup}>
-                <span className={styles.fieldLabel}>{t("editProfile.fullName")}</span>
+                <span className={styles.fieldLabel}>
+                  {t("editProfile.fullName")}
+                </span>
                 <div className={styles.field}>
                   <AccountCircleOutlinedIcon className={styles.editIcon} />
                   <InputField
@@ -169,15 +219,22 @@ const EditProfilePage = () => {
                     onChange={handleChange("fullName")}
                     validate={validateName}
                     error={!validateFullName(formData.fullName).isValid}
-                    helperText={validateFullName(formData.fullName).errorText}
-                    sx={{ width: "100%", "& .MuiInput-root": { marginTop: 0 } }}
+                    helperText={
+                      validateFullName(formData.fullName).errorText
+                    }
+                    sx={{
+                      width: "100%",
+                      "& .MuiInput-root": { marginTop: 0 },
+                    }}
                   />
                 </div>
               </div>
 
-              {/* Email - чтение и редактирование  */}
+              {/* Email */}
               <div className={styles.fieldGroup}>
-                <span className={styles.fieldLabel}>{t("editProfile.email")}</span>
+                <span className={styles.fieldLabel}>
+                  {t("editProfile.email")}
+                </span>
                 <div className={styles.field}>
                   <EmailOutlinedIcon className={styles.editIcon} />
                   <InputField
@@ -185,15 +242,22 @@ const EditProfilePage = () => {
                     onChange={handleChange("email")}
                     validate={validateEmail}
                     error={!validateEmailField(formData.email).isValid}
-                    helperText={validateEmailField(formData.email).errorText}
-                    sx={{ width: "100%", "& .MuiInput-root": { marginTop: 0 } }}
+                    helperText={
+                      validateEmailField(formData.email).errorText
+                    }
+                    sx={{
+                      width: "100%",
+                      "& .MuiInput-root": { marginTop: 0 },
+                    }}
                   />
                 </div>
               </div>
 
-              {/* Phone - мок, чтение и редактирование  */}
+              {/* Phone */}
               <div className={styles.fieldGroup}>
-                <span className={styles.fieldLabel}>{t("editProfile.phone")}</span>
+                <span className={styles.fieldLabel}>
+                  {t("editProfile.phone")}
+                </span>
                 <div className={styles.field}>
                   <PhoneIcon className={styles.editIcon} />
                   <InputField
@@ -201,15 +265,22 @@ const EditProfilePage = () => {
                     onChange={handleChange("phone")}
                     validate={validatePhone}
                     error={!validatePhoneField(formData.phone).isValid}
-                    helperText={validatePhoneField(formData.phone).errorText}
-                    sx={{ width: "100%", "& .MuiInput-root": { marginTop: 0 } }}
+                    helperText={
+                      validatePhoneField(formData.phone).errorText
+                    }
+                    sx={{
+                      width: "100%",
+                      "& .MuiInput-root": { marginTop: 0 },
+                    }}
                   />
                 </div>
               </div>
 
-              {/* Birth Date - мок, чтение и редактирование  */}
+              {/* Birth Date */}
               <div className={styles.fieldGroup}>
-                <span className={styles.fieldLabel}>{t("editProfile.birthDate")}</span>
+                <span className={styles.fieldLabel}>
+                  {t("editProfile.birthDate")}
+                </span>
                 <div className={`${styles.field} ${styles.fieldDate}`}>
                   <EventIcon className={styles.editIcon} />
                   <DateSelect
@@ -219,9 +290,47 @@ const EditProfilePage = () => {
                 </div>
               </div>
 
+              <div className={styles.fieldGroup}>
+                <Button
+                  variant="contained"
+                  startIcon={<SaveIcon />}
+                  onClick={handleSave}
+                  disabled={
+                    isUpdating ||
+                    !validateFullName(formData.fullName).isValid ||
+                    !validateEmailField(formData.email).isValid ||
+                    !validatePhoneField(formData.phone).isValid
+                  }
+                  sx={{ mt: 2, width: "100%", padding: "12px" }}
+                >
+                  {isUpdating ? (
+                    <CircularProgress size={24} color="inherit" />
+                  ) : (
+                    t("editProfile.save", "Сохранить изменения")
+                  )}
+                </Button>
+
+                {isSaved && (
+                  <Alert severity="success" sx={{ mt: 1 }}>
+                    {t("editProfile.saved", "Данные успешно сохранены")}
+                  </Alert>
+                )}
+
+                {isUpdateError && (
+                  <Alert severity="error" sx={{ mt: 1 }}>
+                    {t(
+                      "editProfile.saveError",
+                      "Не удалось сохранить изменения. Попробуйте позже."
+                    )}
+                  </Alert>
+                )}
+              </div>
+
               {/* ========== KYC БЛОК ========== */}
               <div className={styles.fieldGroup}>
-                <span className={styles.fieldLabel}>Верификация личности (KYC)</span>
+                <span className={styles.fieldLabel}>
+                  Верификация личности (KYC)
+                </span>
 
                 {/* Если заявки нет */}
                 {isNotFound && (
@@ -267,9 +376,10 @@ const EditProfilePage = () => {
                         />
                       </div>
 
-                      {/* Загрузка селфи */}
                       <div className={styles.uploadField}>
-                        <span className={styles.fieldLabel}>Селфи с паспортом</span>
+                        <span className={styles.fieldLabel}>
+                          Селфи с паспортом
+                        </span>
                         <input
                           type="file"
                           accept="image/jpeg,image/png"
